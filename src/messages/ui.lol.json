@@ -161,10 +161,28 @@
       "value": "To record and test it needs the data collection program."
     }
   ],
+  "campus-connect-needs-serial": [
+    {
+      "type": 0,
+      "value": "So far only to transfer programs. To record and test, your Calliope mini 2 also needs its data link: choose “CDC – COM …” in the next window."
+    }
+  ],
   "campus-connect-needs-usb": [
     {
       "type": 0,
       "value": "To record and test it needs the data collection program. Connect it with a USB cable to transfer it."
+    }
+  ],
+  "campus-connect-serial-action": [
+    {
+      "type": 0,
+      "value": "Connect data link"
+    }
+  ],
+  "campus-connect-serial-action-aria": [
+    {
+      "type": 0,
+      "value": "Connect the data link of the Calliope mini 2"
     }
   ],
   "campus-microbit-ble-connected": [
@@ -2387,34 +2405,6 @@
     {
       "type": 0,
       "value": "crwdns363294:0crwdne363294:0"
-    }
-  ],
-  "recording-duration-helper": [
-    {
-      "type": 0,
-      "value": "Length of each gesture recording. Range: "
-    },
-    {
-      "type": 1,
-      "value": "min"
-    },
-    {
-      "type": 0,
-      "value": " s – "
-    },
-    {
-      "type": 1,
-      "value": "max"
-    },
-    {
-      "type": 0,
-      "value": " s. Changes apply to all subsequent recordings."
-    }
-  ],
-  "recording-duration-label": [
-    {
-      "type": 0,
-      "value": "Recording length"
     }
   ],
   "recording-options-aria": [

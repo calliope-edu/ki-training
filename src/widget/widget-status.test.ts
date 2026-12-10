@@ -18,6 +18,7 @@ describe("widgetStatus", () => {
     expect(widgetStatus(disconnected)).toEqual({
       ble: "disconnected",
       usb: "disconnected",
+      usbFlashOnly: false,
       boardVersion: null,
       flashing: false,
       program: null,
@@ -36,6 +37,7 @@ describe("widgetStatus", () => {
     ).toEqual({
       ble: "disconnected",
       usb: "connected",
+      usbFlashOnly: false,
       boardVersion: "V2",
       flashing: false,
       program: "ml-data",
@@ -51,6 +53,20 @@ describe("widgetStatus", () => {
     });
     expect(status.usb).toBe("connected");
     expect(status.boardVersion).toBe("V1");
+  });
+
+  it("tells a mini 2 on USB without its serial line", () => {
+    const flashOnly = {
+      ...disconnected,
+      status: "connected",
+      jlinkUsbStatus: "connected",
+      calliopeVersion: "V2" as const,
+    };
+    expect(widgetStatus(flashOnly).usbFlashOnly).toBe(true);
+    expect(
+      widgetStatus({ ...flashOnly, jlinkSerialStatus: "connected" })
+        .usbFlashOnly
+    ).toBe(false);
   });
 
   it("hides the program while a transfer runs", () => {

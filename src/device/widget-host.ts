@@ -33,6 +33,10 @@ export class WidgetCampusHost extends CampusHost {
     return (await this.widget).connectBluetooth();
   }
 
+  async connectSerial() {
+    return (await this.widget).connectSerial();
+  }
+
   async flash(hex: string, name: string) {
     return (await this.widget).flash(hex, name);
   }

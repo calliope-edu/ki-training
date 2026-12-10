@@ -175,10 +175,28 @@
       "value": "To record and test it needs the data collection program."
     }
   ],
+  "campus-connect-needs-serial": [
+    {
+      "type": 0,
+      "value": "So far only to transfer programs. To record and test, your Calliope mini 2 also needs its data link: choose “CDC – COM …” in the next window."
+    }
+  ],
   "campus-connect-needs-usb": [
     {
       "type": 0,
       "value": "To record and test it needs the data collection program. Connect it with a USB cable to transfer it."
+    }
+  ],
+  "campus-connect-serial-action": [
+    {
+      "type": 0,
+      "value": "Connect data link"
+    }
+  ],
+  "campus-connect-serial-action-aria": [
+    {
+      "type": 0,
+      "value": "Connect the data link of the Calliope mini 2"
     }
   ],
   "campus-microbit-ble-connected": [

@@ -25,6 +25,7 @@ import {
   CalliopeState,
   calliopeState,
   connectCalliope,
+  connectJLinkSerial,
   flashCalliope,
   getConnectedBleDevice,
   initializeCalliopeConnection,
@@ -89,6 +90,22 @@ export const connectBluetooth = async (): Promise<WidgetResult> => {
       await connectCalliope("ble");
     }
     return { ok: state?.bleStatus === "connected" };
+  } catch (error) {
+    return { ok: false, error: errorMessage(error) };
+  }
+};
+
+/**
+ * A mini 2's serial line next to its flash link, which the ML data program
+ * sends its data over. The browser asks for the port ("CDC"), so this runs
+ * right after the user's click.
+ */
+export const connectSerial = async (): Promise<WidgetResult> => {
+  try {
+    const outcome = await connectJLinkSerial();
+    return outcome === "connected"
+      ? { ok: true }
+      : { ok: false, error: outcome };
   } catch (error) {
     return { ok: false, error: errorMessage(error) };
   }

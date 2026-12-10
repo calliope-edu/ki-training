@@ -12,7 +12,8 @@
  * same values on the Bluetooth accelerometer and button services.
  *
  * SimulatedCampusHost plays Campus (see campus-host.ts): it reports the links
- * and the detected program in its status, answers connect and flash, and
+ * and the detected program in its status, answers connect, connectSerial and
+ * flash, and
  * relays the program's data through its GATT proxy the way Campus does:
  * over Bluetooth when that link is up, otherwise over USB.
  */
@@ -213,6 +214,11 @@ const view = (bytes: Uint8Array) =>
 export interface SimulatedCampusOptions {
   usb?: boolean;
   ble?: boolean;
+  /**
+   * A mini 2's (V1) serial line next to its flash link on USB; without it
+   * programs go over USB but data does not (`usbFlashOnly`). On by default.
+   */
+  serial?: boolean;
   /** What runs on the mini at the start. */
   program?: CampusProgram | null;
   boardVersion?: BoardVersion;
@@ -229,6 +235,7 @@ export class SimulatedCampusHost extends CampusHost {
   readonly program: SimulatedMlDataProgram;
   private usb: boolean;
   private ble: boolean;
+  private serial: boolean;
   private runningProgram: CampusProgram | null;
   private boardVersion: BoardVersion;
   private flashing = false;
@@ -242,6 +249,7 @@ export class SimulatedCampusHost extends CampusHost {
     super();
     this.usb = options.usb ?? true;
     this.ble = options.ble ?? false;
+    this.serial = options.serial ?? true;
     this.runningProgram =
       options.program === undefined ? "ml-data" : options.program;
     this.boardVersion = options.boardVersion ?? "V2";
@@ -256,6 +264,16 @@ export class SimulatedCampusHost extends CampusHost {
     return this.ble ? "connected" : "disconnected";
   }
 
+  /** A mini 2 on USB with its flash link alone (a mini 3 has one USB link). */
+  private usbFlashOnly(): boolean {
+    return this.usb && !this.serial && this.boardVersion === "V1";
+  }
+
+  /** A USB link data comes over. */
+  private usbData(): boolean {
+    return this.usb && !this.usbFlashOnly();
+  }
+
   private update() {
     if (this.runningProgram === "ml-data" && (this.usb || this.ble)) {
       this.program.start();
@@ -266,14 +284,18 @@ export class SimulatedCampusHost extends CampusHost {
     const status: CampusStatus = {
       ble: this.bleLink(),
       usb: this.usb ? "connected" : "disconnected",
+      usbFlashOnly: this.usbFlashOnly(),
       boardVersion: linked ? this.boardVersion : null,
       flashing: this.flashing,
       // The widget recognises the ML data program only over USB; over
-      // Bluetooth alone it tells nothing apart from the Blocks runtime.
+      // Bluetooth alone it tells nothing apart from the Blocks runtime, and
+      // over a mini 2's flash link alone nothing at all.
       program:
         this.flashing || this.recognising || !linked
           ? null
-          : this.runningProgram === "ml-data" && !this.usb
+          : this.runningProgram === "ml-data" && !this.usbData()
+          ? "unknown"
+          : !this.ble && !this.usbData()
           ? "unknown"
           : this.runningProgram,
     };
@@ -282,7 +304,7 @@ export class SimulatedCampusHost extends CampusHost {
 
   // Campus routes the GATT proxy over Bluetooth whenever it holds that link.
   private routedOver(): "ble" | "usb" | null {
-    return this.ble ? "ble" : this.usb ? "usb" : null;
+    return this.ble ? "ble" : this.usbData() ? "usb" : null;
   }
 
   private onFrame = (channel: number, data: Uint8Array) => {
@@ -314,9 +336,10 @@ export class SimulatedCampusHost extends CampusHost {
   };
 
   /** Plugs the mini in or out (USB), or connects it in the widget over Bluetooth or ends that link. */
-  setLinks(links: { usb?: boolean; ble?: boolean }) {
+  setLinks(links: { usb?: boolean; ble?: boolean; serial?: boolean }) {
     this.usb = links.usb ?? this.usb;
     this.ble = links.ble ?? this.ble;
+    this.serial = links.serial ?? this.serial;
     this.update();
   }
 
@@ -326,8 +349,12 @@ export class SimulatedCampusHost extends CampusHost {
     this.update();
   }
 
-  get links(): { usb: boolean; ble: boolean } {
-    return { usb: this.usb, ble: this.ble };
+  get links(): { usb: boolean; ble: boolean; serial: boolean } {
+    return { usb: this.usb, ble: this.ble, serial: this.serial };
+  }
+
+  get board(): BoardVersion {
+    return this.boardVersion;
   }
 
   get currentProgram(): CampusProgram | null {
@@ -340,6 +367,25 @@ export class SimulatedCampusHost extends CampusHost {
         this.ble = true;
         this.update();
         resolve({ ok: true });
+      }, this.linkMs)
+    );
+  }
+
+  /** Connects a mini 2's serial line, as if the user had picked its port; the widget then looks at the program again. */
+  connectSerial(): Promise<{ ok: boolean; error?: string }> {
+    if (!this.usb) {
+      return Promise.resolve({ ok: false, error: "not connected" });
+    }
+    return new Promise((resolve) =>
+      setTimeout(() => {
+        this.serial = true;
+        this.recognising = true;
+        this.update();
+        resolve({ ok: true });
+        setTimeout(() => {
+          this.recognising = false;
+          this.update();
+        }, this.linkMs);
       }, this.linkMs)
     );
   }
@@ -420,8 +466,9 @@ let simulation: SimulatedCampusHost | undefined;
 /**
  * Makes a simulated Campus the page's Campus link (`?simulate=campus`). It
  * starts with the mini on USB running the ML data program; `simLink`
- * (usb, ble, both, none), `simProgram` (ml-data, blocks, unknown, none) and
- * `simBoard` (V1, V2) change that. Exposed as `window.campusSimulation` for
+ * (usb, ble, both, none), `simProgram` (ml-data, blocks, unknown, none),
+ * `simBoard` (V1, V2) and `simSerial=off` (a mini 2 on USB without its
+ * serial line) change that. Exposed as `window.campusSimulation` for
  * tests and the console.
  */
 export const startCampusSimulation = (): SimulatedCampusHost => {
@@ -437,6 +484,7 @@ export const startCampusSimulation = (): SimulatedCampusHost => {
           ? program
           : null,
       boardVersion: params.get("simBoard") === "V1" ? "V1" : "V2",
+      serial: params.get("simSerial") !== "off",
     });
     installCampusHost(simulation);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access

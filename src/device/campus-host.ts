@@ -15,18 +15,26 @@
  * Message protocol (Campus side: src/lib/kiTraining/kiTraining.ts):
  *   trainer -> campus:  {type: "mltrainer", action: "ready"}
  *                       {type: "mltrainer", action: "connect", reqId}
+ *                       {type: "mltrainer", action: "connectSerial", reqId}
  *                       {type: "mltrainer", action: "flash", reqId, hex, name}
  *                       {type: "mltrainer", action: "view", view: "trainer" | "makecode"}
  *                       {type: "mltrainer", action: "save", project, model}       (room mode)
  *                       {type: "mltrainer", action: "makecode", project, model}   (room mode)
  *                       {type: "calliope.read", serviceId, characteristicId, reqId}
  *                       {type: "calliope.subscribe" | "calliope.unsubscribe", serviceId, characteristicId}
- *   campus -> trainer:  {type: "mltrainer", action: "status", ble, usb, boardVersion, flashing, program}
+ *   campus -> trainer:  {type: "mltrainer", action: "status", ble, usb, usbFlashOnly, boardVersion, flashing, program}
  *                       {type: "mltrainer", action: "result", reqId, ok, error?}
  *                       {type: "mltrainer", action: "load", project, model, name, readonly}   (room mode)
  *                       {source: "calliope-host", type: "calliope.readResult", reqId, message}
  *                       {source: "calliope-host", type: "calliope.notify", serviceId, characteristicId, message}
  * GATT messages carry their bytes base64-encoded.
+ *
+ * `usbFlashOnly` is true while a mini 2 is on USB only to transfer programs:
+ * its J-Link's flash link (WebUSB) is up but its serial line (Web Serial) is
+ * not, so nothing can be read over USB. A mini 2 has these two USB links
+ * where a mini 3 has one; the widget connects the serial line on its own (the
+ * browser asks for its port, "CDC"), and `connectSerial` asks Campus to do
+ * that. A Campus that does not report it yet leaves it out (false).
  *
  * `program` is the program Campus' connection widget detected on the mini:
  * "ml-data" for the trainer's ML data program (microbit/calliope), which the
@@ -122,6 +130,8 @@ export type CampusProgram = "ml-data" | "blocks" | "unknown";
 export interface CampusStatus {
   ble: CampusLinkStatus;
   usb: CampusLinkStatus;
+  /** A mini 2 on USB without its serial line: programs go over, data does not. */
+  usbFlashOnly: boolean;
   boardVersion: BoardVersion | null;
   flashing: boolean;
   program: CampusProgram | null;
@@ -130,6 +140,7 @@ export interface CampusStatus {
 export const disconnectedCampusStatus: CampusStatus = {
   ble: "disconnected",
   usb: "disconnected",
+  usbFlashOnly: false,
   boardVersion: null,
   flashing: false,
   program: null,
@@ -144,6 +155,7 @@ interface IncomingMessage {
   error?: unknown;
   ble?: unknown;
   usb?: unknown;
+  usbFlashOnly?: unknown;
   boardVersion?: unknown;
   flashing?: unknown;
   program?: unknown;
@@ -232,6 +244,7 @@ export type CampusLink = Pick<
   | "status"
   | "addStatusListener"
   | "connect"
+  | "connectSerial"
   | "flash"
   | "read"
   | "subscribe"
@@ -281,6 +294,7 @@ export class CampusHost {
         this.setStatus({
           ble: linkStatus(data.ble),
           usb: linkStatus(data.usb),
+          usbFlashOnly: data.usbFlashOnly === true,
           boardVersion:
             data.boardVersion === "V1" || data.boardVersion === "V2"
               ? data.boardVersion
@@ -348,6 +362,15 @@ export class CampusHost {
   /** Ask Campus for a Bluetooth link. Resolves once it is up or has failed. */
   connect() {
     return this.request({ action: "connect" });
+  }
+
+  /**
+   * Ask Campus to connect a mini 2's serial line next to its flash link (see
+   * `usbFlashOnly`). The browser asks for the port, so this must be posted
+   * right after the user's click. Resolves once it is up or has failed.
+   */
+  connectSerial() {
+    return this.request({ action: "connectSerial" });
   }
 
   /** Ask Campus to put a program onto the mini. */

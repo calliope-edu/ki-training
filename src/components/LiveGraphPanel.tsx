@@ -16,7 +16,7 @@ import {
 } from "@chakra-ui/react";
 import { useCallback, useRef } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-import { useCampusStatus } from "../campus-connection-hooks";
+import { useCampusConnectPrompt } from "../campus-connection-hooks";
 import { ConnectionStatus } from "../connect-status-hooks";
 import { useConnectionStage } from "../connection-stage-hooks";
 import { isCampusMode } from "../device/campus-host";
@@ -52,26 +52,14 @@ const LiveGraphPanel = ({
 
   // In Campus its connection widget holds the link (and ends it), so the
   // trainer says how the mini is connected there instead of "not connected".
-  const campus = useCampusStatus();
   const isCampus = isCampusMode();
-  // There the action transfers the ML data program, which Campus does over
-  // USB only (over Bluetooth in its debug mode alone), so a mini on Bluetooth
-  // only gets a hint to plug in the cable instead of a button.
-  const campusUsb = isCampus && campus.usb === "connected";
-  const campusBleOnly = isCampus && !campusUsb && campus.ble === "connected";
-  const [disconnectedTitleId, disconnectedBodyId] = !isCampus
-    ? ["microbit-not-connected", disconnectedTextId]
-    : campus.ble === "connected"
-    ? [
-        "campus-microbit-ble-connected",
-        campusUsb ? "campus-connect-needs-program" : "campus-connect-needs-usb",
-      ]
-    : campusUsb
-    ? ["campus-microbit-usb-connected", "campus-connect-needs-program"]
-    : ["microbit-not-connected", disconnectedTextId];
-  const [actionId, actionAriaId] = campusUsb
-    ? ["campus-transfer-program-action", "campus-transfer-program-action-aria"]
-    : ["connect-action", "connect-action-aria"];
+  const {
+    titleId: disconnectedTitleId,
+    bodyId: disconnectedBodyId,
+    actionId,
+    actionAriaId,
+    hideAction: campusBleOnly,
+  } = useCampusConnectPrompt(disconnectedTextId);
 
   const handleConnectOrReconnect = useCallback(() => {
     if (
