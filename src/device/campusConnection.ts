@@ -14,7 +14,8 @@
  *   `program: "ml-data"`) and relays its frames through the GATT proxy.
  *
  * connect() puts the ML data program onto the mini through Campus when it
- * does not run; follow() only picks up a link Campus already holds and never
+ * does not run, after connecting a mini 2's serial line when only its flash
+ * link is up (`usbFlashOnly`); follow() only picks up a link Campus already holds and never
  * flashes, so a program the user put onto the mini stays.
  *
  * In Campus mode the ML data program takes the place of the data collection
@@ -72,12 +73,19 @@ export const ML_DATA_PROGRAM_NAME = "ml-data-program";
 /** How long the mini may take to come back after a flash. */
 export const RECONNECT_AFTER_FLASH_MS = 45_000;
 
+/**
+ * How long Campus may take to recognise the ML data program over a mini 2's
+ * serial line once it is up (the program announces itself once a second).
+ */
+export const DETECT_OVER_SERIAL_MS = 5_000;
+
 export type CampusTransport = "ble" | "usb";
 
 /**
  * The link the trainer reads motion data over, or null when there is none
  * yet. Campus routes the GATT proxy over Bluetooth whenever it holds that
- * link, so USB counts only while Bluetooth is down, and only once Campus has
+ * link, so USB counts only while Bluetooth is down, only with a line data can
+ * come over (not a mini 2's flash link alone), and only once Campus has
  * recognised the ML data program there. Over Bluetooth the program is checked
  * by reading the accelerometer service (see runsProgram).
  */
@@ -90,7 +98,11 @@ export const campusDataTransport = (
   if (status.ble === "connected") {
     return "ble";
   }
-  if (status.usb === "connected" && status.program === "ml-data") {
+  if (
+    status.usb === "connected" &&
+    !status.usbFlashOnly &&
+    status.program === "ml-data"
+  ) {
     return "usb";
   }
   return null;
@@ -147,6 +159,7 @@ export interface CampusConnectionOptions {
   /** Loads a build of the ML data program (fetched from the trainer's assets by default). */
   loadHex?: (file: MlDataHexFile) => Promise<string>;
   reconnectAfterFlashMs?: number;
+  detectOverSerialMs?: number;
 }
 
 export class CampusConnection
@@ -162,12 +175,15 @@ export class CampusConnection
   private busy = false;
   private loadHex: (file: MlDataHexFile) => Promise<string>;
   private reconnectAfterFlashMs: number;
+  private detectOverSerialMs: number;
 
   constructor(private host: CampusLink, options: CampusConnectionOptions = {}) {
     super();
     this.loadHex = options.loadHex ?? fetchHex;
     this.reconnectAfterFlashMs =
       options.reconnectAfterFlashMs ?? RECONNECT_AFTER_FLASH_MS;
+    this.detectOverSerialMs =
+      options.detectOverSerialMs ?? DETECT_OVER_SERIAL_MS;
     host.addStatusListener(this.onCampusStatus);
   }
 
@@ -227,7 +243,7 @@ export class CampusConnection
     this.stopStreaming();
     this.setStatus(ConnectionStatus.CONNECTING);
     try {
-      const { ble, usb } = this.host.status;
+      const { ble, usb, usbFlashOnly } = this.host.status;
       if (ble !== "connected" && usb !== "connected") {
         // Posted before any await, so Campus still has the click's user
         // activation for the browser's Bluetooth chooser.
@@ -235,6 +251,16 @@ export class CampusConnection
         if (!ok) {
           return this.fail();
         }
+      } else if (ble !== "connected" && usbFlashOnly) {
+        // A mini 2 on USB only to transfer programs: the data needs its
+        // serial line too. Posted before any await, so Campus still has the
+        // click's user activation for the browser's port chooser. A program
+        // already on the mini is kept once it is recognised over that line.
+        const { ok } = await this.host.connectSerial();
+        if (!ok) {
+          return this.fail();
+        }
+        await this.waitForProgram(this.detectOverSerialMs);
       }
       let transport = campusDataTransport(this.host.status);
       if (!transport || !(await this.runsProgram(transport))) {
@@ -314,7 +340,9 @@ export class CampusConnection
 
   // After a flash the mini restarts: wait until Campus has a link again and,
   // over USB, has recognised the program.
-  private waitForProgram(): Promise<boolean> {
+  private waitForProgram(
+    timeoutMs = this.reconnectAfterFlashMs
+  ): Promise<boolean> {
     const ready = (s: CampusStatus) => campusDataTransport(s) !== null;
     if (ready(this.host.status)) {
       return Promise.resolve(true);
@@ -323,7 +351,7 @@ export class CampusConnection
       const timer = setTimeout(() => {
         unsubscribe();
         resolve(false);
-      }, this.reconnectAfterFlashMs);
+      }, timeoutMs);
       const unsubscribe = this.host.addStatusListener((s) => {
         if (ready(s)) {
           clearTimeout(timer);

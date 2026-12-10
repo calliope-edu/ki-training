@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: MIT
  *
  * Controls for the simulated Campus (`?simulate=campus`, see
- * device/campusSimulation.ts): plug the mini in over USB, connect it over
- * Bluetooth, change the program on it, move it and press its buttons. A
+ * device/campusSimulation.ts): plug the mini in over USB (a mini 2 with or
+ * without its serial line), connect it over Bluetooth, change the program on it, move it and press its buttons. A
  * developer tool, so not translated.
  */
 import {
@@ -72,7 +72,7 @@ const CampusSimulationPanel = () => {
   if (!simulation) {
     return null;
   }
-  const { usb, ble } = simulation.links;
+  const { usb, ble, serial } = simulation.links;
   const program = simulation.currentProgram ?? "none";
   return (
     <Box
@@ -106,6 +106,18 @@ const CampusSimulationPanel = () => {
               aria-label="USB cable"
             />
           </HStack>
+          {simulation.board === "V1" && (
+            <HStack justifyContent="space-between">
+              <Text>Serial line (mini 2)</Text>
+              <Switch
+                isChecked={serial}
+                onChange={(e) =>
+                  simulation.setLinks({ serial: e.target.checked })
+                }
+                aria-label="Serial line (mini 2)"
+              />
+            </HStack>
+          )}
           <HStack justifyContent="space-between">
             <Text>Bluetooth</Text>
             <Switch

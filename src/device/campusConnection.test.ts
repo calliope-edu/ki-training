@@ -55,6 +55,7 @@ const setup = (options: SimulatedCampusOptions = {}) => {
   const connection = new CampusConnection(host, {
     loadHex: hexLoader,
     reconnectAfterFlashMs: 10_000,
+    detectOverSerialMs: 1500,
   });
   const samples: { x: number; y: number; z: number }[] = [];
   connection.addEventListener(
@@ -71,7 +72,17 @@ const setup = (options: SimulatedCampusOptions = {}) => {
   connection.addEventListener("buttonbchanged", onButton);
   const flash = vi.spyOn(host, "flash");
   const connect = vi.spyOn(host, "connect");
-  return { host, connection, samples, buttons, flash, connect, hexLoader };
+  const connectSerial = vi.spyOn(host, "connectSerial");
+  return {
+    host,
+    connection,
+    samples,
+    buttons,
+    flash,
+    connect,
+    connectSerial,
+    hexLoader,
+  };
 };
 
 beforeEach(() => {
@@ -101,6 +112,17 @@ describe("campusDataTransport", () => {
     expect(campusDataTransport({ ...usb, program: "ml-data" })).toBe("usb");
     expect(
       campusDataTransport({ ...usb, program: "ml-data", flashing: true })
+    ).toBeNull();
+  });
+
+  it("does not read over a mini 2's flash link alone", () => {
+    expect(
+      campusDataTransport({
+        ...disconnectedCampusStatus,
+        usb: "connected",
+        usbFlashOnly: true,
+        program: "ml-data",
+      })
     ).toBeNull();
   });
 });
@@ -213,6 +235,56 @@ describe("CampusConnection", () => {
     expect(connection.streamingOver).toBe("usb");
     await vi.advanceTimersByTimeAsync(1000);
     expect(samples.length).toBeGreaterThanOrEqual(49);
+  });
+
+  it("connects a mini 2's serial line on connect and keeps the program on it", async () => {
+    const { connection, samples, flash, connect, connectSerial } = setup({
+      boardVersion: "V1",
+      serial: false,
+    });
+    expect(await connection.follow()).toBe(
+      ConnectionStatus.NO_AUTHORIZED_DEVICE
+    );
+    const result = connection.connect();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(await result).toBe(ConnectionStatus.CONNECTED);
+    expect(connectSerial).toHaveBeenCalledOnce();
+    expect(connect).not.toHaveBeenCalled();
+    expect(flash).not.toHaveBeenCalled();
+    expect(connection.streamingOver).toBe("usb");
+    samples.length = 0;
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(samples).toHaveLength(50);
+  });
+
+  it("transfers the program after a mini 2's serial line when it does not run", async () => {
+    const { connection, flash, connectSerial } = setup({
+      boardVersion: "V1",
+      serial: false,
+      program: "blocks",
+    });
+    const result = connection.connect();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(await result).toBe(ConnectionStatus.CONNECTED);
+    expect(connectSerial).toHaveBeenCalledOnce();
+    expect(flash).toHaveBeenCalledWith(
+      await loadHex("dal"),
+      ML_DATA_PROGRAM_NAME
+    );
+    expect(connection.streamingOver).toBe("usb");
+  });
+
+  it("transfers nothing when the mini 2's port is not picked", async () => {
+    const { host, connection, flash } = setup({
+      boardVersion: "V1",
+      serial: false,
+    });
+    vi.spyOn(host, "connectSerial").mockResolvedValue({
+      ok: false,
+      error: "cancelled",
+    });
+    expect(await connection.connect()).toBe(ConnectionStatus.DISCONNECTED);
+    expect(flash).not.toHaveBeenCalled();
   });
 
   it("asks Campus for a Bluetooth link when it holds none", async () => {

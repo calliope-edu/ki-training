@@ -90,9 +90,21 @@
     "defaultMessage": "Zum Aufzeichnen und Testen braucht er das Programm zur Datenerfassung.",
     "description": "Live graph hint in Calliope Campus below campus-microbit-usb-connected (or campus-microbit-ble-connected when the mini is also on USB), above campus-transfer-program-action"
   },
+  "campus-connect-needs-serial": {
+    "defaultMessage": "Bisher nur zum Übertragen. Zum Aufzeichnen und Testen braucht dein Calliope mini 2 noch die Datenverbindung: Wähle im nächsten Fenster „CDC – COM …“.",
+    "description": "Live graph hint in Calliope Campus below campus-microbit-usb-connected when a Calliope mini 2 is connected via USB only to transfer programs (its serial line is not connected), above campus-connect-serial-action"
+  },
   "campus-connect-needs-usb": {
     "defaultMessage": "Zum Aufzeichnen und Testen braucht er das Programm zur Datenerfassung. Schließe ihn per USB-Kabel an, um es zu übertragen.",
     "description": "Live graph hint in Calliope Campus below campus-microbit-ble-connected when the mini is on Bluetooth only, where the program cannot be transferred"
+  },
+  "campus-connect-serial-action": {
+    "defaultMessage": "Datenverbindung herstellen",
+    "description": "Button in Calliope Campus that connects the serial line (data connection) of a Calliope mini 2 that is connected via USB only to transfer programs"
+  },
+  "campus-connect-serial-action-aria": {
+    "defaultMessage": "Datenverbindung zum Calliope mini 2 herstellen",
+    "description": "Aria label for campus-connect-serial-action"
   },
   "campus-microbit-ble-connected": {
     "defaultMessage": "Dein Calliope mini ist über Bluetooth verbunden",

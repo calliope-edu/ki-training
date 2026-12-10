@@ -43,6 +43,16 @@ export function connectCalliope(
   nameFilter?: string
 ): Promise<void>;
 
+export type JlinkSerialOutcome =
+  | "connected"
+  | "cancelled"
+  | "failed"
+  | "unsupported";
+
+export function connectJLinkSerial(opts?: {
+  silentOnly?: boolean;
+}): Promise<JlinkSerialOutcome>;
+
 export function flashCalliope(hex: string, name?: string): Promise<void>;
 
 export function getConnectedBleDevice(): Promise<BluetoothDevice | null>;

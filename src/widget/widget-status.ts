@@ -59,6 +59,15 @@ const detectedProgram = (
     ? programType
     : null;
 
+/**
+ * A mini 2 on USB only to transfer programs: its J-Link's flash link is up,
+ * its serial line, which carries the data, is not (and no DAPLink either).
+ */
+const usbFlashOnly = (state: WidgetState): boolean =>
+  state.jlinkUsbStatus === "connected" &&
+  state.jlinkSerialStatus !== "connected" &&
+  state.usbStatus !== "connected";
+
 /** What the trainer learns about the mini from the widget. */
 export const widgetStatus = (state: WidgetState): CampusStatus => {
   const flashing =
@@ -70,6 +79,7 @@ export const widgetStatus = (state: WidgetState): CampusStatus => {
       state.jlinkSerialStatus,
       state.jlinkUsbStatus
     ),
+    usbFlashOnly: usbFlashOnly(state),
     boardVersion: boardClass(state),
     flashing,
     program: flashing ? null : detectedProgram(state.programType),

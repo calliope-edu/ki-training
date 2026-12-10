@@ -171,10 +171,28 @@
       "value": "Zum Aufzeichnen und Testen braucht er das Programm zur Datenerfassung."
     }
   ],
+  "campus-connect-needs-serial": [
+    {
+      "type": 0,
+      "value": "Bisher nur zum Übertragen. Zum Aufzeichnen und Testen braucht dein Calliope mini 2 noch die Datenverbindung: Wähle im nächsten Fenster „CDC – COM …“."
+    }
+  ],
   "campus-connect-needs-usb": [
     {
       "type": 0,
       "value": "Zum Aufzeichnen und Testen braucht er das Programm zur Datenerfassung. Schließe ihn per USB-Kabel an, um es zu übertragen."
+    }
+  ],
+  "campus-connect-serial-action": [
+    {
+      "type": 0,
+      "value": "Datenverbindung herstellen"
+    }
+  ],
+  "campus-connect-serial-action-aria": [
+    {
+      "type": 0,
+      "value": "Datenverbindung zum Calliope mini 2 herstellen"
     }
   ],
   "campus-microbit-ble-connected": [

@@ -58,6 +58,80 @@ const followable = new Set<ConnectionStatus>([
   ConnectionStatus.ConnectionLost,
 ]);
 
+export interface CampusConnectPrompt {
+  titleId: string;
+  bodyId: string;
+  actionId: string;
+  actionAriaId: string;
+  /** No action: the mini is on Bluetooth only, where Campus transfers no program. */
+  hideAction: boolean;
+}
+
+/**
+ * What the live graph and the "connect first" dialog say while the trainer
+ * reads no data, and what their button does. Outside Campus and without a
+ * mini in Campus: "not connected", with `notConnectedBodyId` and "Connect".
+ * In Campus a mini the widget holds is not "not connected": the action
+ * transfers the ML data program instead, which Campus does over USB only
+ * (over Bluetooth in its debug mode alone), so a mini on Bluetooth only gets
+ * a hint to plug in the cable, not the action. A mini 2 on USB only to
+ * transfer programs (`usbFlashOnly`) first needs its serial line, the data
+ * connection: the action connects that (and transfers the program only if it
+ * does not run).
+ */
+export const useCampusConnectPrompt = (
+  notConnectedBodyId: string
+): CampusConnectPrompt => {
+  const campus = useCampusStatus();
+  const notConnected: CampusConnectPrompt = {
+    titleId: "microbit-not-connected",
+    bodyId: notConnectedBodyId,
+    actionId: "connect-action",
+    actionAriaId: "connect-action-aria",
+    hideAction: false,
+  };
+  if (!isCampusMode()) {
+    return notConnected;
+  }
+  const usb = campus.usb === "connected";
+  const transfer = {
+    actionId: "campus-transfer-program-action",
+    actionAriaId: "campus-transfer-program-action-aria",
+    hideAction: false,
+  };
+  if (campus.ble === "connected") {
+    return usb
+      ? {
+          titleId: "campus-microbit-ble-connected",
+          bodyId: "campus-connect-needs-program",
+          ...transfer,
+        }
+      : {
+          ...notConnected,
+          titleId: "campus-microbit-ble-connected",
+          bodyId: "campus-connect-needs-usb",
+          hideAction: true,
+        };
+  }
+  if (usb && campus.usbFlashOnly) {
+    return {
+      titleId: "campus-microbit-usb-connected",
+      bodyId: "campus-connect-needs-serial",
+      actionId: "campus-connect-serial-action",
+      actionAriaId: "campus-connect-serial-action-aria",
+      hideAction: false,
+    };
+  }
+  if (usb) {
+    return {
+      titleId: "campus-microbit-usb-connected",
+      bodyId: "campus-connect-needs-program",
+      ...transfer,
+    };
+  }
+  return notConnected;
+};
+
 /** Keeps the trainer's connection in step with Campus' widget. Campus mode only. */
 export const useCampusConnectionSync = () => {
   const { status, actions } = useConnectionStage();
