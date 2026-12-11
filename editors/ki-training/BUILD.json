@@ -1,15 +1,15 @@
 {
   "channel": "dev",
   "version": "calliope-main",
-  "commit": "2f245bc9b933db2b928b12cd2fd9db613286ada2",
-  "builtAt": "2026-12-10T11:42:05Z",
+  "commit": "bfe978982c5965c7caa513cec719ba32845a9c8f",
+  "builtAt": "2026-12-11T20:00:57Z",
   "ui": {
     "tag": "",
-    "commit": "57618fac83f4cb2761ac8399e52115c13f7d05dc"
+    "commit": "e1cbc47e0eed49b513b57659fa9c62abcdbc48dd"
   },
   "widget": {
     "tag": "",
-    "commit": "4c31e25e487188a3c768b204e7ac778151bca96b"
+    "commit": "554c7aab1f82cbf3b376ecaa0e6afb9b2bb1f1ef"
   },
   "libs": {}
 }
