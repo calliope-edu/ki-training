@@ -2,10 +2,10 @@
   "channel": "live",
   "version": "calliope-v1.1.0",
   "commit": "e34ccebd3207d35c5a6d14d6777126689cd42d9f",
-  "builtAt": "2026-11-24T17:47:19Z",
+  "builtAt": "2026-12-11T20:06:52Z",
   "ui": {
-    "tag": "v0.1.1",
-    "commit": "57618fac83f4cb2761ac8399e52115c13f7d05dc"
+    "tag": "v0.2.1",
+    "commit": "52ff440cf66931246e27cede27f950d10bb4a864"
   },
   "widget": {
     "tag": "v0.3.0",
