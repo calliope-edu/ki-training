@@ -2,10 +2,10 @@
   "channel": "dev",
   "version": "calliope-main",
   "commit": "bfe978982c5965c7caa513cec719ba32845a9c8f",
-  "builtAt": "2026-12-13T11:23:40Z",
+  "builtAt": "2026-12-14T11:31:03Z",
   "ui": {
     "tag": "",
-    "commit": "a92b495c0b9e79f5954e4268bac78521b3049884"
+    "commit": "bbe61e5a73a5080cb18d59e37e49a497057dc09f"
   },
   "widget": {
     "tag": "",
