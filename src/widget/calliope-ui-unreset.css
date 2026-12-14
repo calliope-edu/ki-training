@@ -1,0 +1,47 @@
+/**
+ * (c) 2026, Calliope gGmbH.
+ *
+ * SPDX-License-Identifier: MIT
+ *
+ * calliope-ui, which the connection widget is built from, keeps its component
+ * styles in cascade layers (`@layer calliope.components`). Chakra's CSS reset
+ * and global styles are unlayered, and unlayered styles beat layered ones
+ * whatever their specificity: on the trainer's page the reset took the
+ * widget's buttons their border, padding, background and type (Campus has no
+ * unlayered reset, so there they look right).
+ *
+ * For calliope-ui's own elements, this hands the properties Chakra's reset
+ * sets back to calliope-ui: `revert-layer` in unlayered styles falls back to
+ * what the layers say. The selectors are just specific enough to beat the
+ * reset (`button`, `:where(…)`), so the widget's own styles on these
+ * elements, which are more specific, still win.
+ */
+
+/* Chakra: `:where(*, *::before, *::after)` and the theme's `*` border colour. */
+[class^="cui-"],
+[class*=" cui-"],
+[class^="cui-"]::before,
+[class*=" cui-"]::before,
+[class^="cui-"]::after,
+[class*=" cui-"]::after {
+  border-width: revert-layer;
+  border-style: revert-layer;
+  border-color: revert-layer;
+  box-sizing: revert-layer;
+  overflow-wrap: revert-layer;
+}
+
+/* Chakra: form controls inherit the font and lose their padding, margin,
+   background, colour and text transform. */
+:is(button, input, select, textarea)[class^="cui-"],
+:is(button, input, select, textarea)[class*=" cui-"] {
+  margin: revert-layer;
+  padding: revert-layer;
+  background: revert-layer;
+  color: revert-layer;
+  font-family: revert-layer;
+  font-size: revert-layer;
+  line-height: revert-layer;
+  text-transform: revert-layer;
+  cursor: revert-layer;
+}
