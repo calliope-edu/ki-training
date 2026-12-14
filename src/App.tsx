@@ -66,6 +66,7 @@ import NewPage from "./pages/NewPage";
 import TestingModelPage from "./pages/TestingModelPage";
 import OpenSharedProjectPage from "./pages/OpenSharedProjectPage";
 import { useStore } from "./store";
+import { withLayeredReset } from "./layered-reset";
 import {
   createCodePageUrl,
   createDataSamplesPageUrl,
@@ -118,9 +119,13 @@ const radioBridge = isMockDeviceMode()
 const Providers = ({ children }: ProviderLayoutProps) => {
   const deployment = useDeployment();
   const { ConsentProvider } = deployment.compliance;
+  const theme = useMemo(
+    () => withLayeredReset(deployment.chakraTheme as Record<string, unknown>),
+    [deployment.chakraTheme]
+  );
   return (
     <React.StrictMode>
-      <ChakraProvider theme={deployment.chakraTheme}>
+      <ChakraProvider theme={theme} resetCSS={false}>
         <LoggingProvider value={logging}>
           <ConsentProvider>
             <TranslationProvider>

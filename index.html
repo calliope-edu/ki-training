@@ -7,6 +7,12 @@
 <html lang="en" style="height: 100%">
   <head>
     <meta charset="utf-8" />
+    <!-- Cascade layer order, before any styles load: Chakra's reset
+         (src/chakra-reset.css) below calliope-ui's layers (connection
+         widget), so the reset never beats calliope-ui's components. -->
+    <style>
+      @layer chakra-reset, calliope;
+    </style>
     <meta
       name="viewport"
       content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0, target-densitydpi=device-dpi"
