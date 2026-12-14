@@ -21,3 +21,10 @@
   `git+ssh` again: commit them as `git+https` (the forks' workflow also fixes
   them on its next run).
 - The plan behind this: calliope-campus `docs/design/2026-editor-channels.md`.
+
+## Demos
+
+- Demo pages use the shared Calliope demo design from calliope-campus's
+  `.obeya/` (`theme.css`, `fonts/`, `calliope-mark.svg`) instead of a design
+  of their own. This repository's `.obeya/` holds copies of those files;
+  change them in calliope-campus and copy them here.
