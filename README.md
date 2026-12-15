@@ -32,6 +32,7 @@ calliope-ui and the connection widget, at the bottom of the settings menu:
 Plan docs for larger changes live in [`docs/plan/`](docs/plan/):
 
 - [Campus KI-Training gets motion data over USB too](docs/plan/01-campus-motion-data-over-usb.md)
+- [From Chakra UI to calliope-ui, step by step to a Svelte app](docs/plan/02-from-chakra-to-calliope-ui.md)
 
 ## The Calliope mini connection
 
