@@ -1283,7 +1283,7 @@
     "description": "Data preview description text"
   },
   "open-shared-project-description": {
-    "defaultMessage": "Dies ist ein MakeCode-Shared-Projekt, das mit der ML-Machine kompatibel ist.",
+    "defaultMessage": "Dies ist ein MakeCode-Shared-Projekt, das mit KI-Training kompatibel ist.",
     "description": "Import shared ML-Machine project description"
   },
   "open-shared-project-error-description": {
@@ -1291,7 +1291,7 @@
     "description": "Import shared ML-Machine error description"
   },
   "open-shared-project-title": {
-    "defaultMessage": "Gemeinsames ML-Machine-Projekt öffnen",
+    "defaultMessage": "Gemeinsames KI-Training-Projekt öffnen",
     "description": "Import shared ML-Machine project title"
   },
   "other-tabs-body1": {

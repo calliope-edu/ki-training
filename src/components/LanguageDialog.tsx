@@ -255,7 +255,7 @@ const SupportStatement = ({
           MakeCode
         </SupportedListItem>
         <SupportedListItem supported={uiSupported(language)} intl={intl}>
-          Calliope-ML
+          KI-Training
         </SupportedListItem>
       </List>
     </Text>

@@ -1484,7 +1484,7 @@
   "homepage-title": [
     {
       "type": 0,
-      "value": "Calliope-ML"
+      "value": "KI-Training"
     }
   ],
   "homepage-video-alt": [
@@ -2218,7 +2218,7 @@
   "open-shared-project-description": [
     {
       "type": 0,
-      "value": "This is a Microsoft MakeCode shared project compatible with ML-Machine."
+      "value": "This is a Microsoft MakeCode shared project compatible with KI-Training."
     }
   ],
   "open-shared-project-error-description": [
@@ -2230,7 +2230,7 @@
   "open-shared-project-title": [
     {
       "type": 0,
-      "value": "Open shared ML-Machine project"
+      "value": "Open shared KI-Training project"
     }
   ],
   "other-tabs-body1": [
