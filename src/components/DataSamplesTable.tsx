@@ -22,6 +22,7 @@ import {
   useState,
 } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
+import { isReadonly } from "../campus-room-state";
 import { useConnectActions } from "../connect-actions-hooks";
 import { useConnectionStage } from "../connection-stage-hooks";
 import { ActionData } from "../model";
@@ -97,10 +98,14 @@ const DataSamplesTable = ({
     (s) => s.connectToRecordDialogOnOpen
   );
   const closeDialog = useStore((s) => s.closeDialog);
+  const isNonConnectionDialogOpen = useStore(
+    (s) => s.isNonConnectionDialogOpen
+  );
 
   const connection = useConnectActions();
   const { actions: connActions } = useConnectionStage();
-  const { isConnected } = useConnectionStage();
+  const { isConnected, isDialogOpen: isConnectionDialogOpen } =
+    useConnectionStage();
   const loadProjectInputRef = useRef<LoadProjectInputRef>(null);
 
   // For adding flashing animation for new recording.
@@ -112,9 +117,24 @@ const DataSamplesTable = ({
     connActions.startConnect();
   }, [connActions]);
 
+  // Button B records like the selected action's record button, so only while
+  // that button is shown and nothing (a dialog, the tour) is open over it.
+  const canRecordSelectedAction =
+    !!selectedAction &&
+    (selectedAction.name.length > 0 || selectedAction.recordings.length > 0);
   useEffect(() => {
     const listener = (e: ButtonEvent) => {
-      if (!isRecordingDialogOpen && e.state) {
+      if (
+        e.state &&
+        canRecordSelectedAction &&
+        !isReadonly() &&
+        !isConnectionDialogOpen &&
+        !isNonConnectionDialogOpen()
+      ) {
+        setRecordingOptions({
+          continuousRecording: false,
+          recordingsToCapture: 1,
+        });
         recordingDialogOnOpen();
       }
     };
@@ -122,7 +142,13 @@ const DataSamplesTable = ({
     return () => {
       connection.removeButtonListener("B", listener);
     };
-  }, [connection, isRecordingDialogOpen, recordingDialogOnOpen]);
+  }, [
+    canRecordSelectedAction,
+    connection,
+    isConnectionDialogOpen,
+    isNonConnectionDialogOpen,
+    recordingDialogOnOpen,
+  ]);
 
   const [recordingOptions, setRecordingOptions] = useState<RecordingOptions>({
     continuousRecording: false,
