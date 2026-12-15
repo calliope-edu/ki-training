@@ -1484,7 +1484,7 @@
   "homepage-title": [
     {
       "type": 0,
-      "value": "KI-Training"
+      "value": "KI Training"
     }
   ],
   "homepage-video-alt": [
@@ -2218,7 +2218,7 @@
   "open-shared-project-description": [
     {
       "type": 0,
-      "value": "Dies ist ein MakeCode-Shared-Projekt, das mit der ML-Machine kompatibel ist."
+      "value": "Dies ist ein MakeCode-Shared-Projekt, das mit KI Training kompatibel ist."
     }
   ],
   "open-shared-project-error-description": [
@@ -2230,7 +2230,7 @@
   "open-shared-project-title": [
     {
       "type": 0,
-      "value": "Gemeinsames ML-Machine-Projekt öffnen"
+      "value": "Gemeinsames KI-Training-Projekt öffnen"
     }
   ],
   "other-tabs-body1": [
