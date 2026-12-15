@@ -23,6 +23,8 @@ import { isCampusMode } from "../device/campus-host";
 import microbitImage from "../images/stylised-microbit-black.svg";
 import { keyboardShortcuts, useShortcut } from "../keyboard-shortcut-hooks";
 import { useLogging } from "../logging/logging-hooks";
+import { TrainModelDialogStage } from "../model";
+import { useStore } from "../store";
 import { tourElClassname } from "../tours";
 import AlertIcon from "./AlertIcon";
 import InfoToolTip from "./InfoToolTip";
@@ -41,6 +43,13 @@ const LiveGraphPanel = ({
   disconnectedTextId,
 }: LiveGraphPanelProps) => {
   const { actions, status, isConnected } = useConnectionStage();
+  // Training runs on the main thread: the graph stands still meanwhile,
+  // already from its help dialog on.
+  const isTraining = useStore(
+    (s) =>
+      s.trainModelDialogStage === TrainModelDialogStage.Help ||
+      s.trainModelDialogStage === TrainModelDialogStage.TrainingInProgress
+  );
   const parentPortalRef = useRef(null);
   const logging = useLogging();
   const isReconnecting =
@@ -178,7 +187,7 @@ const LiveGraphPanel = ({
           </HStack>
         </Portal>
         <HStack position="absolute" width="100%" height="100%" spacing={0}>
-          <LiveGraph />
+          <LiveGraph paused={isTraining} />
           {showPredictedAction && <PredictedAction />}
         </HStack>
       </HStack>
