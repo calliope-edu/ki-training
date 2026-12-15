@@ -88,7 +88,7 @@
     "description": "Heading for browser support dialog"
   },
   "campus-connect-needs-program": {
-    "defaultMessage": "To record and test it needs the data collection program. Connect transfers it.",
+    "defaultMessage": "Για καταγραφή και δοκιμή χρειάζεται το πρόγραμμα συλλογής δεδομένων.",
     "description": "Live graph hint in Calliope Campus below campus-microbit-usb-connected (or campus-microbit-ble-connected when the mini is also on USB), above campus-transfer-program-action"
   },
   "campus-connect-needs-serial": {
@@ -108,11 +108,11 @@
     "description": "Aria label for campus-connect-serial-action"
   },
   "campus-microbit-ble-connected": {
-    "defaultMessage": "Your Calliope mini is connected via Bluetooth",
+    "defaultMessage": "Το Calliope mini σου είναι συνδεδεμένο μέσω Bluetooth",
     "description": "Live graph status in Calliope Campus when the Calliope mini is connected via Bluetooth in the Campus connection widget but does not run the data collection program"
   },
   "campus-microbit-usb-connected": {
-    "defaultMessage": "Your Calliope mini is connected via USB",
+    "defaultMessage": "Το Calliope mini σου είναι συνδεδεμένο μέσω USB",
     "description": "Live graph status in Calliope Campus when the Calliope mini is connected via USB only in the Campus connection widget but does not run the ML data program"
   },
   "campus-transfer-program-action": {
