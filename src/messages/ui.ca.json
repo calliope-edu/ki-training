@@ -2480,7 +2480,7 @@
   "recording-duration-helper": [
     {
       "type": 0,
-      "value": "Durada de cada enregistrament de gest. Interval: "
+      "value": "Durada de cada enregistrament. Interval: "
     },
     {
       "type": 1,
@@ -2496,13 +2496,19 @@
     },
     {
       "type": 0,
-      "value": " s. Els canvis s'apliquen als enregistraments posteriors."
+      "value": " s. Tots els enregistraments d'un projecte tenen la mateixa durada; defineix-la abans del primer enregistrament."
     }
   ],
   "recording-duration-label": [
     {
       "type": 0,
       "value": "Durada de l'enregistrament"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "Tots els enregistraments d'aquest projecte tenen aquesta durada. Per canviar-la, primer esborra tots els enregistraments."
     }
   ],
   "recording-fingerprint-label": [

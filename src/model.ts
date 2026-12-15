@@ -19,6 +19,12 @@ export interface XYZData {
 export interface RecordingData {
   ID: number;
   data: XYZData;
+  /**
+   * The recording length (ms) the recording was made with. Missing in
+   * recordings made before it was saved and in those made with the legacy
+   * data window, whose length is told by the sample count.
+   */
+  duration?: number;
 }
 
 export interface Action {

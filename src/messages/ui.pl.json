@@ -2494,7 +2494,7 @@
   "recording-duration-helper": [
     {
       "type": 0,
-      "value": "Długość każdego nagrania gestu. Zakres: "
+      "value": "Długość każdego nagrania. Zakres: "
     },
     {
       "type": 1,
@@ -2510,13 +2510,19 @@
     },
     {
       "type": 0,
-      "value": " s. Zmiany dotyczą wszystkich kolejnych nagrań."
+      "value": " s. Wszystkie nagrania w projekcie mają tę samą długość, więc ustaw ją przed pierwszym nagraniem."
     }
   ],
   "recording-duration-label": [
     {
       "type": 0,
       "value": "Długość nagrania"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "Wszystkie nagrania w tym projekcie mają tę długość. Aby ją zmienić, najpierw usuń wszystkie nagrania."
     }
   ],
   "recording-fingerprint-label": [

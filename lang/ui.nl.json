@@ -1420,12 +1420,16 @@
     "description": "Text in recording dialog"
   },
   "recording-duration-helper": {
-    "defaultMessage": "Lengte van elke gebaaropname. Bereik: {min} s – {max} s. Wijzigingen zijn van toepassing op alle volgende opnames.",
+    "defaultMessage": "Lengte van elke opname. Bereik: {min} s – {max} s. Alle opnames in een project zijn even lang, dus stel dit in vóór de eerste opname.",
     "description": "Helper text for the recording length setting in the settings dialog. {min} and {max} are numbers of seconds"
   },
   "recording-duration-label": {
     "defaultMessage": "Opnameduur",
     "description": "Label for the recording length setting in the settings dialog"
+  },
+  "recording-duration-locked-helper": {
+    "defaultMessage": "Alle opnames in dit project hebben deze lengte. Verwijder eerst alle opnames om dit te wijzigen.",
+    "description": "Helper text for the recording length setting while the project has recordings, which keeps the length fixed"
   },
   "recording-fingerprint-label": {
     "defaultMessage": "heatmap met Calliope mini x, y, z accelerometer data functies voor één opname",

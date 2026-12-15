@@ -1420,12 +1420,16 @@
     "description": "Text in recording dialog"
   },
   "recording-duration-helper": {
-    "defaultMessage": "Durée de chaque enregistrement de geste. Plage : {min} s – {max} s. Les modifications s'appliquent à tous les enregistrements suivants.",
+    "defaultMessage": "Durée de chaque enregistrement. Plage : {min} s – {max} s. Tous les enregistrements d'un projet ont la même durée ; choisis-la avant le premier enregistrement.",
     "description": "Helper text for the recording length setting in the settings dialog. {min} and {max} are numbers of seconds"
   },
   "recording-duration-label": {
     "defaultMessage": "Durée d'enregistrement",
     "description": "Label for the recording length setting in the settings dialog"
+  },
+  "recording-duration-locked-helper": {
+    "defaultMessage": "Tous les enregistrements de ce projet ont cette durée. Pour la modifier, supprime d'abord tous les enregistrements.",
+    "description": "Helper text for the recording length setting while the project has recordings, which keeps the length fixed"
   },
   "recording-fingerprint-label": {
     "defaultMessage": "carte thermique montrant les fonctionnalités des données de l'accéléromètre Calliope mini x, y, z pour un enregistrement",
