@@ -1,8 +1,8 @@
 # Upstream review: microbit-foundation/ml-trainer since #623
 
-Date: 2026-12-15. Status: package 1 is ported (the recording buffer in #31,
-sized for twice the longest recording length instead of 512 samples); the
-rest is not.
+Date: 2026-12-15. Status: packages 1 (the recording buffer in #31, sized
+for twice the longest recording length instead of 512 samples), 2 (#33) and 3
+(#34) are ported; package 4 and the optional changes are not.
 
 ## Scope
 
