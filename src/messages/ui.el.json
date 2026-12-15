@@ -1448,7 +1448,7 @@
   "homepage-title": [
     {
       "type": 0,
-      "value": "Calliope-ML"
+      "value": "KI-Training"
     }
   ],
   "homepage-video-alt": [
@@ -2182,7 +2182,7 @@
   "open-shared-project-description": [
     {
       "type": 0,
-      "value": "Αυτό είναι ένα κοινόχρηστο έργο Microsoft MakeCode συμβατό με το ML-Machine."
+      "value": "Αυτό είναι ένα κοινόχρηστο έργο Microsoft MakeCode συμβατό με το KI-Training."
     }
   ],
   "open-shared-project-error-description": [
@@ -2194,7 +2194,7 @@
   "open-shared-project-title": [
     {
       "type": 0,
-      "value": "Άνοιγμα κοινόχρηστου έργου ML-Machine"
+      "value": "Άνοιγμα κοινόχρηστου έργου KI-Training"
     }
   ],
   "other-tabs-body1": [
