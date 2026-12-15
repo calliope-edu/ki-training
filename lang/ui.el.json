@@ -1,0 +1,1810 @@
+{
+  "aarhus-university-alt": {
+    "defaultMessage": "Aarhus University",
+    "description": "Alt text for Aarhus University logo in about dialog"
+  },
+  "about": {
+    "defaultMessage": "Σχετικά",
+    "description": "Menu item link to view information about app"
+  },
+  "about-dialog-alt": {
+    "defaultMessage": "Πλακέτα Calliope mini που εμφανίζει μια καρδιά στην οθόνη LED",
+    "description": "Alt text for image in about dialog"
+  },
+  "about-dialog-title": {
+    "defaultMessage": "Αναπτύχθηκε σε συνεργασία με το <link>Center for Computational Thinking and Design, Aarhus University</link>",
+    "description": "Title of about dialog"
+  },
+  "accelerometer-image-alt": {
+    "defaultMessage": "Calliope mini που δείχνει τον άξονα X να διασχίζει το μπροστινό μέρος, τον άξονα Y να κατευθύνεται πάνω και κάτω, τον άξονα Z από πίσω προς τα μπροστά",
+    "description": "Alt text for image showing the board-relative directions of the X/Y/Z dimensions of the Calliope mini accelerometer"
+  },
+  "accessibility": {
+    "defaultMessage": "Προσβασιμότητα",
+    "description": "Menu item for link to accessibility site"
+  },
+  "action-label": {
+    "defaultMessage": "Ενέργεια",
+    "description": "Label for a movement-related action, e.g. clapping"
+  },
+  "action-label-tooltip-aria": {
+    "defaultMessage": "Επεξήγηση ενέργειας",
+    "description": "Aria label for action tooltip icon"
+  },
+  "action-length-error": {
+    "defaultMessage": "Τα ονόματα των ενεργειών δεν μπορούν να έχουν περισσότερους από {maxLen} χαρακτήρες.",
+    "description": "Error message shown when an action name is too long"
+  },
+  "action-name-placeholder": {
+    "defaultMessage": "Όνομα ενέργειας",
+    "description": "Placeholder text for user supplied name of a movement-related action, e.g. clapping"
+  },
+  "action-region": {
+    "defaultMessage": "Ενέργεια «{action}»",
+    "description": "Region label for action row"
+  },
+  "action-tooltip": {
+    "defaultMessage": "Ο τύπος της κίνησης που θέλεις να αναγνωρίζει το {appNameFull}, π.χ. «κούνημα» ή «παλαμάκια».",
+    "description": "Tooltip explaining action"
+  },
+  "actions-label": {
+    "defaultMessage": "Ενέργειες",
+    "description": "Label for Actions"
+  },
+  "add-action-action": {
+    "defaultMessage": "Προσθήκη ενέργειας",
+    "description": "Button to add an action (movement related, e.g. clapping)"
+  },
+  "ai-activity-timer-resource-title": {
+    "defaultMessage": "Χρονόμετρο δραστηριότητας AI",
+    "description": "Home page resource card title"
+  },
+  "ai-storytelling-friend-resource-title": {
+    "defaultMessage": "Φίλος αφήγησης ιστοριών με AI",
+    "description": "Home page resource card title"
+  },
+  "back-action": {
+    "defaultMessage": "Πίσω",
+    "description": "Back button text"
+  },
+  "back-to-data-samples-action": {
+    "defaultMessage": "Επεξεργασία δειγμάτων δεδομένων",
+    "description": "Back button text"
+  },
+  "blocks-preview-title": {
+    "defaultMessage": "Προεπισκόπηση μπλοκ",
+    "description": "Blocks preview heading text"
+  },
+  "bluetooth-unsupported-advice": {
+    "defaultMessage": "Συνιστούμε τον Google Chrome ή τον Microsoft Edge ώστε να μπορείς να συνδεθείς απευθείας στο Calliope mini.",
+    "description": "Note on supported browsers"
+  },
+  "bluetooth-unsupported-explain": {
+    "defaultMessage": "Δυστυχώς, αυτός ο περιηγητής δεν υποστηρίζει WebUSB και Web Bluetooth. Αυτό σημαίνει ότι δεν μπορείς να συνδεθείς σε ένα Calliope mini για να καταγράψεις τα δείγματα δεδομένων που χρειάζονται για την εκπαίδευση ενός μοντέλου μηχανικής μάθησης.",
+    "description": "Note on supported browsers"
+  },
+  "bluetooth-unsupported-header": {
+    "defaultMessage": "Αυτός ο περιηγητής δεν υποστηρίζεται",
+    "description": "Heading for browser support dialog"
+  },
+  "campus-connect-needs-program": {
+    "defaultMessage": "To record and test it needs the data collection program. Connect transfers it.",
+    "description": "Live graph hint in Calliope Campus below campus-microbit-usb-connected (or campus-microbit-ble-connected when the mini is also on USB), above campus-transfer-program-action"
+  },
+  "campus-connect-needs-serial": {
+    "defaultMessage": "Προς το παρόν μόνο για μεταφορά. Για καταγραφή και δοκιμή, το Calliope mini 2 χρειάζεται και σύνδεση δεδομένων: επίλεξε «CDC – COM …» στο επόμενο παράθυρο.",
+    "description": "Live graph hint in Calliope Campus below campus-microbit-usb-connected when a Calliope mini 2 is connected via USB only to transfer programs (its serial line is not connected), above campus-connect-serial-action"
+  },
+  "campus-connect-needs-usb": {
+    "defaultMessage": "Για καταγραφή και δοκιμή χρειάζεται το πρόγραμμα συλλογής δεδομένων. Σύνδεσε το Calliope mini με ένα καλώδιο USB για να το μεταφέρεις.",
+    "description": "Live graph hint in Calliope Campus below campus-microbit-ble-connected when the mini is on Bluetooth only, where the program cannot be transferred"
+  },
+  "campus-connect-serial-action": {
+    "defaultMessage": "Δημιουργία σύνδεσης δεδομένων",
+    "description": "Button in Calliope Campus that connects the serial line (data link) of a Calliope mini 2 that is connected via USB only to transfer programs"
+  },
+  "campus-connect-serial-action-aria": {
+    "defaultMessage": "Δημιουργία σύνδεσης δεδομένων με το Calliope mini 2",
+    "description": "Aria label for campus-connect-serial-action"
+  },
+  "campus-microbit-ble-connected": {
+    "defaultMessage": "Your Calliope mini is connected via Bluetooth",
+    "description": "Live graph status in Calliope Campus when the Calliope mini is connected via Bluetooth in the Campus connection widget but does not run the data collection program"
+  },
+  "campus-microbit-usb-connected": {
+    "defaultMessage": "Your Calliope mini is connected via USB",
+    "description": "Live graph status in Calliope Campus when the Calliope mini is connected via USB only in the Campus connection widget but does not run the ML data program"
+  },
+  "campus-transfer-program-action": {
+    "defaultMessage": "Μεταφορά προγράμματος",
+    "description": "Button in Calliope Campus that transfers the data collection program to the Calliope mini over USB"
+  },
+  "campus-transfer-program-action-aria": {
+    "defaultMessage": "Μεταφορά του προγράμματος συλλογής δεδομένων στο Calliope mini",
+    "description": "Aria label for campus-transfer-program-action"
+  },
+  "cancel-action": {
+    "defaultMessage": "Άκυρο",
+    "description": "Cancel button text"
+  },
+  "cancel-recording-action": {
+    "defaultMessage": "Ακύρωση εγγραφής",
+    "description": "Button label to cancel a movement data recording"
+  },
+  "certainty-label": {
+    "defaultMessage": "Βεβαιότητα",
+    "description": "Heading for certainty column"
+  },
+  "certainty-label-tooltip-aria": {
+    "defaultMessage": "Επεξήγηση βεβαιότητας",
+    "description": "Aria label for code certainty icon"
+  },
+  "certainty-percentage-label": {
+    "defaultMessage": "βεβαιότητα για {action}: {currentConfidence} τοις εκατό",
+    "description": "Label for certainty of an action"
+  },
+  "certainty-tooltip": {
+    "defaultMessage": "Πόσο σίγουρο είναι το μοντέλο ότι αυτή τη στιγμή κάνεις κάθε ενέργεια.",
+    "description": "Tooltip for certainty column"
+  },
+  "click-to-reload-page-action": {
+    "defaultMessage": "Κάνε κλικ για να επαναφορτωθεί η σελίδα",
+    "description": "Reload page button text"
+  },
+  "close-action": {
+    "defaultMessage": "Κλείσιμο",
+    "description": "Close button text or label"
+  },
+  "code-download-error": {
+    "defaultMessage": "Σφάλμα κατά τη λήψη του κώδικα του έργου",
+    "description": "Title for error message relating to project loading"
+  },
+  "code-label": {
+    "defaultMessage": "Κώδικας",
+    "description": "Code column heading"
+  },
+  "code-label-tooltip-aria": {
+    "defaultMessage": "Επεξήγηση κώδικα",
+    "description": "Aria label for code tooltip icon"
+  },
+  "code-tooltip": {
+    "defaultMessage": "Αυτά είναι τα μπλοκ MakeCode για κάθε ενέργεια που εντοπίζεται όταν μεταφέρεις το μοντέλο ML και τον κώδικα σε ένα Calliope mini",
+    "description": "Code column heading tooltip"
+  },
+  "confirm-action": {
+    "defaultMessage": "Επιβεβαίωση",
+    "description": "Confirm button text"
+  },
+  "confirm-save-action": {
+    "defaultMessage": "Επιβεβαίωση και αποθήκευση",
+    "description": "Confirm and save action label"
+  },
+  "connect-action": {
+    "defaultMessage": "Σύνδεση",
+    "description": "Connect action to connect to data collection Calliope mini via Bluetooth or Calliope mini radio"
+  },
+  "connect-action-aria": {
+    "defaultMessage": "Σύνδεση με το Calliope mini",
+    "description": "Connect action to connect to data collection Calliope mini via Bluetooth or Calliope mini radio"
+  },
+  "connect-battery-heading": {
+    "defaultMessage": "Αποσύνδεσε το USB και σύνδεσε τη θήκη μπαταριών",
+    "description": "Battery connection dialog "
+  },
+  "connect-battery-holder": {
+    "defaultMessage": "Θήκη μπαταριών",
+    "description": "Label for battery holder icon"
+  },
+  "connect-battery-link": {
+    "defaultMessage": "Μπορείς να στερεώσεις το Calliope mini στον καρπό σου ή σε ένα αντικείμενο",
+    "description": "Battery connection dialog"
+  },
+  "connect-battery-subtitle": {
+    "defaultMessage": "Αποσύνδεσε το Calliope mini από τον υπολογιστή και σύνδεσε τη θήκη μπαταριών.",
+    "description": "Battery connection dialog"
+  },
+  "connect-bluetooth-cancelled-connection": {
+    "defaultMessage": "Δεν επέλεξες ένα Calliope mini. Θέλεις να δοκιμάσεις ξανά;",
+    "description": "Error when the user cancelled the Web Bluetooth permission/device selection dialog"
+  },
+  "connect-bluetooth-heading": {
+    "defaultMessage": "Σύνδεση με Web Bluetooth",
+    "description": "Connection dialogs"
+  },
+  "connect-bluetooth-invalid-pattern": {
+    "defaultMessage": "Το μοτίβο που σχεδίασες δεν είναι έγκυρο.",
+    "description": "Error when the bluetooth pattern is incomplete "
+  },
+  "connect-bluetooth-start-heading": {
+    "defaultMessage": "Τι χρειάζεσαι για να συνδεθείς με Web Bluetooth",
+    "description": "Connection dialog heading"
+  },
+  "connect-bluetooth-start-requirements1": {
+    "defaultMessage": "1 Calliope mini",
+    "description": "Label for icon of single Calliope mini"
+  },
+  "connect-bluetooth-start-requirements2-subtitle": {
+    "defaultMessage": "με σύνδεση στο Internet, θύρα USB και Web Bluetooth",
+    "description": "Under heading 'Computer' this lists the features the computer needs"
+  },
+  "connect-bluetooth-start-switch-radio": {
+    "defaultMessage": "Σύνδεση μέσω ραδιοεπικοινωνίας Calliope mini",
+    "description": "Link to alternative connection method"
+  },
+  "connect-cable-alt": {
+    "defaultMessage": "κίνηση που δείχνει ένα καλώδιο USB να συνδέεται στο πάνω μέρος ενός Calliope mini",
+    "description": "Alt text"
+  },
+  "connect-cable-download-project-subtitle": {
+    "defaultMessage": "Σύνδεσε ένα Calliope mini σε αυτόν τον υπολογιστή με ένα καλώδιο USB για να κατεβάσεις το πρόγραμμα μηχανικής μάθησης MakeCode σε αυτό.",
+    "description": "Download project dialog"
+  },
+  "connect-cable-heading": {
+    "defaultMessage": "Σύνδεσε το καλώδιο USB στο Calliope mini",
+    "description": "Connect cable dialog heading"
+  },
+  "connect-cable-skip": {
+    "defaultMessage": "Παράλειψη: το πρόγραμμα έχει ήδη ληφθεί;",
+    "description": "Link to skip"
+  },
+  "connect-cable-subtitle": {
+    "defaultMessage": "Σύνδεσε το Calliope mini σε αυτόν τον υπολογιστή με ένα καλώδιο USB ώστε να μπορεί να γίνει λήψη του προγράμματος συλλογής δεδομένων.",
+    "description": "Project download instructions"
+  },
+  "connect-computer": {
+    "defaultMessage": "Υπολογιστής",
+    "description": "Label for computer icon in connection dialog"
+  },
+  "connect-data-collection-heading": {
+    "defaultMessage": "Σύνδεσε το καλώδιο USB στο Calliope mini 1",
+    "description": "Connection dialog heading"
+  },
+  "connect-data-collection-subtitle": {
+    "defaultMessage": "Σύνδεσε το πρώτο Calliope mini σε αυτόν τον υπολογιστή με ένα καλώδιο USB ώστε να μπορεί να γίνει λήψη του προγράμματος συλλογής δεδομένων. Αυτό είναι το Calliope mini που θα χρησιμοποιήσεις για να συλλέγεις δείγματα δεδομένων.",
+    "description": "Connection dialog subtitle"
+  },
+  "connect-failed-bluetooth-heading": {
+    "defaultMessage": "Η σύνδεση με το Calliope mini απέτυχε",
+    "description": "Bluetooth connection error message"
+  },
+  "connect-failed-bluetooth1": {
+    "defaultMessage": "Δεν ήταν δυνατή η σύνδεση με το Calliope mini συλλογής δεδομένων.",
+    "description": "Bluetooth connection error message"
+  },
+  "connect-failed-bridge-heading": {
+    "defaultMessage": "Η σύνδεση με το Calliope mini ραδιοζεύξης απέτυχε",
+    "description": "Calliope mini radio connection error message"
+  },
+  "connect-failed-bridge1": {
+    "defaultMessage": "Δεν ήταν δυνατή η σύνδεση με το Calliope mini που είναι συνδεδεμένο στον υπολογιστή σου.",
+    "description": "Calliope mini radio connection error message"
+  },
+  "connect-failed-remote-heading": {
+    "defaultMessage": "Η σύνδεση με το Calliope mini συλλογής δεδομένων απέτυχε",
+    "description": "Calliope mini radio connection error message"
+  },
+  "connect-failed-remote1": {
+    "defaultMessage": "Δεν ήταν δυνατή η σύνδεση με το Calliope mini συλλογής δεδομένων.",
+    "description": "Calliope mini radio connection error message"
+  },
+  "connect-help-alt": {
+    "defaultMessage": "Παράθυρο σύνδεσης WebUSB με την καταχώριση Calliope mini σημειωμένη με 1 και το κουμπί Σύνδεση σημειωμένο με 2",
+    "description": "Alt text for image in connect help dialog"
+  },
+  "connect-micro-usb-cable": {
+    "defaultMessage": "Καλώδιο Micro USB",
+    "description": "Label for cable icon in list of requirements"
+  },
+  "connect-or-import": {
+    "defaultMessage": "<link1>Σύνδεσε ένα Calliope mini συλλογής δεδομένων</link1> ή <link2>εισήγαγε δείγματα δεδομένων</link2>",
+    "description": "Empty data samples page text"
+  },
+  "connect-pattern-heading": {
+    "defaultMessage": "Αντίγραψε το μοτίβο",
+    "description": "Heading for Bluetooth pattern connection dialog"
+  },
+  "connect-pattern-input-label": {
+    "defaultMessage": "Στήλη {colNum} - αριθμός αναμμένων LED στην οθόνη του Calliope mini",
+    "description": "Screen reader text for numeric pattern input"
+  },
+  "connect-pattern-subtitle": {
+    "defaultMessage": "Αντίγραψε το μοτίβο που εμφανίζεται στο Calliope mini.",
+    "description": "Instruction for bluetooth pattern dialog"
+  },
+  "connect-popup": {
+    "defaultMessage": "Επίλεξε Calliope mini",
+    "description": "Instruction for dialog that previews the Bluetooth/WebUSB permission dialog"
+  },
+  "connect-popup-bluetooth-alt": {
+    "defaultMessage": "Παράθυρο σύνδεσης Web Bluetooth με την καταχώριση Calliope mini σημειωμένη με 1 και το κουμπί Σύζευξη σημειωμένο με 2",
+    "description": "Alt text"
+  },
+  "connect-popup-bluetooth-instruction2": {
+    "defaultMessage": "Επίλεξε «Σύζευξη»",
+    "description": "Instruction for dialog that previews the Bluetooth/WebUSB permission dialog"
+  },
+  "connect-popup-bluetooth-title": {
+    "defaultMessage": "Σύνδεση με το Calliope mini μέσω Web Bluetooth",
+    "description": "Instruction for dialog that previews the Bluetooth permission dialog"
+  },
+  "connect-popup-instruction-heading": {
+    "defaultMessage": "Στο επόμενο αναδυόμενο παράθυρο",
+    "description": "Instruction for dialog that previews the Bluetooth/WebUSB permission dialog"
+  },
+  "connect-popup-instruction1": {
+    "defaultMessage": "Επίλεξε το Calliope mini σου",
+    "description": "Instruction for dialog that previews the Bluetooth/WebUSB permission dialog"
+  },
+  "connect-popup-usb-bluetooth-data-collection-title": {
+    "defaultMessage": "Λήψη του προγράμματος συλλογής δεδομένων στο Calliope mini",
+    "description": "Instruction for dialog that previews the WebUSB permission dialog"
+  },
+  "connect-popup-usb-radio-data-collection-title": {
+    "defaultMessage": "Λήψη του προγράμματος συλλογής δεδομένων στο Calliope mini 1",
+    "description": "Instruction for dialog that previews the WebUSB permission dialog"
+  },
+  "connect-popup-usb-radio-link-title": {
+    "defaultMessage": "Λήψη του προγράμματος ραδιοζεύξης στο Calliope mini 2",
+    "description": "Instruction for dialog that previews the WebUSB permission dialog"
+  },
+  "connect-popup-webusb-instruction2": {
+    "defaultMessage": "Επίλεξε «Σύνδεση»",
+    "description": "Instruction for dialog that previews the Bluetooth/WebUSB permission dialog"
+  },
+  "connect-radio-data-collection-microbit-description": {
+    "defaultMessage": "Σύνδεσε το Calliope mini συλλογής δεδομένων σε αυτόν τον υπολογιστή για να κατεβάσεις το πρόγραμμα μηχανικής μάθησης MakeCode σε αυτό. Αν φοράς το Calliope mini συλλογής δεδομένων, ίσως χρειαστεί να το βγάλεις.",
+    "description": "Connect radio data collection Calliope mini dialog description"
+  },
+  "connect-radio-data-collection-microbit-title": {
+    "defaultMessage": "Σύνδεσε το καλώδιο USB στο Calliope mini συλλογής δεδομένων",
+    "description": "Connect radio data collection Calliope mini dialog title"
+  },
+  "connect-radio-heading": {
+    "defaultMessage": "Σύνδεση των Calliope mini",
+    "description": "Text shown while radio link and data connection Calliope mini are being connected"
+  },
+  "connect-radio-link-heading": {
+    "defaultMessage": "Σύνδεσε το καλώδιο USB στο Calliope mini 2",
+    "description": "Heading for connecting radio link Calliope mini cable"
+  },
+  "connect-radio-link-subtitle": {
+    "defaultMessage": "Σύνδεσε ένα δεύτερο Calliope mini σε αυτόν τον υπολογιστή με ένα καλώδιο USB ώστε να γίνει λήψη του προγράμματος ραδιοζεύξης. Αυτό το Calliope mini ραδιοζεύξης θα επικοινωνεί με το Calliope mini συλλογής δεδομένων.",
+    "description": "Instruction for connecting radio link Calliope mini cable"
+  },
+  "connect-radio-start-heading": {
+    "defaultMessage": "Τι χρειάζεσαι για να συνδεθείς μέσω ραδιοεπικοινωνίας Calliope mini",
+    "description": "Connection dialog heading"
+  },
+  "connect-radio-start-requirements1": {
+    "defaultMessage": "2 Calliope mini",
+    "description": "Label for icon of two Calliope minis"
+  },
+  "connect-radio-start-requirements1-subtitle": {
+    "defaultMessage": "Μόνο V3",
+    "description": "Shown below 2 Calliope mini label for Calliope mini radio approach"
+  },
+  "connect-radio-start-requirements2-subtitle": {
+    "defaultMessage": "με σύνδεση στο Internet και θύρα USB",
+    "description": "Shown below 'Computer' heading listing additional requirements"
+  },
+  "connect-radio-start-switch-bluetooth": {
+    "defaultMessage": "Σύνδεση μέσω Web Bluetooth",
+    "description": "Link to alternative connection method"
+  },
+  "connect-to-record": {
+    "defaultMessage": "Συνδέσου για να καταγράψεις δείγματα δεδομένων",
+    "description": "Live graph disconnected Calliope mini status message for data samples page"
+  },
+  "connect-to-record-body": {
+    "defaultMessage": "Σύνδεσε ένα Calliope mini για να καταγράψεις ένα δείγμα δεδομένων.",
+    "description": "Insufficient data modal content"
+  },
+  "connect-to-test-model": {
+    "defaultMessage": "Συνδέσου για να δοκιμάσεις το μοντέλο ML σου",
+    "description": "Live graph disconnected Calliope mini status message for test model page"
+  },
+  "connect-to-tour-body": {
+    "defaultMessage": "Πρέπει να συνδέσεις ένα Calliope mini συλλογής δεδομένων για να δεις την ξενάγηση.",
+    "description": "Prompt to connect the app to a Calliope mini"
+  },
+  "connect-troubleshoot": {
+    "defaultMessage": "Αντιμετώπιση προβλημάτων σύνδεσης με το Calliope mini σου",
+    "description": "Link to support article for troubleshooting"
+  },
+  "connect-troubleshooting": {
+    "defaultMessage": "Αντιμετώπιση προβλημάτων",
+    "description": "Troubleshooting heading"
+  },
+  "connect-with-batteries": {
+    "defaultMessage": "με μπαταρίες",
+    "description": "Under header 'Battery holder' this notes that batteries are required"
+  },
+  "connect-with-web-bluetooth": {
+    "defaultMessage": "Σύνδεση με Web Bluetooth",
+    "description": "Connection dialog title"
+  },
+  "connecting": {
+    "defaultMessage": "Σύνδεση…",
+    "description": "Text shown while waiting for bluetooth/radio connection"
+  },
+  "continue-makecode-action": {
+    "defaultMessage": "Συνέχεια στο MakeCode",
+    "description": "Continue to MakeCode editor button text"
+  },
+  "cookies-action": {
+    "defaultMessage": "Cookies",
+    "description": "Action to show dialog to choose website cookie preferences"
+  },
+  "copied": {
+    "defaultMessage": "Αντιγράφηκε",
+    "description": "Displayed as copy button text briefly after successful copy action"
+  },
+  "copy-action": {
+    "defaultMessage": "Αντιγραφή",
+    "description": "Copy button text"
+  },
+  "data-actions-menu": {
+    "defaultMessage": "Ενέργειες δεδομένων",
+    "description": "Aria label for menu"
+  },
+  "data-collection-microbit": {
+    "defaultMessage": "Calliope mini συλλογής δεδομένων",
+    "description": "Data collection Calliope mini image caption"
+  },
+  "data-collection-microbit-label": {
+    "defaultMessage": "διάγραμμα που δείχνει το Calliope mini συλλογής δεδομένων να συνδέεται στον καρπό ενός ατόμου",
+    "description": "Aria label for data collection image"
+  },
+  "data-connection-region": {
+    "defaultMessage": "Σύνδεση δεδομένων Calliope mini",
+    "description": "Region label for data connection area"
+  },
+  "data-features-hide-action": {
+    "defaultMessage": "Απόκρυψη χαρακτηριστικών δεδομένων",
+    "description": "Hide data features button text"
+  },
+  "data-features-show-action": {
+    "defaultMessage": "Εμφάνιση χαρακτηριστικών δεδομένων",
+    "description": "Show data features button text"
+  },
+  "data-preview-title": {
+    "defaultMessage": "Προεπισκόπηση δεδομένων",
+    "description": "Data preview heading text"
+  },
+  "data-samples-actions-region": {
+    "defaultMessage": "Γραμμή εργαλείων δειγμάτων δεδομένων",
+    "description": "Region label for data samples actions"
+  },
+  "data-samples-label": {
+    "defaultMessage": "Δείγματα δεδομένων",
+    "description": "Heading for data samples column"
+  },
+  "data-samples-label-tooltip-aria": {
+    "defaultMessage": "Επεξήγηση δειγμάτων δεδομένων",
+    "description": "Aria label for data samples tooltip icon"
+  },
+  "data-samples-status-count": {
+    "defaultMessage": "{numSamples} δείγματα έχουν καταγραφεί",
+    "description": "Data samples status text"
+  },
+  "data-samples-status-not-enough": {
+    "defaultMessage": "Απαιτούνται τουλάχιστον 3",
+    "description": "Data samples status text"
+  },
+  "data-samples-title": {
+    "defaultMessage": "Δείγματα δεδομένων",
+    "description": "Data samples page title"
+  },
+  "data-samples-tooltip": {
+    "defaultMessage": "Σύντομες συλλογές δεδομένων κίνησης που διαρκούν 1 δευτερόλεπτο. Τα δείγματα δεδομένων σου αποθηκεύονται μόνο στον υπολογιστή σου, δεν αποστέλλονται σε κανέναν άλλο.",
+    "description": "Tooltip for data samples heading"
+  },
+  "default-project-name": {
+    "defaultMessage": "Χωρίς τίτλο",
+    "description": "Default project name"
+  },
+  "delete-action-aria": {
+    "defaultMessage": "Διαγραφή ενέργειας «{action}»",
+    "description": "Aria label for action delete icon"
+  },
+  "delete-action-confirm-heading": {
+    "defaultMessage": "Επιβεβαίωση διαγραφής ενέργειας",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-action-confirm-text": {
+    "defaultMessage": "Είσαι σίγουρος/η ότι θέλεις να διαγράψεις την ενέργεια «{action}»;",
+    "description": "Confirmation dialog text"
+  },
+  "delete-data-samples-action": {
+    "defaultMessage": "Διαγραφή όλων των δειγμάτων δεδομένων",
+    "description": "Menu item to delete data samples"
+  },
+  "delete-data-samples-confirm-heading": {
+    "defaultMessage": "Επιβεβαίωση διαγραφής όλων των δειγμάτων δεδομένων",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-data-samples-confirm-text": {
+    "defaultMessage": "Είσαι σίγουρος/η ότι θέλεις να διαγράψεις όλα τα δείγματα δεδομένων;",
+    "description": "Confirmation dialog text"
+  },
+  "delete-recording-aria": {
+    "defaultMessage": "Διαγραφή εγγραφής {sample} από {numSamples} για την ενέργεια «{action}»",
+    "description": "Aria label for data sample delete action"
+  },
+  "disconnect-action": {
+    "defaultMessage": "Αποσύνδεση",
+    "description": "Disconnect (from bluetooth/radio) action"
+  },
+  "disconnected-during-recording": {
+    "defaultMessage": "Το Calliope mini αποσυνδέθηκε κατά την εγγραφή",
+    "description": "Error when the Calliope mini is disconnected during recording"
+  },
+  "disconnected-warning-bluetooth-heading": {
+    "defaultMessage": "Χάθηκε η σύνδεση με το Calliope mini συλλογής δεδομένων",
+    "description": "Dialog heading"
+  },
+  "disconnected-warning-bluetooth1": {
+    "defaultMessage": "Η σύνδεση με το Calliope mini συλλογής δεδομένων χάθηκε.",
+    "description": "Dialog text"
+  },
+  "disconnected-warning-bluetooth2": {
+    "defaultMessage": "Έλεγξε ότι το Calliope mini:",
+    "description": "Heading for list of things to check"
+  },
+  "disconnected-warning-bluetooth3": {
+    "defaultMessage": "είναι ενεργοποιημένο (το κόκκινο φως στο πίσω μέρος του Calliope mini πρέπει να είναι αναμμένο)",
+    "description": "List item, one of several things to check about the Calliope mini"
+  },
+  "disconnected-warning-bluetooth4": {
+    "defaultMessage": "βρίσκεται κοντά στον υπολογιστή",
+    "description": "List item, one of several things to check about the Calliope mini"
+  },
+  "disconnected-warning-bridge-heading": {
+    "defaultMessage": "Χάθηκε η σύνδεση με το Calliope mini ραδιοζεύξης",
+    "description": "Connection error dialog"
+  },
+  "disconnected-warning-bridge1": {
+    "defaultMessage": "Η σύνδεση με το Calliope mini που είναι συνδεδεμένο στον υπολογιστή σου χάθηκε.",
+    "description": "Connection error dialog"
+  },
+  "disconnected-warning-remote-heading": {
+    "defaultMessage": "Χάθηκε η σύνδεση με το Calliope mini συλλογής δεδομένων",
+    "description": "Connection error dialog"
+  },
+  "disconnected-warning-remote1": {
+    "defaultMessage": "Η σύνδεση με το Calliope mini συλλογής δεδομένων χάθηκε.",
+    "description": "Connection error dialog"
+  },
+  "dont-show-again": {
+    "defaultMessage": "Να μην εμφανιστεί ξανά",
+    "description": "Text to never show a dialog again"
+  },
+  "download-data-samples-action": {
+    "defaultMessage": "Λήψη όλων των δειγμάτων δεδομένων",
+    "description": "Download action"
+  },
+  "download-project-choose-microbit-subtitle": {
+    "defaultMessage": "Η λήψη του έργου σου στο ίδιο Calliope mini θα αποσυνδέσει το Calliope mini από το εργαλείο. Θα χρειαστεί να επανασυνδέσεις το Calliope mini αν θες να καταγράψεις περισσότερα δείγματα δεδομένων.",
+    "description": "Download project choose Calliope mini dialog subtitle"
+  },
+  "download-project-choose-microbit-title": {
+    "defaultMessage": "Ποιο Calliope mini θέλεις να χρησιμοποιήσεις;",
+    "description": "Download project choose Calliope mini dialog title"
+  },
+  "download-project-different-microbit-option": {
+    "defaultMessage": "Διαφορετικό Calliope mini",
+    "description": "Download project different Calliope mini option"
+  },
+  "download-project-intro-description": {
+    "defaultMessage": "Το πρόγραμμά σου περιλαμβάνει το μοντέλο μηχανικής μάθησης που δημιούργησες. Το μοντέλο τρέχει στο Calliope mini ώστε να μπορείς να το χρησιμοποιείς χωρίς να είσαι συνδεδεμένος/η στο {appNameFull}.",
+    "description": "Download project intro dialog description"
+  },
+  "download-project-intro-title": {
+    "defaultMessage": "Λήψη του έργου MakeCode μηχανικής μάθησης",
+    "description": "Download project intro dialog title"
+  },
+  "download-project-same-microbit-option": {
+    "defaultMessage": "Ίδιο Calliope mini",
+    "description": "Download project same Calliope mini option"
+  },
+  "downloading-data-collection-header": {
+    "defaultMessage": "Λήψη του προγράμματος συλλογής δεδομένων",
+    "description": "Progress text"
+  },
+  "downloading-header": {
+    "defaultMessage": "Λήψη προγράμματος στο Calliope mini",
+    "description": "Progress text"
+  },
+  "downloading-radio-link-header": {
+    "defaultMessage": "Λήψη του προγράμματος ραδιοζεύξης",
+    "description": "Progress text"
+  },
+  "downloading-subtitle": {
+    "defaultMessage": "Παρακαλώ περίμενε. Γίνεται λήψη του προγράμματος στο Calliope mini.",
+    "description": "Progress text"
+  },
+  "edit-in-makecode-action": {
+    "defaultMessage": "Επεξεργασία στο MakeCode",
+    "description": "Edit in MakeCode button text"
+  },
+  "estimated-action-aria": {
+    "defaultMessage": "Εκτιμώμενη ενέργεια: «{action}»",
+    "description": "Aria live text for the current estimated action"
+  },
+  "estimated-action-label": {
+    "defaultMessage": "Εκτιμώμενη ενέργεια",
+    "description": "Heading for estimated action area next to the live graph"
+  },
+  "estimated-action-label-tooltip-aria": {
+    "defaultMessage": "Επεξήγηση εκτιμώμενης ενέργειας",
+    "description": "Aria label for estimated action tooltip icon"
+  },
+  "estimated-action-tooltip": {
+    "defaultMessage": "Αυτή είναι η ενέργεια που νομίζει το μοντέλο ότι κάνεις αυτή τη στιγμή.",
+    "description": "Tooltip for the estimated action heading"
+  },
+  "feedback": {
+    "defaultMessage": "Σχόλια",
+    "description": "Action to open a feedback dialog"
+  },
+  "fingerprint-acc-x-tooltip": {
+    "defaultMessage": "Άθροισμα δεδομένων στην κατεύθυνση x",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-acc-y-tooltip": {
+    "defaultMessage": "Άθροισμα δεδομένων στην κατεύθυνση y",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-acc-z-tooltip": {
+    "defaultMessage": "Άθροισμα δεδομένων στην κατεύθυνση z",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-max-x-tooltip": {
+    "defaultMessage": "Μέγιστο σημείο μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση x",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-max-y-tooltip": {
+    "defaultMessage": "Μέγιστο σημείο μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση y",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-max-z-tooltip": {
+    "defaultMessage": "Μέγιστο σημείο μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση z",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-mean-x-tooltip": {
+    "defaultMessage": "Μέση τιμή για τα δεδομένα στην κατεύθυνση x",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-mean-y-tooltip": {
+    "defaultMessage": "Μέση τιμή για τα δεδομένα στην κατεύθυνση y",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-mean-z-tooltip": {
+    "defaultMessage": "Μέση τιμή για τα δεδομένα στην κατεύθυνση z",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-min-x-tooltip": {
+    "defaultMessage": "Ελάχιστο σημείο μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση x",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-min-y-tooltip": {
+    "defaultMessage": "Ελάχιστο σημείο μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση y",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-min-z-tooltip": {
+    "defaultMessage": "Ελάχιστο σημείο μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση z",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-peaks-x-tooltip": {
+    "defaultMessage": "Αριθμός ακραίων τιμών μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση x",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-peaks-y-tooltip": {
+    "defaultMessage": "Αριθμός ακραίων τιμών μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση y",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-peaks-z-tooltip": {
+    "defaultMessage": "Αριθμός ακραίων τιμών μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση z",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-rms-x-tooltip": {
+    "defaultMessage": "Ενεργός τιμή (RMS) για όλα τα σημεία δεδομένων στην κατεύθυνση x",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-rms-y-tooltip": {
+    "defaultMessage": "Ενεργός τιμή (RMS) για όλα τα σημεία δεδομένων στην κατεύθυνση y",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-rms-z-tooltip": {
+    "defaultMessage": "Ενεργός τιμή (RMS) για όλα τα σημεία δεδομένων στην κατεύθυνση z",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-std-x-tooltip": {
+    "defaultMessage": "Μέση απόκλιση από το 0 μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση x",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-std-y-tooltip": {
+    "defaultMessage": "Μέση απόκλιση από το 0 μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση y",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-std-z-tooltip": {
+    "defaultMessage": "Μέση απόκλιση από το 0 μεταξύ όλων των σημείων δεδομένων στην κατεύθυνση z",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-zcr-x-tooltip": {
+    "defaultMessage": "Ρυθμός με τον οποίο η επιτάχυνση μεταβαίνει μεταξύ θετικών και αρνητικών τιμών για τα σημεία δεδομένων στην κατεύθυνση x",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-zcr-y-tooltip": {
+    "defaultMessage": "Ρυθμός με τον οποίο η επιτάχυνση μεταβαίνει μεταξύ θετικών και αρνητικών τιμών για τα σημεία δεδομένων στην κατεύθυνση y",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "fingerprint-zcr-z-tooltip": {
+    "defaultMessage": "Ρυθμός με τον οποίο η επιτάχυνση μεταβαίνει μεταξύ θετικών και αρνητικών τιμών για τα σημεία δεδομένων στην κατεύθυνση z",
+    "description": "Tooltip for data feature of a recording"
+  },
+  "firmware-outdated-content1": {
+    "defaultMessage": "Η σύνδεση με το Calliope mini απέτυχε επειδή το firmware στο Calliope mini σου είναι πολύ παλιό.",
+    "description": "Connection error dialog"
+  },
+  "firmware-outdated-content2": {
+    "defaultMessage": "Πρέπει να <link>ενημερώσεις το firmware σου</link> πριν μπορέσεις να συνδεθείς σε αυτό το Calliope mini.",
+    "description": "Connection error dialog"
+  },
+  "firmware-outdated-heading": {
+    "defaultMessage": "Απαιτείται ενημέρωση firmware",
+    "description": "Connection error dialog"
+  },
+  "get-started-action": {
+    "defaultMessage": "Ξεκίνα",
+    "description": "Get started action"
+  },
+  "go-action": {
+    "defaultMessage": "Πάμε",
+    "description": "Go action"
+  },
+  "graph-color-scheme": {
+    "defaultMessage": "Σχήμα χρωμάτων γραφήματος",
+    "description": "Graph colour scheme setting label"
+  },
+  "graph-color-scheme-color-blind-1": {
+    "defaultMessage": "Εναλλακτικό για αχρωματοψία 1",
+    "description": "Graph colour scheme option"
+  },
+  "graph-color-scheme-color-blind-2": {
+    "defaultMessage": "Εναλλακτικό για αχρωματοψία 2",
+    "description": "Graph colour scheme option"
+  },
+  "graph-color-scheme-default": {
+    "defaultMessage": "Προεπιλογή (κόκκινο, μπλε, πράσινο)",
+    "description": "Graph colour scheme option"
+  },
+  "graph-line-scheme": {
+    "defaultMessage": "Στυλ γραμμών γραφήματος",
+    "description": "Graph line scheme setting label"
+  },
+  "graph-line-scheme-accessible": {
+    "defaultMessage": "Προσβάσιμες γραμμές (συνεχείς, διακεκομμένες, τελείες)",
+    "description": "Graph line scheme option"
+  },
+  "graph-line-scheme-solid": {
+    "defaultMessage": "Συνεχείς γραμμές",
+    "description": "Graph line scheme option"
+  },
+  "graph-line-weight": {
+    "defaultMessage": "Πάχος γραμμών γραφήματος",
+    "description": "Graph line weight setting label"
+  },
+  "graph-line-weight-default": {
+    "defaultMessage": "Προεπιλογή",
+    "description": "Graph line weight option"
+  },
+  "graph-line-weight-thick": {
+    "defaultMessage": "Παχύ",
+    "description": "Graph line weight option"
+  },
+  "graph-preview": {
+    "defaultMessage": "Προεπισκόπηση γραφήματος",
+    "description": "Label for preview of the graph shown in the settings dialog"
+  },
+  "help-label": {
+    "defaultMessage": "Βοήθεια",
+    "description": "Help icon aria label"
+  },
+  "help-support": {
+    "defaultMessage": "Βοήθεια & υποστήριξη",
+    "description": "Link or menu item link to support site"
+  },
+  "help-translate": {
+    "defaultMessage": "Βοήθησε στη μετάφραση",
+    "description": "Help translate  menu option text"
+  },
+  "home-action": {
+    "defaultMessage": "Αρχική",
+    "description": "Home button text"
+  },
+  "homepage": {
+    "defaultMessage": "Αρχική σελίδα",
+    "description": "Link to home page"
+  },
+  "homepage-alt": {
+    "defaultMessage": "γράφημα που δείχνει τις γραμμές x, y, z που αναπαριστούν τα δεδομένα του επιταχυνσιόμετρου του Calliope mini με χέρια που χτυπούν παλαμάκια από πάνω",
+    "description": "Alt text for image in homepage"
+  },
+  "homepage-alt-graph": {
+    "defaultMessage": "γράφημα που δείχνει τις γραμμές x, y, z που αναπαριστούν τα δεδομένα του επιταχυνσιόμετρου του Calliope mini",
+    "description": "Alt text for image in homepage"
+  },
+  "homepage-alt-hands": {
+    "defaultMessage": "χέρια που χτυπούν παλαμάκια",
+    "description": "Alt text for image in homepage"
+  },
+  "homepage-description": {
+    "defaultMessage": "Εκπαίδευσε ένα μοντέλο μηχανικής μάθησης με τα δικά σου δεδομένα κίνησης και τρέξε το στο Calliope mini σου.",
+    "description": "Home page description"
+  },
+  "homepage-how-it-works": {
+    "defaultMessage": "Έτσι μοιάζει ένα νευρωνικό δίκτυο",
+    "description": "Home page section heading"
+  },
+  "homepage-how-it-works-paragraph": {
+    "defaultMessage": "Δες το βίντεο για να ξεκινήσεις. Μάθε περισσότερα στον <link>οδηγό χρήστη</link>.",
+    "description": "Home page content under the video"
+  },
+  "homepage-projects": {
+    "defaultMessage": "Έργα",
+    "description": "Home page section heading"
+  },
+  "homepage-projects-more": {
+    "defaultMessage": "Εξερεύνησε περισσότερο <link>περιεχόμενο και πόρους για το Calliope mini και την AI</link>.",
+    "description": "Link back to AI landing page"
+  },
+  "homepage-step-by-step": {
+    "defaultMessage": "Βήμα προς βήμα",
+    "description": "Home page section heading"
+  },
+  "homepage-subtitle": {
+    "defaultMessage": "Δημιούργησε AI στο Calliope mini σου χρησιμοποιώντας κίνηση και μηχανική μάθηση.",
+    "description": "Home page subtitle"
+  },
+  "homepage-title": {
+    "defaultMessage": "KI-Training",
+    "description": "Main heading on the home page"
+  },
+  "homepage-video-alt": {
+    "defaultMessage": "Εισαγωγικό βίντεο",
+    "description": "Home page video alt text"
+  },
+  "import-data-samples-action": {
+    "defaultMessage": "Εισαγωγή δειγμάτων δεδομένων",
+    "description": "Data samples action"
+  },
+  "import-error-dialog-content": {
+    "defaultMessage": "Μόνο αρχεία hex MakeCode ή αρχεία δειγμάτων δεδομένων (.json) μπορούν να ανοιχτούν από το {appNameFull}.",
+    "description": "Content of import error dialog"
+  },
+  "import-error-dialog-title": {
+    "defaultMessage": "Μη υποστηριζόμενος τύπος αρχείου",
+    "description": "Title of import error dialog"
+  },
+  "incompatible-device-body-alt": {
+    "defaultMessage": "Πήγαινε πίσω για να επιλέξεις διαφορετικό Calliope mini ή <link>αποθήκευσε το hex του έργου</link>, το οποίο μπορεί αργότερα να μεταφερθεί σε ένα Calliope mini V3.",
+    "description": "Incompatible device dialog body text"
+  },
+  "incompatible-device-body1": {
+    "defaultMessage": "Συνέχισε στο MakeCode για να επεξεργαστείς το πρόγραμμα. Στη συνέχεια μπορείς να αποθηκεύσεις το hex του έργου, το οποίο μπορεί να μεταφερθεί σε ένα Calliope mini V3.",
+    "description": "Incompatible device dialog body text"
+  },
+  "incompatible-device-body2": {
+    "defaultMessage": "Εναλλακτικά, <link>αποθήκευσε το hex του έργου</link> χωρίς να χρησιμοποιήσεις το MakeCode.",
+    "description": "Incompatible device dialog body text"
+  },
+  "incompatible-device-heading": {
+    "defaultMessage": "Μη συμβατή συσκευή",
+    "description": "Incompatible device dialog heading"
+  },
+  "incompatible-device-subtitle": {
+    "defaultMessage": "Χρησιμοποιείς ένα Calliope mini V1, αλλά τα έργα μηχανικής μάθησης χρειάζονται τον ταχύτερο επεξεργαστή ενός Calliope mini V3. <link>Μάθε περισσότερα για τις εκδόσεις του Calliope mini.</link>",
+    "description": "Incompatible device dialog subtitle"
+  },
+  "insufficient-data-body": {
+    "defaultMessage": "Χρειάζεσαι τουλάχιστον 3 δείγματα δεδομένων για 2 ενέργειες για να εκπαιδεύσεις το μοντέλο.",
+    "description": "Insufficient data modal content"
+  },
+  "insufficient-data-title": {
+    "defaultMessage": "Δεν έχεις αρκετά δεδομένα",
+    "description": "Insufficient data modal title"
+  },
+  "language": {
+    "defaultMessage": "Γλώσσα",
+    "description": "Language option text"
+  },
+  "language-fully-supported-heading": {
+    "defaultMessage": "Πλήρως υποστηριζόμενη",
+    "description": "Fully supported languages heading text"
+  },
+  "language-partially-supported-heading": {
+    "defaultMessage": "Μερικώς υποστηριζόμενη",
+    "description": "Partially supported languages heading text"
+  },
+  "language-support-checked": {
+    "defaultMessage": "Υποστηρίζεται",
+    "description": "Aria label for ticked checkbox for language support"
+  },
+  "language-support-unchecked": {
+    "defaultMessage": "Δεν υποστηρίζεται",
+    "description": "Aria label for unticked checkbox for language support"
+  },
+  "language-supported-for": {
+    "defaultMessage": "Υποστηριζόμενες μεταφράσεις για:",
+    "description": "Text introducing list of translated areas for a given language (areas: Microsoft MakeCode, Calliope mini ML-Machine UI itself)"
+  },
+  "language-toast-title": {
+    "defaultMessage": "Η γλώσσα δεν υποστηρίζεται πλήρως",
+    "description": "Language support toast notification title"
+  },
+  "learn-about-firewall-requirements-action": {
+    "defaultMessage": "Μάθε για τις απαιτήσεις του τείχους προστασίας",
+    "description": "Link to support article for firewall requirements"
+  },
+  "led-icon-option-angry": {
+    "defaultMessage": "Θυμωμένο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-asleep": {
+    "defaultMessage": "Κοιμισμένο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-butterfly": {
+    "defaultMessage": "Πεταλούδα",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-chessboard": {
+    "defaultMessage": "Σκακιέρα",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-confused": {
+    "defaultMessage": "Μπερδεμένο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-cow": {
+    "defaultMessage": "Αγελάδα",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-diamond": {
+    "defaultMessage": "Ρόμβος",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-duck": {
+    "defaultMessage": "Πάπια",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-eighthnote": {
+    "defaultMessage": "Όγδοο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-fabulous": {
+    "defaultMessage": "Υπέροχο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-ghost": {
+    "defaultMessage": "Φάντασμα",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-giraffe": {
+    "defaultMessage": "Καμηλοπάρδαλη",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-happy": {
+    "defaultMessage": "Χαρούμενο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-heart": {
+    "defaultMessage": "Καρδιά",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-house": {
+    "defaultMessage": "Σπίτι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-lefttriangle": {
+    "defaultMessage": "Αριστερό τρίγωνο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-meh": {
+    "defaultMessage": "Έτσι κι έτσι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-no": {
+    "defaultMessage": "Όχι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-off": {
+    "defaultMessage": "Σβηστό",
+    "description": "Icon option."
+  },
+  "led-icon-option-pitchfork": {
+    "defaultMessage": "Δίκρανο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-quarternote": {
+    "defaultMessage": "Τέταρτο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-rabbit": {
+    "defaultMessage": "Κουνέλι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-rollerskate": {
+    "defaultMessage": "Πατίνι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-sad": {
+    "defaultMessage": "Λυπημένο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-scissors": {
+    "defaultMessage": "Ψαλίδι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-silly": {
+    "defaultMessage": "Ανόητο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-skull": {
+    "defaultMessage": "Νεκροκεφαλή",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-smalldiamond": {
+    "defaultMessage": "Μικρός ρόμβος",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-smallheart": {
+    "defaultMessage": "Μικρή καρδιά",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-smallsquare": {
+    "defaultMessage": "Μικρό τετράγωνο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-snake": {
+    "defaultMessage": "Φίδι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-square": {
+    "defaultMessage": "Τετράγωνο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-stickfigure": {
+    "defaultMessage": "Ανθρωπάκι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-surprised": {
+    "defaultMessage": "Έκπληκτο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-sword": {
+    "defaultMessage": "Σπαθί",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-target": {
+    "defaultMessage": "Στόχος",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-tortoise": {
+    "defaultMessage": "Χελώνα",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-triangle": {
+    "defaultMessage": "Τρίγωνο",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-tshirt": {
+    "defaultMessage": "Μπλουζάκι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-umbrella": {
+    "defaultMessage": "Ομπρέλα",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "led-icon-option-yes": {
+    "defaultMessage": "Ναι",
+    "description": "Makecode icon option. The translation should match MakeCode translations."
+  },
+  "live-data-graph": {
+    "defaultMessage": "Γράφημα ζωντανών δεδομένων",
+    "description": "Title for live data graph"
+  },
+  "live-graph": {
+    "defaultMessage": "Ζωντανό γράφημα",
+    "description": "Heading for live graph"
+  },
+  "live-graph-tooltip": {
+    "defaultMessage": "Αυτό το γράφημα δείχνει τα δεδομένα κίνησης από το επιταχυνσιόμετρο του Calliope mini σε πραγματικό χρόνο. Δοκίμασε να κουνήσεις το Calliope mini συλλογής δεδομένων για να δεις τους άξονες X, Y και Z να αλλάζουν. Κάθε χρωματιστή γραμμή αναπαριστά μια διαφορετική κατεύθυνση (διάσταση) στην οποία κουνάς το Calliope mini.",
+    "description": "Tooltip for live graph heading"
+  },
+  "live-graph-tooltip-aria": {
+    "defaultMessage": "Επεξήγηση ζωντανού γραφήματος",
+    "description": "Aria label for live graph tooltip icon"
+  },
+  "loading": {
+    "defaultMessage": "Φόρτωση",
+    "description": "Aria label for loading spinner"
+  },
+  "main-menu": {
+    "defaultMessage": "Κύριο μενού",
+    "description": "Main menu label"
+  },
+  "makecode-back-alt": {
+    "defaultMessage": "Εικονίδιο αριστερού βέλους για επιστροφή στο MakeCode",
+    "description": "Testing model page title"
+  },
+  "makecode-block-alt-prefix": {
+    "defaultMessage": "Μπλοκ MakeCode:",
+    "description": "Makecode block alt text prefix"
+  },
+  "makecode-block-show-icon": {
+    "defaultMessage": "εμφάνιση εικονιδίου",
+    "description": "Makecode block text. The translation should match MakeCode translations."
+  },
+  "makecode-load-error-dialog-body": {
+    "defaultMessage": "{appNameFull} απέτυχε να φορτώσει το MakeCode. Έλεγξε τη σύνδεσή σου στο Internet, επαναφόρτωσε τη σελίδα και δοκίμασε ξανά.",
+    "description": "Content of MakeCode load error dialog"
+  },
+  "makecode-load-error-dialog-title": {
+    "defaultMessage": "Δεν ήταν δυνατή η φόρτωση του Microsoft MakeCode",
+    "description": "Title of MakeCode load error dialog"
+  },
+  "microbit-not-connected": {
+    "defaultMessage": "Το Calliope mini σου δεν είναι συνδεδεμένο",
+    "description": "Live graph disconnected Calliope mini status message"
+  },
+  "ml.onStart|block": {
+    "defaultMessage": "στην έναρξη του ML $event",
+    "description": "This string should be a Crowdin duplicate of the MakeCode extension block with the same text and use the same translation."
+  },
+  "more-edit-in-makecode-options": {
+    "defaultMessage": "Περισσότερες επιλογές επεξεργασίας στο MakeCode",
+    "description": "Aria label for the additional actions menu to the right of the Edit in MakeCode button"
+  },
+  "name-action-hint": {
+    "defaultMessage": "Δώσε όνομα σε μια ενέργεια που θέλεις να αναγνωρίζει το Calliope mini",
+    "description": "Hint shown when you have an unnamed action"
+  },
+  "name-project": {
+    "defaultMessage": "Δώσε όνομα στο έργο σου",
+    "description": "Name your project header"
+  },
+  "name-text": {
+    "defaultMessage": "Όνομα",
+    "description": "Header for name field"
+  },
+  "name-used-when": {
+    "defaultMessage": "Το όνομα χρησιμοποιείται όταν αποθηκεύεις ένα αρχείο.",
+    "description": "Text under project name field"
+  },
+  "new-session-setup-description": {
+    "defaultMessage": "Η έναρξη μιας νέας συνεδρίας θα αντικαταστήσει την υπάρχουσα συνεδρία σου. Μπορεί να θέλεις να <link>αποθηκεύσεις την υπάρχουσα συνεδρία σου</link> πρώτα.",
+    "description": "New session setup description"
+  },
+  "new-session-setup-title": {
+    "defaultMessage": "Ρύθμιση νέας συνεδρίας",
+    "description": "New session setup title"
+  },
+  "newpage-continue-session-subtitle": {
+    "defaultMessage": "Χρησιμοποίησε ένα αποθηκευμένο αρχείο hex ή δειγμάτων για να συνεχίσεις μια συνεδρία.",
+    "description": "Continue session subtitle"
+  },
+  "newpage-continue-session-title": {
+    "defaultMessage": "Συνέχισε μια αποθηκευμένη συνεδρία",
+    "description": "Continue session title"
+  },
+  "newpage-last-session-date": {
+    "defaultMessage": "<strong>Ημερομηνία:</strong> {date}",
+    "description": "Last session date label"
+  },
+  "newpage-last-session-name": {
+    "defaultMessage": "<strong>Όνομα:</strong> {name}",
+    "description": "Last session name label"
+  },
+  "newpage-last-session-none": {
+    "defaultMessage": "Δεν βρέθηκε συνεδρία",
+    "description": "Last session not found text"
+  },
+  "newpage-last-session-title": {
+    "defaultMessage": "Άνοιγμα τελευταίας συνεδρίας",
+    "description": "Open last session title"
+  },
+  "newpage-new-session-subtitle": {
+    "defaultMessage": "Σύνδεσε το Calliope mini σου και συνέλεξε δεδομένα κίνησης για να δημιουργήσεις ένα μοντέλο μηχανικής μάθησης.",
+    "description": "Start new session subtitle"
+  },
+  "newpage-new-session-title": {
+    "defaultMessage": "Νέα συνεδρία",
+    "description": "Start new session title"
+  },
+  "newpage-section-one-title": {
+    "defaultMessage": "Συνέχισε από εκεί που σταμάτησες",
+    "description": "Homepage section one title"
+  },
+  "newpage-section-two-title": {
+    "defaultMessage": "Ξεκίνα κάτι νέο",
+    "description": "Homepage section two title"
+  },
+  "newpage-title": {
+    "defaultMessage": "Νέα συνεδρία",
+    "description": "New page title"
+  },
+  "next-action": {
+    "defaultMessage": "Επόμενο",
+    "description": "Next button text for dialogs and similar"
+  },
+  "no-data-samples": {
+    "defaultMessage": "Κανένα δείγμα δεδομένων",
+    "description": "Empty data samples page status text"
+  },
+  "not-create-ai-hex-import-dialog-content": {
+    "defaultMessage": "Αυτό το έργο δεν περιείχε δείγματα δεδομένων, οπότε άνοιξε μόνο ο κώδικας. Πρέπει να εκπαιδεύσεις ένα μοντέλο πριν μπορέσεις να χρησιμοποιήσεις τον κώδικα.",
+    "description": "Content of import non-ML-Machine hex dialog"
+  },
+  "not-create-ai-hex-import-dialog-title": {
+    "defaultMessage": "Το έργο σου MakeCode εισήχθη",
+    "description": "Title of import non-ML-Machine hex dialog"
+  },
+  "not-found": {
+    "defaultMessage": "{appNameFull} αρχική σελίδα",
+    "description": "Page not found link text"
+  },
+  "not-found-title": {
+    "defaultMessage": "Η σελίδα δεν βρέθηκε",
+    "description": "Page not found page title"
+  },
+  "open-file-action": {
+    "defaultMessage": "Άνοιγμα…",
+    "description": "Open file button text"
+  },
+  "open-file-dropped": {
+    "defaultMessage": "Άνοιγμα αρχείου όταν αφεθεί",
+    "description": "Aria label for file drop target"
+  },
+  "open-project-action": {
+    "defaultMessage": "Άνοιγμα έργου",
+    "description": "Open project button text"
+  },
+  "open-project-setup-description": {
+    "defaultMessage": "Το άνοιγμα αυτού του έργου θα αντικαταστήσει οποιαδήποτε υπάρχουσα συνεδρία. Μπορεί να θέλεις να <link>αποθηκεύσεις την υπάρχουσα συνεδρία σου</link> πρώτα.",
+    "description": "Open project setup description"
+  },
+  "open-shared-project-blocks-preview-description": {
+    "defaultMessage": "Προεπισκόπηση του κώδικα MakeCode που περιέχεται σε αυτό το έργο.",
+    "description": "Blocks preview description text"
+  },
+  "open-shared-project-data-preview-description": {
+    "defaultMessage": "Προεπισκόπηση των ενεργειών και των δεδομένων που περιέχονται σε αυτό το έργο.",
+    "description": "Data preview description text"
+  },
+  "open-shared-project-description": {
+    "defaultMessage": "Αυτό είναι ένα κοινόχρηστο έργο Microsoft MakeCode συμβατό με το KI-Training.",
+    "description": "Import shared ML-Machine project description"
+  },
+  "open-shared-project-error-description": {
+    "defaultMessage": "Έλεγξε ότι ο σύνδεσμος που ακολούθησες είναι σωστός και βεβαιώσου ότι είσαι συνδεδεμένος/η στο Internet πριν δοκιμάσεις ξανά.",
+    "description": "Import shared ML-Machine error description"
+  },
+  "open-shared-project-title": {
+    "defaultMessage": "Άνοιγμα κοινόχρηστου έργου KI-Training",
+    "description": "Import shared ML-Machine project title"
+  },
+  "other-tabs-body1": {
+    "defaultMessage": "Μια άλλη διεργασία είναι συνδεδεμένη σε αυτή τη συσκευή.",
+    "description": "Connection error dialog"
+  },
+  "other-tabs-body2": {
+    "defaultMessage": "Κλείσε τυχόν άλλες καρτέλες που μπορεί να χρησιμοποιούν WebUSB (π.χ. MakeCode, Python Editor, {appNameShort}) ή αποσύνδεσε και επανασύνδεσε το Calliope mini πριν δοκιμάσεις ξανά.",
+    "description": "Connection error dialog"
+  },
+  "other-tabs-heading": {
+    "defaultMessage": "Σύνδεση μέσω WebUSB",
+    "description": "Connection error dialog"
+  },
+  "privacy": {
+    "defaultMessage": "Πολιτική απορρήτου",
+    "description": "Link to view privacy policy"
+  },
+  "project-loaded": {
+    "defaultMessage": "Το έργο φορτώθηκε",
+    "description": "Toast when a new project is loaded"
+  },
+  "project-name-not-empty": {
+    "defaultMessage": "Το όνομα του έργου δεν μπορεί να είναι κενό",
+    "description": "Validation message for project name"
+  },
+  "radio-link-microbit": {
+    "defaultMessage": "Calliope mini ραδιοζεύξης",
+    "description": "Radio link Calliope mini image caption"
+  },
+  "radio-link-microbit-label": {
+    "defaultMessage": "διάγραμμα που δείχνει το Calliope mini ραδιοζεύξης να συνδέεται με έναν υπολογιστή",
+    "description": "Aria label for radio link image"
+  },
+  "recognition-point-label": {
+    "defaultMessage": "Σημείο αναγνώρισης:",
+    "description": "Label for the slider for the recognition point"
+  },
+  "reconnect-action": {
+    "defaultMessage": "Επανασύνδεση",
+    "description": "Button text to reconnect a Calliope mini over Bluetooth/radio"
+  },
+  "reconnect-failed-bluetooth-heading": {
+    "defaultMessage": "Η επανασύνδεση με το Calliope mini συλλογής δεδομένων απέτυχε",
+    "description": "Connection error dialog"
+  },
+  "reconnect-failed-bluetooth1": {
+    "defaultMessage": "Δεν ήταν δυνατή η επαναφορά της σύνδεσης με το Calliope mini συλλογής δεδομένων.",
+    "description": "Connection error dialog"
+  },
+  "reconnect-failed-bridge-heading": {
+    "defaultMessage": "Η επανασύνδεση με το Calliope mini ραδιοζεύξης απέτυχε",
+    "description": "Connection error dialog"
+  },
+  "reconnect-failed-bridge1": {
+    "defaultMessage": "Δεν ήταν δυνατή η επαναφορά της σύνδεσης με το Calliope mini που είναι συνδεδεμένο στον υπολογιστή σου.",
+    "description": "Connection error dialog"
+  },
+  "reconnect-failed-radio-heading": {
+    "defaultMessage": "Η επανασύνδεση με τα Calliope mini απέτυχε",
+    "description": "Connection error dialog"
+  },
+  "reconnect-failed-remote-heading": {
+    "defaultMessage": "Η επανασύνδεση με το Calliope mini συλλογής δεδομένων απέτυχε",
+    "description": "Connection error dialog"
+  },
+  "reconnect-failed-remote1": {
+    "defaultMessage": "Δεν ήταν δυνατή η επαναφορά της σύνδεσης με το Calliope mini συλλογής δεδομένων.",
+    "description": "Connection error dialog"
+  },
+  "reconnect-failed-subtitle": {
+    "defaultMessage": "Ακολούθησε αυτές τις οδηγίες για να ξεκινήσεις ξανά τη διαδικασία σύνδεσης.",
+    "description": "Connection error dialog"
+  },
+  "reconnecting": {
+    "defaultMessage": "Επανασύνδεση…",
+    "description": "Shown while reconnecting"
+  },
+  "record-action": {
+    "defaultMessage": "Εγγραφή",
+    "description": "Record button text"
+  },
+  "record-action-aria": {
+    "defaultMessage": "Εγγραφή δεδομένων για την ενέργεια «{action}»",
+    "description": "Aria label for record button"
+  },
+  "record-hint": {
+    "defaultMessage": "Πάτα για να καταγράψεις ένα δείγμα δεδομένων.",
+    "description": "Hint when you have named the first action but not recorded any data samples"
+  },
+  "record-hint-button-b": {
+    "defaultMessage": "Πάτα για να καταγράψεις ένα δείγμα δεδομένων ή πάτα το κουμπί B στο Calliope mini συλλογής δεδομένων.",
+    "description": "Hint when you have named the first action but not recorded any data samples and have a Calliope mini connected"
+  },
+  "record-samples": {
+    "defaultMessage": "Εγγραφή {numSamples} δειγμάτων",
+    "description": "Additional recording action text"
+  },
+  "record-samples-help": {
+    "defaultMessage": "Κάθε δείγμα έχει τη δική του αντίστροφη μέτρηση",
+    "description": "Help text for additional recording action"
+  },
+  "record-seconds": {
+    "defaultMessage": "Εγγραφή για {numSeconds} δευτερόλεπτα",
+    "description": "Additional recording action text"
+  },
+  "record-seconds-help": {
+    "defaultMessage": "Κουνήσου συνεχώς για να πάρεις {numSamples} δείγματα",
+    "description": "Help text for additional recording action"
+  },
+  "recording": {
+    "defaultMessage": "Εγγραφή",
+    "description": "Shown during recording"
+  },
+  "recording-complete": {
+    "defaultMessage": "Έγινε",
+    "description": "Text shown when data recording complete"
+  },
+  "recording-data-for": {
+    "defaultMessage": "Εγγραφή δεδομένων για την ενέργεια «{action}»",
+    "description": "Text in recording dialog"
+  },
+  "recording-data-for-numbered": {
+    "defaultMessage": "Εγγραφή {sample} από {numSamples} για την ενέργεια «{action}»",
+    "description": "Text in recording dialog"
+  },
+  "recording-duration-helper": {
+    "defaultMessage": "Διάρκεια κάθε εγγραφής χειρονομίας. Εύρος: {min} δευτ. – {max} δευτ. Οι αλλαγές ισχύουν για όλες τις επόμενες εγγραφές.",
+    "description": "Helper text for the recording length setting in the settings dialog. {min} and {max} are numbers of seconds"
+  },
+  "recording-duration-label": {
+    "defaultMessage": "Διάρκεια εγγραφής",
+    "description": "Label for the recording length setting in the settings dialog"
+  },
+  "recording-duration-locked-helper": {
+    "defaultMessage": "Όλες οι εγγραφές σε αυτό το έργο έχουν αυτή τη διάρκεια. Για να την αλλάξεις, διάγραψε πρώτα όλες τις εγγραφές.",
+    "description": "Helper text for the recording length setting while the project has recordings, which keeps the length fixed"
+  },
+  "recording-fingerprint-label": {
+    "defaultMessage": "θερμικός χάρτης που δείχνει τα χαρακτηριστικά δεδομένων x, y, z του επιταχυνσιόμετρου του Calliope mini για μία εγγραφή",
+    "description": "Label for recording fingerprint heatmap"
+  },
+  "recording-graph-label": {
+    "defaultMessage": "γράφημα που δείχνει τα δεδομένα x, y, z του επιταχυνσιόμετρου του Calliope mini για μία εγγραφή",
+    "description": "Label for recording graph"
+  },
+  "recording-options-aria": {
+    "defaultMessage": "Περισσότερες επιλογές εγγραφής για την ενέργεια «{action}»",
+    "description": "Aria label for more recording options button"
+  },
+  "reload-action": {
+    "defaultMessage": "Επαναφόρτωση",
+    "description": "Reload button text"
+  },
+  "reset-to-default-action": {
+    "defaultMessage": "Επαναφορά στα προεπιλεγμένα μπλοκ",
+    "description": "Reset to default blocks button text"
+  },
+  "restore-defaults-action": {
+    "defaultMessage": "Επαναφορά προεπιλεγμένων τιμών για όλες τις ρυθμίσεις",
+    "description": "Restore default button text"
+  },
+  "restore-defaults-confirm-action": {
+    "defaultMessage": "Επαναφορά προεπιλογών",
+    "description": "Restore default settings confirm button text"
+  },
+  "restore-defaults-confirm-body": {
+    "defaultMessage": "Είσαι σίγουρος/η ότι θέλεις να επαναφέρεις τις προεπιλεγμένες τιμές για όλες τις ρυθμίσεις;",
+    "description": "Restore default settings confirmation dialog body text"
+  },
+  "restore-defaults-confirm-heading": {
+    "defaultMessage": "Επαναφορά προεπιλεγμένων ρυθμίσεων",
+    "description": "Restore default settings confirmation dialog title"
+  },
+  "restore-defaults-helper": {
+    "defaultMessage": "Περιεχόμενο βοήθειας που έχει απορριφθεί στο παρελθόν μπορεί να εμφανιστεί ξανά.",
+    "description": "Restore default settings helper text"
+  },
+  "save-action": {
+    "defaultMessage": "Αποθήκευση",
+    "description": "Label for action that saves the project as a file the user downloads"
+  },
+  "save-hex-dialog-heading": {
+    "defaultMessage": "Αποθήκευση έργου ως αρχείο hex",
+    "description": "Heading for the dialog shown when saving a hex file"
+  },
+  "save-hex-dialog-message1": {
+    "defaultMessage": "Η λήψη περιέχει τις ενέργειές σου, τα δείγματα δεδομένων σου και το έργο σου MakeCode. Άνοιξέ το στο {appNameFull} για να συνεχίσεις τη δουλειά σου.",
+    "description": "Text in the dialog shown when saving a hex file"
+  },
+  "save-hex-dialog-message2": {
+    "defaultMessage": "Μπορείς επίσης να το ανοίξεις με το Microsoft MakeCode αν δεν χρειάζεται να αλλάξεις τις ενέργειες και τα δείγματα δεδομένων.",
+    "description": "Text in the dialog shown when saving a hex file"
+  },
+  "saving-description": {
+    "defaultMessage": "Η λήψη σου θα είναι σύντομα έτοιμη.",
+    "description": "Saving progress dialog text"
+  },
+  "saving-title": {
+    "defaultMessage": "Αποθήκευση…",
+    "description": "Saving progress title"
+  },
+  "saving-toast-title": {
+    "defaultMessage": "Το αρχείο hex σου έχει ληφθεί",
+    "description": "Notification after a hex file has been downloaded"
+  },
+  "select-icon-action-aria": {
+    "defaultMessage": "Επίλεξε εικονίδιο για την ενέργεια «{action}»",
+    "description": "Aria label for pick icon button"
+  },
+  "select-icon-action-untitled-aria": {
+    "defaultMessage": "Επίλεξε εικονίδιο για την ανώνυμη ενέργεια",
+    "description": "Aria label for pick icon button"
+  },
+  "select-icon-option-action-aria": {
+    "defaultMessage": "Επίλεξε εικονίδιο «{iconName}»",
+    "description": "Aria label for icon option"
+  },
+  "settings": {
+    "defaultMessage": "Ρυθμίσεις",
+    "description": "Text for settings dialog header and menu item"
+  },
+  "settings-menu-action": {
+    "defaultMessage": "Μενού ενεργειών ρυθμίσεων",
+    "description": "Label for settings actions menu button"
+  },
+  "show-graphs-checkbox-label-text": {
+    "defaultMessage": "Εμφάνιση γραφημάτων",
+    "description": "Show graphs checkbox label text"
+  },
+  "simple-ai-exercise-timer-resource-title": {
+    "defaultMessage": "Απλό χρονόμετρο άσκησης AI",
+    "description": "Home page resource card title"
+  },
+  "skip-tour-action": {
+    "defaultMessage": "Παράλειψη ξενάγησης",
+    "description": "Skip tour button text"
+  },
+  "software-versions": {
+    "defaultMessage": "Εκδόσεις λογισμικού",
+    "description": "Software versions text"
+  },
+  "start-session-action": {
+    "defaultMessage": "Έναρξη συνεδρίας",
+    "description": "Start session button text"
+  },
+  "start-training-action": {
+    "defaultMessage": "Έναρξη εκπαίδευσης",
+    "description": "Start training button text"
+  },
+  "steps-alt": {
+    "defaultMessage": "διάγραμμα που δείχνει την επαναληπτική διαδικασία συλλογής δεδομένων, εκπαίδευσης ενός μοντέλου, δοκιμής του μοντέλου και βελτίωσης του μοντέλου με τη βελτίωση των δεδομένων που συλλέγονται, πριν τελικά γίνει η συγγραφή κώδικα με τη χρήση του μοντέλου.",
+    "description": "Alt text for the step-by-step home page diagram"
+  },
+  "steps-code": {
+    "defaultMessage": "Κώδικας",
+    "description": "Step in home page diagram"
+  },
+  "steps-collect-data": {
+    "defaultMessage": "Συλλογή δεδομένων",
+    "description": "Step in home page diagram"
+  },
+  "steps-improve": {
+    "defaultMessage": "Βελτίωση",
+    "description": "Step in home page diagram"
+  },
+  "steps-test-model": {
+    "defaultMessage": "Δοκιμή μοντέλου",
+    "description": "Step in home page diagram"
+  },
+  "steps-train": {
+    "defaultMessage": "Εκπαίδευση",
+    "description": "Step in home page diagram"
+  },
+  "stop-recording-action": {
+    "defaultMessage": "Διακοπή εγγραφής",
+    "description": "Button label to stop recording movement data while recording multiple samples"
+  },
+  "support-request": {
+    "defaultMessage": "Σκέψου το ενδεχόμενο να <link>υποβάλεις αίτημα υποστήριξης</link>.",
+    "description": "Support request link text"
+  },
+  "terms": {
+    "defaultMessage": "Όροι χρήσης",
+    "description": "Link or menu item link to view terms of use"
+  },
+  "testing-model-actions-region": {
+    "defaultMessage": "Γραμμή εργαλείων δοκιμής μοντέλου",
+    "description": "Region label for testing model actions"
+  },
+  "testing-model-title": {
+    "defaultMessage": "Δοκιμή μοντέλου",
+    "description": "Testing model page title"
+  },
+  "third-party-content-description": {
+    "defaultMessage": "Αυτό το έργο παρέχεται από έναν χρήστη και δεν εγκρίνεται από τη Microsoft ή το Calliope mini Educational Foundation. Επισκέψου το <link>κοινόχρηστο έργο MakeCode</link> για να αναφέρεις κατάχρηση στο Microsoft MakeCode αν θεωρείς ότι δεν είναι κατάλληλο.",
+    "description": "Notify user of third party content"
+  },
+  "tour-action": {
+    "defaultMessage": "Ξενάγηση",
+    "description": "Button label that starts a tour of the app's features"
+  },
+  "tour-collect-addActions-content": {
+    "defaultMessage": "Αποφάσισε ποιες θα είναι οι άλλες σου ενέργειες και πώς θα τις ονομάσεις. Χρειάζεσαι τουλάχιστον 2 ενέργειες με 3 δείγματα δεδομένων για να εκπαιδεύσεις το μοντέλο. Τα δείγματα δεδομένων σου αποθηκεύονται μόνο στον υπολογιστή σου, δεν αποστέλλονται σε κανέναν άλλο.",
+    "description": "Tour step description"
+  },
+  "tour-collect-addActions-title": {
+    "defaultMessage": "Πρόσθεσε περισσότερες ενέργειες",
+    "description": "Tour step title"
+  },
+  "tour-collect-afterFirst-content": {
+    "defaultMessage": "Για να εκπαιδεύσεις το μοντέλο μηχανικής μάθησης χρειάζεσαι τουλάχιστον 3 δείγματα δεδομένων για 2 διαφορετικές ενέργειες.",
+    "description": "Tour step description"
+  },
+  "tour-collect-afterFirst-title": {
+    "defaultMessage": "Κατέγραψες το πρώτο σου {recordingCount,plural,one{δείγμα} other{δείγματα}}!",
+    "description": "Tour step title. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "tour-collect-collectMore-explanation-content": {
+    "defaultMessage": "Η συλλογή περισσότερων δειγμάτων θα έχει ως αποτέλεσμα ένα καλύτερο μοντέλο μηχανικής μάθησης.",
+    "description": "Tour step description"
+  },
+  "tour-collect-collectMore-hasRecordings-content": {
+    "defaultMessage": "Κατάγραψε δείγματα δεδομένων για τις ενέργειές σου.",
+    "description": "Tour step description"
+  },
+  "tour-collect-collectMore-noRecordings-content": {
+    "defaultMessage": "Κατάγραψε περισσότερα δείγματα για αυτή την ενέργεια.",
+    "description": "Tour step description"
+  },
+  "tour-collect-collectMore-title": {
+    "defaultMessage": "Συνέλεξε περισσότερα δείγματα δεδομένων",
+    "description": "Tour step title"
+  },
+  "tour-collect-trainModel-content": {
+    "defaultMessage": "Όταν συλλέξεις αρκετά δείγματα δεδομένων, μπορείς να εκπαιδεύσεις το μοντέλο μηχανικής μάθησης. Μπορείς να επιστρέψεις αργότερα για να αφαιρέσεις ή να προσθέσεις περισσότερα δεδομένα και να εκπαιδεύσεις ξανά το μοντέλο για να γίνει πιο αξιόπιστο.",
+    "description": "Tour step description"
+  },
+  "tour-dataSamples-actions-common-content": {
+    "defaultMessage": "Μια ενέργεια είναι ο τύπος της κίνησης που θέλεις να αναγνωρίζει το μοντέλο μηχανικής μάθησης, π.χ. «κούνημα» ή «παλαμάκια».",
+    "description": "Tour step content"
+  },
+  "tour-dataSamples-actions-noRecordings-content": {
+    "defaultMessage": "Αποφάσισε ποια θα είναι η πρώτη σου ενέργεια, ονόμασέ την και μετά ξεκίνα να καταγράφεις δείγματα δεδομένων.",
+    "description": "Tour step content"
+  },
+  "tour-dataSamples-connected-content": {
+    "defaultMessage": "Τώρα μπορείς να ξεκινήσεις τη συλλογή δειγμάτων δεδομένων για να εκπαιδεύσεις ένα μοντέλο μηχανικής μάθησης (ML) ώστε να αναγνωρίζει διαφορετικές κινήσεις, ή ενέργειες.",
+    "description": "Tour step content"
+  },
+  "tour-dataSamples-connected-title": {
+    "defaultMessage": "Το Calliope mini συλλογής δεδομένων σου είναι συνδεδεμένο!",
+    "description": "Tour step title"
+  },
+  "tour-dataSamples-liveGraph-content": {
+    "defaultMessage": "Το γράφημα δείχνει τα δεδομένα κίνησης από το επιταχυνσιόμετρο του Calliope mini. Κούνησε το Calliope mini συλλογής δεδομένων και δες πώς αλλάζει το γράφημα.",
+    "description": "Tour step content"
+  },
+  "tour-makecode-intro-content1": {
+    "defaultMessage": "Κατέβασε το μοντέλο και τον κώδικα για να δοκιμάσεις το έργο σου σε ένα Calliope mini. Μπορείς επίσης να προσθέσεις περισσότερα μπλοκ κώδικα για να δημιουργήσεις τα δικά σου προγράμματα χρησιμοποιώντας το μοντέλο σου.",
+    "description": "Tour step description"
+  },
+  "tour-makecode-intro-content2": {
+    "defaultMessage": "Χρειάζεται να βελτιώσεις το μοντέλο ML; ",
+    "description": "Tour step description"
+  },
+  "tour-makecode-intro-content3": {
+    "defaultMessage": "Χρησιμοποίησε αυτό το κουμπί επιστροφής στην επάνω αριστερή γωνία.",
+    "description": "Tour step description"
+  },
+  "tour-makecode-intro-title": {
+    "defaultMessage": "Microsoft MakeCode",
+    "description": "Tour step title"
+  },
+  "tour-trainModel-afterTrain-alreadyConnected-title": {
+    "defaultMessage": "Εκπαίδευσες ένα μοντέλο ML!",
+    "description": "Tour step title"
+  },
+  "tour-trainModel-afterTrain-content": {
+    "defaultMessage": "Τώρα δοκίμασε το μοντέλο μηχανικής μάθησης σου. Δοκίμασε κάθε ενέργεια κουνώντας το Calliope mini συλλογής δεδομένων. Εκτιμά σωστά το μοντέλο κάθε ενέργεια;",
+    "description": "Tour step description"
+  },
+  "tour-trainModel-afterTrain-delayedUntilConnected-title": {
+    "defaultMessage": "Δοκίμασε το μοντέλο ML σου",
+    "description": "Tour step title"
+  },
+  "tour-trainModel-certaintyRecognition-content": {
+    "defaultMessage": "Το ραβδόγραμμα δείχνει πόσο σίγουρο είναι το μοντέλο ότι κάνεις κάθε ενέργεια. Μετακίνησε τον ολισθητή για να ρυθμίσεις το σημείο αναγνώρισης ή το όριο.",
+    "description": "Tour step description"
+  },
+  "tour-trainModel-certaintyRecognition-title": {
+    "defaultMessage": "Βεβαιότητα και σημείο αναγνώρισης",
+    "description": "Tour step title"
+  },
+  "tour-trainModel-editInMakeCode-content": {
+    "defaultMessage": "Άνοιξε το έργο σου στο MakeCode για να κατεβάσεις το πρόγραμμα και το μοντέλο μηχανικής μάθησης σε ένα Calliope mini. Μπορείς να προσθέσεις περισσότερα μπλοκ για να δημιουργήσεις τα δικά σου προγράμματα χρησιμοποιώντας το μοντέλο σου.",
+    "description": "Tour step description"
+  },
+  "tour-trainModel-estimatedAction-content": {
+    "defaultMessage": "Η ενέργεια που εκτιμά το μοντέλο ότι κάνεις αυτή τη στιγμή εμφανίζεται κάτω από το εικονίδιο του Calliope mini για αυτή την ενέργεια.",
+    "description": "Tour step description"
+  },
+  "tour-trainModel-makeCodeBlocks-content": {
+    "defaultMessage": "Αυτά τα μπλοκ MakeCode θα εμφανίζουν εικονίδια για κάθε ενέργεια που εντοπίζεται όταν μεταφέρεις τον κώδικα και το μοντέλο σου σε ένα Calliope mini.",
+    "description": "Tour step description"
+  },
+  "tour-trainModel-makeCodeBlocks-title": {
+    "defaultMessage": "Μπλοκ Microsoft MakeCode",
+    "description": "Tour step title"
+  },
+  "train-description": {
+    "defaultMessage": "Το πρόγραμμα του υπολογιστή εντοπίζει μοτίβα ή διαφορές στα δείγματα δεδομένων σου και τα χρησιμοποιεί για να δημιουργήσει ένα μαθηματικό μοντέλο που επιτρέπει στο {appNameFull} να αναγνωρίζει διαφορετικές ενέργειες όταν κουνάς το Calliope mini σου.",
+    "description": "Explanation on training dialog"
+  },
+  "train-error-body": {
+    "defaultMessage": "Η εκπαίδευση δεν είχε ως αποτέλεσμα ένα χρησιμοποιήσιμο μοντέλο. Ο λόγος για αυτό είναι πιθανότατα τα δεδομένα που χρησιμοποιήθηκαν για την εκπαίδευση. Αν τα δείγματα δεδομένων για διαφορετικές ενέργειες είναι πολύ παρόμοια, αυτό μπορεί να οδηγήσει σε προβλήματα στη διαδικασία εκπαίδευσης.",
+    "description": "Training error dialog"
+  },
+  "train-error-header": {
+    "defaultMessage": "Η εκπαίδευση απέτυχε",
+    "description": "Training error dialog"
+  },
+  "train-error-todo": {
+    "defaultMessage": "Επίστρεψε στη σελίδα Προσθήκη δεδομένων και άλλαξε τα δεδομένα σου.",
+    "description": "Training error dialog"
+  },
+  "train-header": {
+    "defaultMessage": "Εκπαίδευση μοντέλου",
+    "description": "Training dialog"
+  },
+  "train-model": {
+    "defaultMessage": "Εκπαίδευση μοντέλου",
+    "description": "Action to train a model"
+  },
+  "training-model": {
+    "defaultMessage": "Εκπαίδευση μοντέλου…",
+    "description": "Progress title"
+  },
+  "transfer-hex-alt": {
+    "defaultMessage": "κίνηση που δείχνει το σύρσιμο ενός αρχείου hex από τον φάκελο λήψεων στη μονάδα Calliope mini ή στη συσκευή που εμφανίζεται στον εξερευνητή αρχείων",
+    "description": "Alt text"
+  },
+  "transfer-hex-heading": {
+    "defaultMessage": "Μεταφορά αποθηκευμένου αρχείου hex στο Calliope mini",
+    "description": "Dialog shown when WebUSB fails"
+  },
+  "transfer-hex-manual-download": {
+    "defaultMessage": "Αν το αρχείο δεν έγινε αυτόματα λήψη, <link>κατέβασε το αρχείο εδώ</link>.",
+    "description": "Dialog shown when WebUSB fails"
+  },
+  "transfer-hex-message": {
+    "defaultMessage": "Σύρε το αρχείο hex από τον φάκελο Λήψεων στη μονάδα MINI.",
+    "description": "Dialog shown when WebUSB fails"
+  },
+  "try-again-action": {
+    "defaultMessage": "Δοκίμασε ξανά",
+    "description": "Button label"
+  },
+  "unknown": {
+    "defaultMessage": "άγνωστο",
+    "description": "Label for unknown ML event"
+  },
+  "unplug-radio-link-microbit-description": {
+    "defaultMessage": "Αποσύνδεσε το Calliope mini ραδιοζεύξης από τον υπολογιστή. Θα χρειαστεί να επανασυνδέσεις το Calliope mini αν θες να καταγράψεις περισσότερα δείγματα δεδομένων.",
+    "description": "Unplug radio link Calliope mini dialog description"
+  },
+  "unplug-radio-link-microbit-label": {
+    "defaultMessage": "κίνηση που δείχνει ένα καλώδιο USB να αποσυνδέεται από το πάνω μέρος ενός Calliope mini",
+    "description": "Unplug radio link Calliope mini dialog aria label"
+  },
+  "unplug-radio-link-microbit-title": {
+    "defaultMessage": "Αποσύνδεσε το Calliope mini ραδιοζεύξης",
+    "description": "Unplug radio link Calliope mini dialog title"
+  },
+  "unsupported-device-explain": {
+    "defaultMessage": "Δυστυχώς, υποστηρίζουμε μόνο τη χρήση Calliope mini V3 όταν συνδέεσαι μέσω ραδιοεπικοινωνίας Calliope mini. Έχεις συνδέσει ένα <link>Calliope mini V1</link>.",
+    "description": "Unsupported device dialog"
+  },
+  "unsupported-device-header": {
+    "defaultMessage": "Οι συνδέσεις ραδιοεπικοινωνίας Calliope mini δεν υποστηρίζουν Calliope mini V1",
+    "description": "Unsupported device dialog"
+  },
+  "unsupported-device-with-bluetooth": {
+    "defaultMessage": "Χρησιμοποίησε Web Bluetooth για να συνδεθείς στο Calliope mini V1 σου.",
+    "description": "Unsupported device dialog"
+  },
+  "unsupported-device-without-bluetooth": {
+    "defaultMessage": "Μπορείς να συνδεθείς στο Calliope mini V1 μέσω Web Bluetooth, ωστόσο αυτός ο περιηγητής ή η συσκευή δεν έχει ενεργοποιημένο το Bluetooth. <link>Πώς να ενεργοποιήσεις το Bluetooth</link>.",
+    "description": "Unsupported device dialog"
+  },
+  "user-guide": {
+    "defaultMessage": "Οδηγός χρήστη",
+    "description": "Used for link to user guide page on calliope.cc"
+  },
+  "webusb-retry-no-select": {
+    "defaultMessage": "Δεν επέλεξες ένα Calliope mini. Θέλεις να δοκιμάσεις ξανά;",
+    "description": "Shown if the user fails to choose a Calliope mini"
+  },
+  "webusb-retry-replug1": {
+    "defaultMessage": "Παρουσιάστηκε σφάλμα WebUSB.",
+    "description": "WebUSB error dialog"
+  },
+  "webusb-retry-replug2": {
+    "defaultMessage": "Παρακαλώ:",
+    "description": "WebUSB error dialog"
+  },
+  "webusb-retry-replug3": {
+    "defaultMessage": "έλεγξε ότι αυτό το Calliope mini δεν έχει συνδεδεμένη θήκη μπαταριών",
+    "description": "WebUSB error dialog"
+  },
+  "webusb-retry-replug4": {
+    "defaultMessage": "αποσύνδεσε και επανασύνδεσε το καλώδιο USB",
+    "description": "WebUSB error dialog"
+  }
+}

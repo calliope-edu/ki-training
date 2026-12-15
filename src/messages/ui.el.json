@@ -171,6 +171,30 @@
       "value": "To record and test it needs the data collection program. Connect transfers it."
     }
   ],
+  "campus-connect-needs-serial": [
+    {
+      "type": 0,
+      "value": "Προς το παρόν μόνο για μεταφορά. Για καταγραφή και δοκιμή, το Calliope mini 2 χρειάζεται και σύνδεση δεδομένων: επίλεξε «CDC – COM …» στο επόμενο παράθυρο."
+    }
+  ],
+  "campus-connect-needs-usb": [
+    {
+      "type": 0,
+      "value": "Για καταγραφή και δοκιμή χρειάζεται το πρόγραμμα συλλογής δεδομένων. Σύνδεσε το Calliope mini με ένα καλώδιο USB για να το μεταφέρεις."
+    }
+  ],
+  "campus-connect-serial-action": [
+    {
+      "type": 0,
+      "value": "Δημιουργία σύνδεσης δεδομένων"
+    }
+  ],
+  "campus-connect-serial-action-aria": [
+    {
+      "type": 0,
+      "value": "Δημιουργία σύνδεσης δεδομένων με το Calliope mini 2"
+    }
+  ],
   "campus-microbit-ble-connected": [
     {
       "type": 0,
@@ -181,6 +205,18 @@
     {
       "type": 0,
       "value": "Your Calliope mini is connected via USB"
+    }
+  ],
+  "campus-transfer-program-action": [
+    {
+      "type": 0,
+      "value": "Μεταφορά προγράμματος"
+    }
+  ],
+  "campus-transfer-program-action-aria": [
+    {
+      "type": 0,
+      "value": "Μεταφορά του προγράμματος συλλογής δεδομένων στο Calliope mini"
     }
   ],
   "cancel-action": [
@@ -2455,18 +2491,6 @@
       "value": "»"
     }
   ],
-  "recording-fingerprint-label": [
-    {
-      "type": 0,
-      "value": "θερμικός χάρτης που δείχνει τα χαρακτηριστικά δεδομένων x, y, z του επιταχυνσιόμετρου του Calliope mini για μία εγγραφή"
-    }
-  ],
-  "recording-graph-label": [
-    {
-      "type": 0,
-      "value": "γράφημα που δείχνει τα δεδομένα x, y, z του επιταχυνσιόμετρου του Calliope mini για μία εγγραφή"
-    }
-  ],
   "recording-duration-helper": [
     {
       "type": 0,
@@ -2493,6 +2517,24 @@
     {
       "type": 0,
       "value": "Διάρκεια εγγραφής"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "Όλες οι εγγραφές σε αυτό το έργο έχουν αυτή τη διάρκεια. Για να την αλλάξεις, διάγραψε πρώτα όλες τις εγγραφές."
+    }
+  ],
+  "recording-fingerprint-label": [
+    {
+      "type": 0,
+      "value": "θερμικός χάρτης που δείχνει τα χαρακτηριστικά δεδομένων x, y, z του επιταχυνσιόμετρου του Calliope mini για μία εγγραφή"
+    }
+  ],
+  "recording-graph-label": [
+    {
+      "type": 0,
+      "value": "γράφημα που δείχνει τα δεδομένα x, y, z του επιταχυνσιόμετρου του Calliope mini για μία εγγραφή"
     }
   ],
   "recording-options-aria": [
