@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } 
 import net from 'node:net';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
 
 const root = resolve(fileURLToPath(import.meta.url), '..', '..');
 const runDir = resolve(root, '.obeya', 'run');
@@ -44,14 +45,38 @@ function alive(pid) {
   }
 }
 
-function free(port) {
-  const probe = (host) =>
-    new Promise((ok) => {
-      const s = net.createServer();
-      s.once('error', () => ok(false));
-      s.listen({ port, host, exclusive: true }, () => s.close(() => ok(true)));
-    });
-  return probe('127.0.0.1').then((a) => a && probe('::').catch(() => true));
+/** False only when the address exists here and the port is taken on it. */
+function bindable(port, host) {
+  return new Promise((ok) => {
+    const s = net.createServer();
+    s.once('error', (e) => ok(e.code === 'EADDRNOTAVAIL' || e.code === 'EAFNOSUPPORT'));
+    s.listen({ port, host, exclusive: true }, () => s.close(() => ok(true)));
+  });
+}
+
+/** True if something accepts connections on the port at this address. */
+function answers(port, host) {
+  return new Promise((ok) => {
+    const c = net.connect({ port, host });
+    const done = (result) => {
+      c.destroy();
+      ok(result);
+    };
+    c.setTimeout(1000, () => done(false));
+    c.once('connect', () => done(true));
+    c.once('error', () => done(false));
+  });
+}
+
+/**
+ * Whether nobody listens on the port. Vite listens on localhost, which on
+ * Windows is only ::1, and Windows lets :: be bound beside such a listener: so
+ * probe the loopback addresses themselves, and by connecting as well.
+ */
+async function free(port) {
+  for (const host of ['127.0.0.1', '::1', '::']) if (!(await bindable(port, host))) return false;
+  for (const host of ['127.0.0.1', '::1']) if (await answers(port, host)) return false;
+  return true;
 }
 
 async function freePort(from) {
@@ -113,7 +138,30 @@ async function start() {
     execFileSync('npm', ['ci'], { cwd: root, stdio: 'inherit', shell: win });
   }
   mkdirSync(runDir, { recursive: true });
-  const port = await freePort(FIRST_PORT);
+  let from = FIRST_PORT;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const port = await freePort(from);
+    if (await startOn(port)) return;
+    from = port + 1;
+  }
+  throw new Error('every port tried was taken meanwhile; see .obeya/run/vite.log');
+}
+
+function readLog() {
+  try {
+    return stripVTControlCharacters(readFileSync(logFile, 'utf8'));
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Starts Vite on the port and waits until it answers. Another workspace's
+ * server could answer there too, so an answer counts only once our own Vite has
+ * logged its address and still lives. Returns false if the port was taken
+ * between the probe and Vite's start.
+ */
+async function startOn(port) {
   const url = `http://localhost:${port}/`;
   console.log(`starting Vite on ${port}`);
   const pid = await launch(process.execPath, [
@@ -125,12 +173,21 @@ async function start() {
   ]);
   writeFileSync(stateFile, JSON.stringify({ url, port, pid }, null, 2));
   for (let i = 0; i < 180; i++) {
-    const res = await fetch(url).catch(() => null);
-    if (res && res.status < 500) {
+    const listening = readLog().includes(`Local:   ${url}`);
+    const res = listening ? await fetch(url).catch(() => null) : null;
+    const running = alive(pid);
+    if (running && res && res.status < 500) {
       console.log(`ready: ${url}`);
-      return;
+      return true;
     }
-    if (!alive(pid)) throw new Error('Vite exited; see .obeya/run/vite.log');
+    if (!running) {
+      rmSync(stateFile, { force: true });
+      if (readLog().includes(`Port ${port} is already in use`)) {
+        console.log(`port ${port} was taken meanwhile`);
+        return false;
+      }
+      throw new Error('Vite exited; see .obeya/run/vite.log');
+    }
     await sleep(1000);
   }
   throw new Error('Vite did not answer within 180 s; see .obeya/run/vite.log');
