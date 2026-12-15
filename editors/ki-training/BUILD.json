@@ -2,14 +2,14 @@
   "channel": "dev",
   "version": "calliope-main",
   "commit": "f22ca6933e56fc6e32ac8026701a5901c518c23d",
-  "builtAt": "2026-12-15T16:16:34Z",
+  "builtAt": "2026-12-15T19:07:38Z",
   "ui": {
     "tag": "",
     "commit": "bbe61e5a73a5080cb18d59e37e49a497057dc09f"
   },
   "widget": {
     "tag": "",
-    "commit": "a088b8fdffcad9adc183f9c815219ee0a722a204"
+    "commit": "d4bfc243a0d6f6f74b83c552f3e5b4509c340ca8"
   },
   "libs": {}
 }
