@@ -13,13 +13,22 @@
 - calliope-ui and the connection widget follow the build's channel
   (`resolve-calliope-deps`); the pins in `package.json` are release tags for
   local development. Build info and the version line: `docs/build-info.md`.
-- The forks `calliope-edu/makecode-embed` and `calliope-edu/mini-connection`
-  come from their `calliope-main` over https; `package-lock.json` pins their
-  commits. A push to a fork's `calliope-main` commits the new pin here (the
-  fork's `calliope-app-lockfile` workflow), which makes a dev build; the next
-  tag takes it live. A local `npm install` writes GitHub dependencies as
-  `git+ssh` again: commit them as `git+https` (the forks' workflow also fixes
-  them on its next run).
+- The fork `calliope-edu/makecode-embed` comes from its `calliope-main` over
+  https; `package-lock.json` pins its commit. A push to the fork's
+  `calliope-main` commits the new pin here (the fork's `calliope-app-lockfile`
+  workflow), which makes a dev build; the next tag takes it live.
+- The fork `calliope-edu/mini-connection` is pinned to one commit in
+  `package.json` (`c8d3eff3`, kept on the fork's branch `ki-training`) and is
+  not moved automatically: from 1.0.3 on, its `calliope-main` has another API,
+  which the trainer's code does not run on.
+- The connection widget runs on a second copy of that library, which
+  `postinstall` patches with a file from the widget's package. A widget
+  version without that file makes the install fail, and so the build: the
+  trainer must first move to the widget's library (README, "The Calliope mini
+  connection"). Do not skip or soften that check.
+- A local `npm install` writes GitHub dependencies as `git+ssh` again: commit
+  them as `git+https` (the makecode-embed workflow also fixes them on its next
+  run).
 - The plan behind this: calliope-campus `docs/design/2026-editor-channels.md`.
 
 ## Demos
