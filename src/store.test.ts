@@ -9,6 +9,7 @@ import {
   buildDataWindowForDuration,
   currentDataWindow,
   getDataWindowFromActions,
+  getProjectWithCurrentFiles,
   useStore,
 } from "./store";
 
@@ -74,6 +75,20 @@ describe("recording length in the store", () => {
     addRecording();
     const [rec] = useStore.getState().actions[0].recordings;
     expect(rec.duration).toBe(2000);
+  });
+
+  it("keeps the length when the saved project is opened again", () => {
+    useStore.getState().setSettings({ recordingDuration: 2000 });
+    useStore.getState().addNewAction();
+    addRecording();
+    const saved = getProjectWithCurrentFiles();
+
+    useStore.getState().newSession();
+    expect(useStore.getState().dataWindow.duration).toBe(990);
+    useStore.getState().loadProject(saved, "saved");
+    expect(useStore.getState().dataWindow).toEqual(
+      buildDataWindowForDuration(2000)
+    );
   });
 
   it("keeps the length while there are recordings", () => {

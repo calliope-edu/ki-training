@@ -111,6 +111,8 @@ export const SettingsDialog = ({
       languageId: settings.languageId,
       toursCompleted: settings.toursCompleted,
     });
+    // Also drops a change not saved yet, which closing would save again.
+    setRecordingDurationDraft(defaultSettings.recordingDuration);
     resetConfirmDialog.onClose();
   }, [
     resetConfirmDialog,
