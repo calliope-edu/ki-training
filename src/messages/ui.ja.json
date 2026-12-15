@@ -2462,7 +2462,7 @@
   "recording-duration-helper": [
     {
       "type": 0,
-      "value": "各ジェスチャー録音の長さ。範囲："
+      "value": "各録音の長さ。範囲："
     },
     {
       "type": 1,
@@ -2478,13 +2478,19 @@
     },
     {
       "type": 0,
-      "value": " 秒。変更は以降のすべての録音に適用されます。"
+      "value": " 秒。プロジェクト内の録音はすべて同じ長さになるため、最初の録音の前に設定してください。"
     }
   ],
   "recording-duration-label": [
     {
       "type": 0,
       "value": "録音時間"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "このプロジェクトの録音はすべてこの長さです。変更するには、先にすべての録音を削除してください。"
     }
   ],
   "recording-fingerprint-label": [

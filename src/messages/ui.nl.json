@@ -2494,7 +2494,7 @@
   "recording-duration-helper": [
     {
       "type": 0,
-      "value": "Lengte van elke gebaaropname. Bereik: "
+      "value": "Lengte van elke opname. Bereik: "
     },
     {
       "type": 1,
@@ -2510,13 +2510,19 @@
     },
     {
       "type": 0,
-      "value": " s. Wijzigingen zijn van toepassing op alle volgende opnames."
+      "value": " s. Alle opnames in een project zijn even lang, dus stel dit in vóór de eerste opname."
     }
   ],
   "recording-duration-label": [
     {
       "type": 0,
       "value": "Opnameduur"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "Alle opnames in dit project hebben deze lengte. Verwijder eerst alle opnames om dit te wijzigen."
     }
   ],
   "recording-fingerprint-label": [

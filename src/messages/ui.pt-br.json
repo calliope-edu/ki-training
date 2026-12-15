@@ -2478,7 +2478,7 @@
   "recording-duration-helper": [
     {
       "type": 0,
-      "value": "Duração de cada gravação de gesto. Intervalo: "
+      "value": "Duração de cada gravação. Intervalo: "
     },
     {
       "type": 1,
@@ -2494,13 +2494,19 @@
     },
     {
       "type": 0,
-      "value": " s. As alterações se aplicam a todas as gravações subsequentes."
+      "value": " s. Todas as gravações de um projeto têm a mesma duração, então defina-a antes da primeira gravação."
     }
   ],
   "recording-duration-label": [
     {
       "type": 0,
       "value": "Duração da gravação"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "Todas as gravações deste projeto têm esta duração. Para alterá-la, exclua primeiro todas as gravações."
     }
   ],
   "recording-fingerprint-label": [

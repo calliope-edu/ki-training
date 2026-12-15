@@ -2498,7 +2498,7 @@
   "recording-duration-helper": [
     {
       "type": 0,
-      "value": "Durée de chaque enregistrement de geste. Plage : "
+      "value": "Durée de chaque enregistrement. Plage : "
     },
     {
       "type": 1,
@@ -2514,13 +2514,19 @@
     },
     {
       "type": 0,
-      "value": " s. Les modifications s'appliquent à tous les enregistrements suivants."
+      "value": " s. Tous les enregistrements d'un projet ont la même durée ; choisis-la avant le premier enregistrement."
     }
   ],
   "recording-duration-label": [
     {
       "type": 0,
       "value": "Durée d'enregistrement"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "Tous les enregistrements de ce projet ont cette durée. Pour la modifier, supprime d'abord tous les enregistrements."
     }
   ],
   "recording-fingerprint-label": [

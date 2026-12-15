@@ -39,6 +39,8 @@ import {
 import {
   defaultSettings,
   recordingDurationDefault,
+  recordingDurationMax,
+  recordingDurationMin,
   Settings,
 } from "./settings";
 import { getTotalNumSamples } from "./utils/actions";
@@ -109,6 +111,43 @@ export const buildDataWindowForDuration = (duration: number): DataWindow => {
     deviceSamplesPeriod,
     deviceSamplesLength,
   };
+};
+
+const isLegacyDataWindow = (dataWindow: DataWindow): boolean =>
+  dataWindow.deviceSamplesPeriod === legacyDataWindow.deviceSamplesPeriod;
+
+export const hasRecordings = (actions: ActionData[]): boolean =>
+  actions.some((a) => a.recordings.length > 0);
+
+const isValidDuration = (duration: unknown): duration is number =>
+  typeof duration === "number" &&
+  Number.isFinite(duration) &&
+  duration >= recordingDurationMin &&
+  duration <= recordingDurationMax;
+
+/**
+ * The data window for a project's recordings: the recording length saved
+ * with them; for recordings made before it was saved, the legacy window for
+ * long ones and the default window for short ones; without recordings, the
+ * length set in the settings.
+ *
+ * Exported for testing.
+ */
+export const getDataWindowFromActions = (
+  actions: ActionData[],
+  recordingDuration: number
+): DataWindow => {
+  const recordings = actions.flatMap((a) => a.recordings);
+  if (recordings.length === 0) {
+    return buildDataWindowForDuration(recordingDuration);
+  }
+  const saved = recordings.find((r) => isValidDuration(r.duration));
+  if (saved) {
+    return buildDataWindowForDuration(saved.duration as number);
+  }
+  return recordings[0].data.x.length >= legacyDataWindow.minSamples
+    ? legacyDataWindow
+    : currentDataWindow;
 };
 
 interface PredictionResult {
@@ -412,17 +451,20 @@ const createMlStore = (logging: Logging) => {
 
           setSettings(update: Partial<Settings>) {
             set(
-              ({ settings, dataWindow }) => {
+              ({ settings, dataWindow, actions }) => {
                 const newSettings = {
                   ...settings,
                   ...update,
                 };
                 // If the user-configurable recording duration changed,
                 // rebuild the active dataWindow so subsequent recordings
-                // immediately use the new length.
+                // immediately use the new length. While there are recordings
+                // the length stays theirs: a project's recordings and its
+                // model share one length.
                 const durationChanged =
                   update.recordingDuration !== undefined &&
-                  update.recordingDuration !== dataWindow.duration;
+                  update.recordingDuration !== dataWindow.duration &&
+                  !hasRecordings(actions);
                 return {
                   settings: newSettings,
                   ...(durationChanged
@@ -553,12 +595,23 @@ const createMlStore = (logging: Logging) => {
             if (isReadonly()) {
               return;
             }
-            return set(({ actions }) => {
+            return set(({ actions, dataWindow }) => {
+              // Saved with each recording so the project's recording length
+              // survives a reload and opening a saved file. The legacy window
+              // is told by the sample count instead.
+              const duration = isLegacyDataWindow(dataWindow)
+                ? undefined
+                : dataWindow.duration;
+              const stamped = recs.map((r) =>
+                duration === undefined || r.duration !== undefined
+                  ? r
+                  : { ...r, duration }
+              );
               const updatedActions = actions.map((action) => {
                 if (action.ID === id) {
                   return {
                     ...action,
-                    recordings: [...recs, ...action.recordings],
+                    recordings: [...stamped, ...action.recordings],
                   };
                 }
                 return action;
@@ -576,10 +629,9 @@ const createMlStore = (logging: Logging) => {
             }
             return set(({ project, projectEdited, actions, dataWindow }) => {
               const newActions = actions.filter((a) => a.ID !== id);
-              const newDataWindow =
-                newActions.length === 0
-                  ? buildDataWindowForDuration(get().settings.recordingDuration)
-                  : dataWindow;
+              const newDataWindow = !hasRecordings(newActions)
+                ? buildDataWindowForDuration(get().settings.recordingDuration)
+                : dataWindow;
               return {
                 actions:
                   newActions.length === 0 ? [createFirstAction()] : newActions,
@@ -758,7 +810,10 @@ const createMlStore = (logging: Logging) => {
               return;
             }
             set(({ project, projectEdited, settings }) => {
-              const dataWindow = getDataWindowFromActions(newActions);
+              const dataWindow = getDataWindowFromActions(
+                newActions,
+                settings.recordingDuration
+              );
               return {
                 settings: {
                   ...settings,
@@ -817,7 +872,10 @@ const createMlStore = (logging: Logging) => {
                   ),
                 },
                 actions: newActions,
-                dataWindow: getDataWindowFromActions(newActions),
+                dataWindow: getDataWindowFromActions(
+                  newActions,
+                  settings.recordingDuration
+                ),
                 model: undefined,
                 project,
                 projectEdited: true,
@@ -843,7 +901,12 @@ const createMlStore = (logging: Logging) => {
                   ),
                 },
                 actions: newActions,
-                dataWindow: dataWindow ?? getDataWindowFromActions(newActions),
+                dataWindow:
+                  dataWindow ??
+                  getDataWindowFromActions(
+                    newActions,
+                    settings.recordingDuration
+                  ),
                 model,
                 // The trainer's own project in a room is never edited in
                 // MakeCode: that happens in the room's MakeCode programs.
@@ -1087,7 +1150,10 @@ const createMlStore = (logging: Logging) => {
                       // New project loaded externally so we can't know whether its edited.
                       projectEdited: true,
                       actions: newActions,
-                      dataWindow: getDataWindowFromActions(newActions),
+                      dataWindow: getDataWindowFromActions(
+                        newActions,
+                        settings.recordingDuration
+                      ),
                       model: undefined,
                       isEditorOpen: false,
                       isEditorLoadingFile: false,
@@ -1493,17 +1559,12 @@ const createMlStore = (logging: Logging) => {
 
 export const useStore = createMlStore(deployment.logging);
 
-const getDataWindowFromActions = (actions: ActionData[]): DataWindow => {
-  const dataLength = actions.flatMap((a) => a.recordings)[0]?.data.x.length;
-  return dataLength >= legacyDataWindow.minSamples
-    ? legacyDataWindow
-    : currentDataWindow;
-};
-
 // Get data window from actions on app load.
-const { actions } = useStore.getState();
+const { actions, settings } = useStore.getState();
 useStore.setState(
-  { dataWindow: getDataWindowFromActions(actions) },
+  {
+    dataWindow: getDataWindowFromActions(actions, settings.recordingDuration),
+  },
   false,
   "setDataWindow"
 );

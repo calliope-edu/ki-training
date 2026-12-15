@@ -2370,7 +2370,7 @@
   "recording-duration-helper": [
     {
       "type": 0,
-      "value": "Length of each gesture recording. Range: "
+      "value": "Length of each recording. Range: "
     },
     {
       "type": 1,
@@ -2386,13 +2386,19 @@
     },
     {
       "type": 0,
-      "value": " s. Changes apply to all subsequent recordings."
+      "value": " s. All recordings in a project have the same length, so set it before the first recording."
     }
   ],
   "recording-duration-label": [
     {
       "type": 0,
       "value": "Recording length"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "All recordings in this project have this length. To change it, delete all recordings first."
     }
   ],
   "recording-fingerprint-label": [

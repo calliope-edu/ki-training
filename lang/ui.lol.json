@@ -1420,12 +1420,16 @@
     "description": "Text in recording dialog"
   },
   "recording-duration-helper": {
-    "defaultMessage": "Length of each gesture recording. Range: {min} s – {max} s. Changes apply to all subsequent recordings.",
+    "defaultMessage": "Length of each recording. Range: {min} s – {max} s. All recordings in a project have the same length, so set it before the first recording.",
     "description": "Helper text for the recording length setting in the settings dialog. {min} and {max} are numbers of seconds"
   },
   "recording-duration-label": {
     "defaultMessage": "Recording length",
     "description": "Label for the recording length setting in the settings dialog"
+  },
+  "recording-duration-locked-helper": {
+    "defaultMessage": "All recordings in this project have this length. To change it, delete all recordings first.",
+    "description": "Helper text for the recording length setting while the project has recordings, which keeps the length fixed"
   },
   "recording-fingerprint-label": {
     "defaultMessage": "crwdns363292:0crwdne363292:0",
