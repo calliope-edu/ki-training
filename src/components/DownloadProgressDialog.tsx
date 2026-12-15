@@ -16,6 +16,7 @@ import {
 } from "@chakra-ui/react";
 import { FormattedMessage } from "react-intl";
 import { ConnectionFlowType } from "../connection-stage-hooks";
+import TextWrap from "./TextWrap";
 
 export interface DownloadProgressDialogProps {
   isOpen: boolean;
@@ -53,7 +54,9 @@ const DownloadProgressDialog = ({
       <ModalOverlay>
         <ModalContent>
           <ModalHeader>
-            <FormattedMessage id={headingId} />
+            <TextWrap key={headingId}>
+              <FormattedMessage id={headingId} />
+            </TextWrap>
           </ModalHeader>
           <ModalBody>
             <VStack width="100%" alignItems="left" gap={5}>

@@ -18,6 +18,7 @@ import {
   useRef,
   useState,
 } from "react";
+import TextWrap from "./components/TextWrap";
 import { ConnectActions } from "./connect-actions";
 import { useLogging } from "./logging/logging-hooks";
 
@@ -63,7 +64,7 @@ export const ConnectProvider = ({
     <ConnectContext.Provider
       value={{ usb, bluetooth, radioBridge, radioRemoteBoardVersion }}
     >
-      {isInitialized ? children : <></>}
+      {isInitialized ? <TextWrap as="div">{children}</TextWrap> : null}
     </ConnectContext.Provider>
   );
 };
