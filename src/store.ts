@@ -334,6 +334,11 @@ export interface Actions {
   newSession(projectName?: string): void;
   trainModelFlowStart: (callback?: () => void) => Promise<void>;
   closeTrainModelDialogs: () => void;
+  /**
+   * Trains the model. Resolves to true when trained: the training dialog is
+   * then still open (the live graph paused) and the caller closes it with
+   * closeTrainModelDialogs. On failure the training error dialog shows.
+   */
   trainModel(): Promise<boolean>;
   setSettings(update: Partial<Settings>): void;
   setLanguage(languageId: string): void;
@@ -954,6 +959,7 @@ const createMlStore = (logging: Logging) => {
               settings: { showPreTrainHelp },
               actions,
               trainModel,
+              closeTrainModelDialogs,
             } = get();
             if (!hasSufficientDataForTraining(actions)) {
               set({
@@ -964,8 +970,13 @@ const createMlStore = (logging: Logging) => {
                 trainModelDialogStage: TrainModelDialogStage.Help,
               });
             } else {
-              await trainModel();
-              callback?.();
+              const trained = await trainModel();
+              if (trained) {
+                callback?.();
+                // After the callback's navigation, so the old page does not
+                // show without the dialog.
+                setTimeout(closeTrainModelDialogs, 0);
+              }
             }
           },
 
@@ -1002,7 +1013,7 @@ const createMlStore = (logging: Logging) => {
               ({ project, projectEdited }) => ({
                 model,
                 trainModelDialogStage: model
-                  ? TrainModelDialogStage.Closed
+                  ? TrainModelDialogStage.TrainingInProgress
                   : TrainModelDialogStage.TrainingError,
                 ...updateProject(
                   project,

@@ -129,8 +129,12 @@ export const ProjectProvider = ({
   const getEditorStartUp = useStore((s) => s.getEditorStartUp);
   const editorReady = useStore((s) => s.editorReady);
   const editorTimedOut = useStore((s) => s.editorTimedOut);
-  const openEditorTimedOutDialog = useStore(
-    (s) => () => s.setIsEditorTimedOutDialogOpen(true)
+  const setIsEditorTimedOutDialogOpen = useStore(
+    (s) => s.setIsEditorTimedOutDialogOpen
+  );
+  const openEditorTimedOutDialog = useCallback(
+    () => setIsEditorTimedOutDialogOpen(true),
+    [setIsEditorTimedOutDialogOpen]
   );
   const setProjectEdited = useStore((s) => s.setProjectEdited);
   const setEditorLoadingFile = useStore((s) => s.setEditorLoadingFile);

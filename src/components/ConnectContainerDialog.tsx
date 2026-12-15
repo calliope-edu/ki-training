@@ -19,6 +19,7 @@ import {
 } from "@chakra-ui/react";
 import { ReactNode } from "react";
 import { FormattedMessage } from "react-intl";
+import TextWrap from "./TextWrap";
 
 export interface ConnectContainerDialogProps {
   isOpen: boolean;
@@ -69,7 +70,7 @@ const ConnectContainerDialog = ({
                   <FormattedMessage id="back-action" />
                 </Button>
               )}
-              {additionalActions}
+              <TextWrap>{additionalActions}</TextWrap>
               {onNextClick && (
                 <Button onClick={onNextClick} variant="primary" size="lg">
                   <FormattedMessage id="next-action" />

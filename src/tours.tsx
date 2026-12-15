@@ -6,6 +6,7 @@
 import { HStack, Icon, Image, Stack, Text } from "@chakra-ui/react";
 import { RiInformationLine } from "react-icons/ri";
 import { FormattedMessage, useIntl } from "react-intl";
+import TextWrap from "./components/TextWrap";
 import makecodeBackImage from "./images/makecode-back.png";
 import accelerometerImage from "./images/microbit_xyz_arrows.png";
 import { ActionData, TourStep, TourTrigger, TourTriggerName } from "./model";
@@ -112,7 +113,9 @@ export const getTour = (
               <Text>
                 <FormattedMessage id="tour-dataSamples-actions-common-content" />{" "}
                 {!hasDataSamples && (
-                  <FormattedMessage id="tour-dataSamples-actions-noRecordings-content" />
+                  <TextWrap>
+                    <FormattedMessage id="tour-dataSamples-actions-noRecordings-content" />
+                  </TextWrap>
                 )}
               </Text>
             ),

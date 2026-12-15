@@ -14,7 +14,11 @@ import { getLabelHeights } from "../live-graph-label-config";
 import { smoothenDataPoint } from "./LiveGraph";
 import { useSettings } from "../store";
 
-const LiveGraphLabels = () => {
+interface LiveGraphLabelsProps {
+  paused?: boolean;
+}
+
+const LiveGraphLabels = ({ paused }: LiveGraphLabelsProps) => {
   const [{ graphColorScheme }] = useSettings();
   const colors = useGraphColors(graphColorScheme);
   const connectActions = useConnectActions();
@@ -57,6 +61,9 @@ const LiveGraphLabels = () => {
   });
 
   useEffect(() => {
+    if (paused) {
+      return;
+    }
     const listener = ({ data }: AccelerometerDataEvent) => {
       dataRef.current = {
         x: smoothenDataPoint(dataRef.current.x, data.x),
@@ -80,7 +87,7 @@ const LiveGraphLabels = () => {
     return () => {
       connectActions.removeAccelerometerListener(listener);
     };
-  }, [connectActions, labelConfig]);
+  }, [connectActions, labelConfig, paused]);
 
   return (
     <Box w={10} h={40} position="relative">

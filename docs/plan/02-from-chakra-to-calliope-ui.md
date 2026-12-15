@@ -14,6 +14,8 @@ Decisions already taken:
 - The target is the same components as in Campus, not only the same look.
 - The upstream project (microbit-foundation/ml-trainer) is no longer merged. Single fixes are
   taken over by hand.
+- W3, removing the unused dialogs and connections, is brought forward and no longer waits for
+  W1 and W2 (decided on 2026-12-15).
 
 ## Current state
 
@@ -50,6 +52,11 @@ or a box; layout becomes plain CSS with the `--cui-*` tokens.
 the trainer's own page; there the connection widget connects, transfers and reports errors.
 Only the e2e tests with mock devices (cookie `mockDevice`) still reach these dialogs.
 
+**Two copies of the connection library.** The widget has its own. The trainer's copy
+(`@microbit/microbit-connection`, Calliope's fork, pinned to `c8d3eff3` from before 1.0)
+only serves those dialogs; apart from them the trainer needs a few types, the connection
+status and the event classes from it.
+
 ## How a unit moves
 
 The React app stays the shell until the end. Each unit is built anew as a Svelte component
@@ -81,8 +88,30 @@ A workstream is done when:
 ## Workstreams
 
 Sizes are in steps of about half a day to a day. They are estimated from the size of the
-code, about 30 to 40 steps in all; W2 gives the first measured value.
+code, about 30 to 40 steps in all; W2 gives the first measured value for moving a unit. The
+list is in the recommended order.
 
+- [ ] **W3:** Remove the connection and download dialogs nobody sees, and the trainer's own
+      copy of `@microbit/microbit-connection`. Comes first: it only deletes, so it needs
+      neither W1 nor W2. It starts once the trainer is on pnpm and on the widget with 1.0.3
+      (a task of its own). Size: 2–3.
+      - **Dialogs:** delete `ConnectionFlowDialogs.tsx`, `DownloadDialogs.tsx` and the dialogs
+        only they use, with the steps in `connection-stage-actions.ts`,
+        `get-next-connection-state.ts` and `download-hooks.tsx` that only lead to them. Check
+        for each one first that Campus mode does not reach it. `ConnectFirstDialog.tsx` stays
+        (W6).
+      - **Library:** delete the USB, Bluetooth and radio connections the trainer creates but
+        never uses (`src/App.tsx`, `src/connect-actions.ts`, `src/hooks/download-hooks.tsx`)
+        and the mock devices (`src/device/mock*.ts`). Only the Campus device
+        (`src/device/campusConnection.ts`) stays. What is still needed of the library (the
+        connection status, the board version, the motion and button events with their event
+        target) moves to one small file of the trainer's own. Then the dependency leaves
+        `package.json`, and the branch `ki-training` in the fork can be deleted; the commit
+        stays reachable from the fork's `calliope-main`, so older tags still install.
+      - **Tests:** the e2e tests in `connection-flow.spec.ts` are replaced by tests of
+        connecting through `?simulate=campus`. The other e2e tests set the cookie
+        `mockDevice` too (`src/e2e/app/home-page.ts`), which also keeps the widget off their
+        pages; they need a replacement for that.
 - [ ] **W1:** Bridges between React and Svelte. A React component `<SvelteIsland>` that
       mounts a Svelte component, updates its props and unmounts it (also under React's strict
       mode); an adapter that reads the zustand store from Svelte with a selector; the texts in
@@ -95,13 +124,6 @@ code, about 30 to 40 steps in all; W2 gives the first measured value.
       `DataSamplesMenu.tsx`, so it tests focus, store, texts and validation across the border,
       and opening from a Chakra menu. At the end, write the time it took and what was
       learned into this plan, and correct the sizes below. Size: 1.
-- [ ] **W3:** Remove the connection and download dialogs nobody sees. Instead of rebuilding
-      them: delete `ConnectionFlowDialogs.tsx`, `DownloadDialogs.tsx` and the dialogs only
-      they use, with the steps in `connection-stage-actions.ts`, `get-next-connection-state.ts`
-      and `download-hooks.tsx` that only lead to them. Check for each one first that Campus
-      mode does not reach it. `ConnectFirstDialog.tsx` stays (W6). The e2e tests in
-      `connection-flow.spec.ts` are replaced by tests of connecting through
-      `?simulate=campus`. Size: 1–2.
 - [ ] **W4:** Dialogs around saving, opening and information. `SaveDialogs.tsx` with
       `SaveHelpDialog` and `SaveProgressDialog`, `ImportErrorDialog`,
       `NotCreateAiHexImportDialog`, `MakeCodeLoadErrorDialog`, `AboutDialog`, `FeedbackForm`.
@@ -153,8 +175,9 @@ code, about 30 to 40 steps in all; W2 gives the first measured value.
 ## Order and dependencies
 
 ```
-W1 bridges ──> W2 pilot ──┬──> W3 remove unused dialogs
-                          ├──> W4, W5, W6 dialogs ──> W7 header
+pnpm, widget with 1.0.3 (own task) ──> W3 remove unused dialogs and connections
+
+W1 bridges ──> W2 pilot ──┬──> W4, W5, W6 dialogs ──> W7 header
                           ├──> W8 home, W9 code page
                           ├──> W10 live graph ──> W11 testing page
                           └──> W12 recording dialog ─┐
@@ -164,8 +187,11 @@ W14 new and import, W16 tour: any time after W2
 W3–W16 ──> W17 Svelte shell ──> W18 remove React
 ```
 
-- The numbering is the recommended order. The live graph comes before the testing page,
-  because that page contains it.
+- The numbering is the recommended order, except for W3, which comes first. It only deletes,
+  so it depends on no other workstream, only on the move to pnpm and to the widget with
+  1.0.3, which is not part of this plan. Until that has landed, W3 waits; W1 and W2 do not
+  depend on it and can start before.
+- The live graph comes before the testing page, because that page contains it.
 - W7 waits for the dialogs that the header opens (about, settings, language, connect first).
 - W13 uses `ActionNameCard` from W11.
 

@@ -19,7 +19,9 @@ calliope-ui and the connection widget follow the channel: the workflow runs
 calliope-ui's `resolve-calliope-deps` action before installing, which sets
 them to their newest commit on `calliope-main` (dev) or their newest release
 tag within the major `package.json` pins (live). The pins in `package.json`
-(release tags) only serve local development.
+(release tags) only serve local development. A widget version without the patch
+the trainer needs makes the step "Install" fail
+([README](../README.md#the-calliope-mini-connection)).
 
 ## `BUILD.json`
 

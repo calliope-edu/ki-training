@@ -66,6 +66,7 @@ import TestingModelPage from "./pages/TestingModelPage";
 import OpenSharedProjectPage from "./pages/OpenSharedProjectPage";
 import { useStore } from "./store";
 import { withLayeredReset } from "./layered-reset";
+import { installTranslationGuard } from "./translation-guard";
 import {
   createCodePageUrl,
   createDataSamplesPageUrl,
@@ -87,6 +88,8 @@ const isMockDeviceMode = () =>
   );
 
 const logging = deployment.logging;
+
+installTranslationGuard((error) => logging.error(error));
 
 const usb = isMockDeviceMode()
   ? new MockWebUSBConnection()

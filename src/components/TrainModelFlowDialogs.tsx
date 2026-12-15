@@ -31,9 +31,11 @@ const TrainModelDialogs = ({ finalFocusRef }: TrainModelDialogsProps) => {
       const result = await trainModel();
       if (result) {
         navigate(createTestingModelPageUrl());
+        // After the navigation, so the old page does not show without it.
+        setTimeout(closeTrainModelDialogs, 0);
       }
     },
-    [navigate, setSettings, trainModel]
+    [closeTrainModelDialogs, navigate, setSettings, trainModel]
   );
   return (
     <>

@@ -7,6 +7,7 @@ import { Box, Center } from "@chakra-ui/layout";
 import { ReactNode, useCallback, useState } from "react";
 import { RiFolderOpenLine } from "react-icons/ri";
 import { useIntl } from "react-intl";
+import TextWrap from "./TextWrap";
 
 interface FileDropTargetProps {
   children: ReactNode;
@@ -78,7 +79,7 @@ const FileDropTarget = ({
           />
         </Center>
       )}
-      {children}
+      <TextWrap as="div">{children}</TextWrap>
     </Box>
   );
 };
