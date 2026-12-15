@@ -1419,12 +1419,16 @@
     "description": "Text in recording dialog"
   },
   "recording-duration-helper": {
-    "defaultMessage": "Länge jeder Gesten-Aufnahme. Bereich: {min} s – {max} s. Änderungen gelten für alle nachfolgenden Aufnahmen.",
+    "defaultMessage": "Länge jeder Aufnahme. Bereich: {min} s – {max} s. Alle Aufnahmen eines Projekts sind gleich lang, lege sie also vor der ersten Aufnahme fest.",
     "description": "Helper text for the recording length setting in the settings dialog. {min} and {max} are numbers of seconds"
   },
   "recording-duration-label": {
     "defaultMessage": "Aufnahmedauer",
     "description": "Label for the recording length setting in the settings dialog"
+  },
+  "recording-duration-locked-helper": {
+    "defaultMessage": "Alle Aufnahmen dieses Projekts haben diese Länge. Um sie zu ändern, lösche zuerst alle Aufnahmen.",
+    "description": "Helper text for the recording length setting while the project has recordings, which keeps the length fixed"
   },
   "recording-fingerprint-label": {
     "defaultMessage": "Heatmap mit den Datenmerkmalen des Calliope mini x, y, z-Beschleunigungsmessers für eine Aufzeichnung",

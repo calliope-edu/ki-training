@@ -16,7 +16,14 @@ import {
 import { BufferedData } from "./buffered-data";
 import { useConnectActions } from "./connect-actions-hooks";
 import { ConnectionStatus, useConnectStatus } from "./connect-status-hooks";
-import { useStore } from "./store";
+import { recordingDurationMax } from "./settings";
+import { currentDataWindow } from "./store";
+
+// Room for twice the longest recording length at the mini's sample period, so
+// a recording or prediction window always fits, whatever length is set. It is
+// sized once: replacing the buffer would drop the samples it holds.
+const bufferSize =
+  Math.ceil(recordingDurationMax / currentDataWindow.deviceSamplesPeriod) * 2;
 
 const BufferedDataContext = createContext<BufferedData | null>(null);
 
@@ -44,15 +51,14 @@ export const useBufferedData = (): BufferedData => {
 const useBufferedDataInternal = (): BufferedData => {
   const [connectStatus] = useConnectStatus();
   const connection = useConnectActions();
-  const dataWindow = useStore((s) => s.dataWindow);
   const bufferRef = useRef<BufferedData>();
   const getBuffer = useCallback(() => {
     if (bufferRef.current) {
       return bufferRef.current;
     }
-    bufferRef.current = new BufferedData(dataWindow.minSamples * 2);
+    bufferRef.current = new BufferedData(bufferSize);
     return bufferRef.current;
-  }, [dataWindow.minSamples]);
+  }, []);
   useEffect(() => {
     if (connectStatus !== ConnectionStatus.Connected) {
       return;

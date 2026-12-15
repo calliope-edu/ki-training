@@ -2486,7 +2486,7 @@
   "recording-duration-helper": [
     {
       "type": 0,
-      "value": "每次手勢錄製的長度。範圍："
+      "value": "每次錄製的長度。範圍："
     },
     {
       "type": 1,
@@ -2502,13 +2502,19 @@
     },
     {
       "type": 0,
-      "value": " 秒。變更將套用至所有後續錄製。"
+      "value": " 秒。同一專案的所有錄製長度相同，請在第一次錄製前設定。"
     }
   ],
   "recording-duration-label": [
     {
       "type": 0,
       "value": "錄製時長"
+    }
+  ],
+  "recording-duration-locked-helper": [
+    {
+      "type": 0,
+      "value": "此專案的所有錄製都是這個長度。若要變更，請先刪除所有錄製。"
     }
   ],
   "recording-fingerprint-label": [

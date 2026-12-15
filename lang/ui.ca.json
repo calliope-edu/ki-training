@@ -1420,12 +1420,16 @@
     "description": "Text in recording dialog"
   },
   "recording-duration-helper": {
-    "defaultMessage": "Durada de cada enregistrament de gest. Interval: {min} s – {max} s. Els canvis s'apliquen als enregistraments posteriors.",
+    "defaultMessage": "Durada de cada enregistrament. Interval: {min} s – {max} s. Tots els enregistraments d'un projecte tenen la mateixa durada; defineix-la abans del primer enregistrament.",
     "description": "Helper text for the recording length setting in the settings dialog. {min} and {max} are numbers of seconds"
   },
   "recording-duration-label": {
     "defaultMessage": "Durada de l'enregistrament",
     "description": "Label for the recording length setting in the settings dialog"
+  },
+  "recording-duration-locked-helper": {
+    "defaultMessage": "Tots els enregistraments d'aquest projecte tenen aquesta durada. Per canviar-la, primer esborra tots els enregistraments.",
+    "description": "Helper text for the recording length setting while the project has recordings, which keeps the length fixed"
   },
   "recording-fingerprint-label": {
     "defaultMessage": "gràfic que mostra les de dades de l'acceleròmetre Calliope mini x, y, z per a un enregistrament",

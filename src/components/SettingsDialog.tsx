@@ -37,7 +37,7 @@ import {
   recordingDurationMax,
   recordingDurationMin,
 } from "../settings";
-import { useSettings } from "../store";
+import { hasRecordings, useSettings, useStore } from "../store";
 import { previewGraphData } from "../utils/preview-graph-data";
 import { ConfirmDialog } from "./ConfirmDialog";
 import RecordingGraph from "./RecordingGraph";
@@ -77,6 +77,30 @@ export const SettingsDialog = ({
     },
     [setSettings]
   );
+  // A project's recordings and its model share one length, so it is fixed
+  // while there are recordings; the slider then shows theirs.
+  const recordingDurationLocked = useStore((s) => hasRecordings(s.actions));
+  const projectRecordingDuration = useStore((s) => s.dataWindow.duration);
+  const shownRecordingDuration = recordingDurationLocked
+    ? projectRecordingDuration
+    : recordingDurationDraft;
+  // Saves a change not saved yet, so a change made with the keyboard is not
+  // lost when the dialog closes.
+  const handleClose = useCallback(() => {
+    if (
+      !recordingDurationLocked &&
+      recordingDurationDraft !== storedRecordingDuration
+    ) {
+      setSettings({ recordingDuration: recordingDurationDraft });
+    }
+    onClose();
+  }, [
+    onClose,
+    recordingDurationDraft,
+    recordingDurationLocked,
+    setSettings,
+    storedRecordingDuration,
+  ]);
   const handleResetToDefault = useCallback(() => {
     resetConfirmDialog.onOpen();
   }, [resetConfirmDialog]);
@@ -132,7 +156,7 @@ export const SettingsDialog = ({
       />
       <Modal
         isOpen={isOpen}
-        onClose={onClose}
+        onClose={handleClose}
         size="xl"
         finalFocusRef={finalFocusRef}
       >
@@ -201,7 +225,7 @@ export const SettingsDialog = ({
                       <FormattedMessage id="recording-duration-label" />
                     </FormLabel>
                     <Text fontSize="sm" color="gray.600">
-                      {(recordingDurationDraft / 1000).toFixed(2)} s
+                      {(shownRecordingDuration / 1000).toFixed(2)} s
                     </Text>
                   </HStack>
                   <Slider
@@ -211,7 +235,8 @@ export const SettingsDialog = ({
                     min={recordingDurationMin}
                     max={recordingDurationMax}
                     step={10}
-                    value={recordingDurationDraft}
+                    value={shownRecordingDuration}
+                    isDisabled={recordingDurationLocked}
                     onChange={handleRecordingDurationChange}
                     onChangeEnd={handleRecordingDurationChangeEnd}
                   >
@@ -221,13 +246,17 @@ export const SettingsDialog = ({
                     <SliderThumb bg="gray.600" />
                   </Slider>
                   <FormHelperText>
-                    <FormattedMessage
-                      id="recording-duration-helper"
-                      values={{
-                        min: (recordingDurationMin / 1000).toFixed(2),
-                        max: (recordingDurationMax / 1000).toFixed(2),
-                      }}
-                    />
+                    {recordingDurationLocked ? (
+                      <FormattedMessage id="recording-duration-locked-helper" />
+                    ) : (
+                      <FormattedMessage
+                        id="recording-duration-helper"
+                        values={{
+                          min: (recordingDurationMin / 1000).toFixed(2),
+                          max: (recordingDurationMax / 1000).toFixed(2),
+                        }}
+                      />
+                    )}
                   </FormHelperText>
                 </FormControl>
                 <FormControl>
@@ -241,7 +270,7 @@ export const SettingsDialog = ({
               </VStack>
             </ModalBody>
             <ModalFooter>
-              <Button variant="primary" onClick={onClose}>
+              <Button variant="primary" onClick={handleClose}>
                 <FormattedMessage id="close-action" />
               </Button>
             </ModalFooter>

@@ -1420,12 +1420,16 @@
     "description": "Text in recording dialog"
   },
   "recording-duration-helper": {
-    "defaultMessage": "Duración de cada grabación de gesto. Rango: {min} s – {max} s. Los cambios se aplican a todas las grabaciones posteriores.",
+    "defaultMessage": "Duración de cada grabación. Rango: {min} s – {max} s. Todas las grabaciones de un proyecto tienen la misma duración; fíjala antes de la primera grabación.",
     "description": "Helper text for the recording length setting in the settings dialog. {min} and {max} are numbers of seconds"
   },
   "recording-duration-label": {
     "defaultMessage": "Duración de la grabación",
     "description": "Label for the recording length setting in the settings dialog"
+  },
+  "recording-duration-locked-helper": {
+    "defaultMessage": "Todas las grabaciones de este proyecto tienen esta duración. Para cambiarla, borra primero todas las grabaciones.",
+    "description": "Helper text for the recording length setting while the project has recordings, which keeps the length fixed"
   },
   "recording-fingerprint-label": {
     "defaultMessage": "mapa de calor que muestra las características de los datos del acelerómetro x, y, z del Calliope mini para una grabación",
