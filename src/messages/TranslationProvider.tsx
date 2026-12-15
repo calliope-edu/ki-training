@@ -10,20 +10,23 @@ import { retryAsyncLoad } from "./chunk-util";
 import { allLanguages } from "../settings";
 import { flags } from "../flags";
 
-async function loadLocaleData(locale: string) {
-  const lang = locale.toLowerCase();
-  const languageSetting = allLanguages.find(
-    l => l.id.toLowerCase() === lang
+/**
+ * The language the UI is shown in for a language setting: English for the
+ * languages only MakeCode supports.
+ */
+const getUiLanguage = (languageId: string): string => {
+  const language = allLanguages.find(
+    (l) => l.id.toLowerCase() === languageId.toLowerCase()
   );
-  const importLanguage =
-    (flags.translationPreview && languageSetting?.ui === "preview") ||
-    languageSetting?.ui === true;
-  if (importLanguage) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-    return (await import(`./ui.${lang}.json`)).default as Messages;
-  }
-  return (await import("./ui.en.json")).default;
-}
+  const isSupported =
+    (flags.translationPreview && language?.ui === "preview") ||
+    language?.ui === true;
+  return isSupported ? language.id : "en";
+};
+
+const loadMessages = async (uiLanguage: string): Promise<Messages> =>
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+  (await import(`./ui.${uiLanguage.toLowerCase()}.json`)).default as Messages;
 
 type Messages = Record<string, string> | Record<string, MessageFormatElement[]>;
 
@@ -40,7 +43,11 @@ const TranslationProvider = ({ children }: TranslationProviderProps) => {
   const [messages, setMessages] = useState<Messages | undefined>();
   useEffect(() => {
     const load = async () => {
-      setMessages(await retryAsyncLoad(() => loadLocaleData(languageId)));
+      const uiLanguage = getUiLanguage(languageId);
+      setMessages(await retryAsyncLoad(() => loadMessages(uiLanguage)));
+      // Browsers offer to translate pages that declare another language than
+      // the user's, and screen readers pick their voice by it.
+      document.documentElement.lang = uiLanguage;
     };
     void load();
   }, [languageId]);
