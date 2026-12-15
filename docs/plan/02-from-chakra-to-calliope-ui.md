@@ -7,7 +7,7 @@ and the same accessibility, maintained only in calliope-ui. It gets there one un
 (a dialog, the header, a page) and ends as a Svelte app without React, Chakra UI and Emotion.
 Every workstream can be released on its own, and the work can stop after any of them.
 
-Decisions already taken by the owner:
+Decisions already taken:
 
 - The way there is step by step to Svelte, always in whole units. The alternatives are under
   [Rejected](#rejected).
@@ -80,8 +80,8 @@ A workstream is done when:
 
 ## Workstreams
 
-Sizes are in worker cards of about half a day to a day. They are estimated from the size of
-the code, about 30 to 40 cards in all; W2 gives the first measured value.
+Sizes are in steps of about half a day to a day. They are estimated from the size of the
+code, about 30 to 40 steps in all; W2 gives the first measured value.
 
 - [ ] **W1:** Bridges between React and Svelte. A React component `<SvelteIsland>` that
       mounts a Svelte component, updates its props and unmounts it (also under React's strict
@@ -164,8 +164,8 @@ W14 new and import, W16 tour: any time after W2
 W3–W16 ──> W17 Svelte shell ──> W18 remove React
 ```
 
-- The numbering is the recommended order. It follows the idea's order, except that the live
-  graph comes before the testing page, because that page contains it.
+- The numbering is the recommended order. The live graph comes before the testing page,
+  because that page contains it.
 - W7 waits for the dialogs that the header opens (about, settings, language, connect first).
 - W13 uses `ActionNameCard` from W11.
 
@@ -182,8 +182,9 @@ W3–W16 ──> W17 Svelte shell ──> W18 remove React
 - **Graphs.** smoothie and chart.js draw outside the component framework. They keep their
   logic and move with the unit they belong to (W5, W10).
 - **Upstream fixes** meet more and more files that no longer exist here and have to be carried
-  over into the Svelte version by hand. Fixes chosen by the card "Upstream-Änderungen seit
-  #623 auf Übernehmenswertes prüfen" are best applied before the unit they touch moves.
+  over into the Svelte version by hand. The fixes recommended in
+  [`docs/upstream-review-2026-12.md`](../upstream-review-2026-12.md) are best applied before
+  the unit they touch moves.
 
 ## Open question
 
