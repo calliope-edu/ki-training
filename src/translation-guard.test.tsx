@@ -133,7 +133,6 @@ describe("translation guard", () => {
   });
 
   it("installs once and uninstalls", () => {
-    // eslint-disable-next-line @typescript-eslint/unbound-method
     const original = Node.prototype.removeChild;
     uninstall = installTranslationGuard(onConflict);
     expect(installTranslationGuard(onConflict)).toBe(uninstall);

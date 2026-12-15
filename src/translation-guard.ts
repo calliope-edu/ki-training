@@ -46,7 +46,6 @@ export const installTranslationGuard = (
   };
 
   const proto = Node.prototype;
-  // eslint-disable-next-line @typescript-eslint/unbound-method
   const { removeChild, insertBefore } = proto;
 
   proto.removeChild = function <T extends Node>(this: Node, child: T): T {
