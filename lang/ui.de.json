@@ -1599,7 +1599,7 @@
     "description": "Tour step title"
   },
   "tour-collect-afterFirst-content": {
-    "defaultMessage": "Um das maschinelle Lernmodell zu trainieren, benötigdtn du mindestens 3 Datenbeispiele für 2 verschiedene Aktionen.",
+    "defaultMessage": "Um das maschinelle Lernmodell zu trainieren, benötigst du mindestens 3 Datenbeispiele für 2 verschiedene Aktionen.",
     "description": "Tour step description"
   },
   "tour-collect-afterFirst-title": {
