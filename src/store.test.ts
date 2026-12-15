@@ -111,7 +111,8 @@ describe("recording length in the store", () => {
 const projectText = (name: string): string =>
   useStore.getState().project.text![name];
 
-const projectMetadata = () => JSON.parse(projectText(filenames.metadata));
+const projectMetadata = (): unknown =>
+  JSON.parse(projectText(filenames.metadata));
 
 describe("project files in the store", () => {
   beforeEach(() => {
@@ -232,7 +233,7 @@ describe("loadCampusProject", () => {
     useStore.getState().setProjectEdited();
     const saved = useStore.getState().project;
 
-    useStore.getState().loadCampusProject(saved, "Room", undefined);
+    useStore.getState().loadCampusProject(saved, "Room", undefined, undefined);
     expect(useStore.getState().projectEdited).toBe(false);
     const handedOver = getProjectWithCurrentFiles();
     expect(JSON.parse(handedOver.text![filenames.metadata])).toEqual({
