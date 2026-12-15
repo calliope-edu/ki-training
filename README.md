@@ -52,9 +52,23 @@ trainer records.
 The widget runs on its own patched `@microbit/microbit-connection`
 1.0.0-beta.1, installed as `microbit-connection-widget` and patched by
 `postinstall` ([`bin/patch-widget-connection.cjs`](bin/patch-widget-connection.cjs));
-`vite.config.ts` points the widget's imports at it, while the trainer keeps
-Calliope's fork of that library. The e2e tests (mock devices) and
-`?simulate=campus` run without the widget.
+`vite.config.ts` points the widget's imports at it. The e2e tests (mock
+devices) and `?simulate=campus` run without the widget.
+
+The patch comes with the widget's package. Newer widget versions (since
+[mini-connection-widget#27](https://github.com/calliope-edu/mini-connection-widget/pull/27))
+bring their own library, 1.0.3 from Calliope's fork, and no patch any more. With
+one of those, `postinstall` stops with an error, and the `calliope-build`
+workflow with it, until the trainer has moved to the widget's library. Without
+the patch the app would build, but its widget would lack every Calliope fix and
+would not find a Calliope mini 2 over USB, for example.
+
+The trainer's own code uses
+[Calliope's fork](https://github.com/calliope-edu/mini-connection) of that
+library, pinned in `package.json` to a commit from before 1.0
+(`c8d3eff3`, kept on the fork's branch `ki-training`). The pin does not follow
+the fork's `calliope-main`, whose API has changed since. It goes away with W3 of
+[the plan to move to calliope-ui](docs/plan/02-from-chakra-to-calliope-ui.md).
 
 ## Building and running the app
 
