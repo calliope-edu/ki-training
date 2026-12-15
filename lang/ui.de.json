@@ -867,7 +867,7 @@
     "description": "Home page subtitle"
   },
   "homepage-title": {
-    "defaultMessage": "KI Training",
+    "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
   },
   "homepage-video-alt": {
@@ -1283,7 +1283,7 @@
     "description": "Data preview description text"
   },
   "open-shared-project-description": {
-    "defaultMessage": "Dies ist ein MakeCode-Shared-Projekt, das mit KI Training kompatibel ist.",
+    "defaultMessage": "Dies ist ein MakeCode-Shared-Projekt, das mit KI-Training kompatibel ist.",
     "description": "Import shared ML-Machine project description"
   },
   "open-shared-project-error-description": {
