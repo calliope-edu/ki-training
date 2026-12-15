@@ -49,6 +49,10 @@ work. Everything else is optional or not worth it.
 The `makecode-embed` fork should get the one-line `inert` fix (#970) on its
 own `calliope-main`; see "Forks".
 
+Several projects with a "recent projects" list: not by porting upstream's
+storage rewrite, but as a smaller version of our own; see "Feature: several
+projects" below.
+
 Not recommended: the recording-session rewrite beyond the buffer fix, the
 prediction animation rework, the narrow-screen grid, the react-router v7
 move, and all migration, native, CI and marketing work.
@@ -201,6 +205,72 @@ These belong to our forks, not to this repository.
   USB serial rework). This review did not cover the library; those changes
   matter only if the fork is rebased onto upstream 1.0.
 
+## Feature: several projects ("recent projects" list)
+
+Requested after the first draft of this report: instead of the single "last
+session" card on `/new`, a list of recent projects on the start page, like the
+room list on the Calliope Campus start page (name, date, a click opens it).
+
+**What upstream built.** #722 "Add support for multiple projects using
+IndexedDB" (`c765589f`, merged in `d4633ddd` on 2026-02-24) plus about 50
+follow-ups up to April 2026 (UI #744, storage error handling #828, renaming
+MakeCode projects consistently #805/#809, settings split from project data,
+cross-tab sync of deletes, legacy `ID`→`id` migration #834). It:
+
+- replaces the zustand `persist` in localStorage with an IndexedDB database
+  (`src/storage.ts`, about 1150 lines, `idb` package) holding projects,
+  actions, recordings, MakeCode projects and settings in separate stores,
+  with a one-time migration from localStorage;
+- rewrites much of `store.ts` (about 2700 changed lines) so that the store
+  loads and saves one project at a time from that database;
+- adds a "My projects" row on the home page (`ProjectCard`, open, rename,
+  duplicate, delete) and a `/projects` page with sorting and multi-select;
+- removes `/new` (`NewPage.tsx`); new and imported projects go straight in.
+
+It was built on Chakra before the migration, so the last Chakra version
+(`c21ab1b1^1`) is a usable reference. The `/projects` page was later ported to
+react-aria (`ac37991c`); the storage layer stayed the same.
+
+**Porting it as is: not recommended.** Effort L (two to three weeks with the
+follow-ups and tests), conflict risk high. Our `store.ts` carries Campus room
+state, read-only mode, the recording-length setting and Campus project
+hand-over (`loadCampusProject`, `getProjectWithCurrentFiles`), all written
+against the localStorage store that #722 replaces. Most of the follow-ups fix
+the rewrite itself.
+
+**Recommended instead: our own smaller version** (effort M, about 4 to 6
+days, conflict risk medium, `store.ts` and the home page):
+
+- keep the zustand store as the working copy of the open project, as now;
+- add a small IndexedDB archive of projects (with `idb`, as upstream): name,
+  date, number of actions, the actions with recordings, the MakeCode project
+  and the data window; snapshot the open project there whenever it is
+  switched, replaced (new, import, Campus hand-over) or renamed, and on a
+  timer;
+- show "recent projects" on the start page in the style of the Campus room
+  list (name, last change, number of actions; open, rename, delete) and keep
+  "new project" and "open from file" next to it;
+- opening a project from the list loads it through the existing
+  `loadProject`/`loadDataset` paths and retrains or restores the model as
+  loading a hex does now;
+- take upstream's `ProjectCard`, delete dialog and storage error messages as
+  references for the UI and texts.
+
+This leaves the localStorage size limit for the open project as it is (about
+5 MB, no quota handling), which upstream's rewrite also solved.
+
+**Open questions before building it:**
+
+- Campus room mode hands the project over from the room, so a local list
+  makes no sense there. Does the list appear only on the standalone trainer
+  (`ki-training.calliope.cc`, widget mode), or should projects belong to the
+  Campus account, so that they show up on any device like rooms do (then the
+  list comes from Campus and the work moves there)?
+- Keep `/new` with "new project" and "open from file", or put both on the
+  start page next to the list, as upstream did?
+- How many projects to keep, and does a trained model have to be stored per
+  project or is retraining on open acceptable?
+
 ## Not worth porting (grouped)
 
 - **Migrations** (about 110 commits): react-aria-components, Panda CSS and
@@ -214,7 +284,8 @@ These belong to our forks, not to this repository.
   onboarding hints and welcome dialog (#629), connection and download state
   machines (#660, #643, #689), the 1.0 connection-library API (#784), the
   ML web worker (#927, #931), the custom live graph (#730). Their fixes fix
-  code that only exists upstream.
+  code that only exists upstream. Multi-project as a feature: see the
+  section above.
 - **Legacy connection dialogs**: pairing pattern, reset-to-Bluetooth hints and
   animations (#926, #899, #957, #1010). In production Calliope always runs in
   Campus mode with the connection widget, which skips these dialogs.
