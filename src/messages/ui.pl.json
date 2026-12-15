@@ -1488,7 +1488,7 @@
   "homepage-title": [
     {
       "type": 0,
-      "value": "KI Training"
+      "value": "KI-Training"
     }
   ],
   "homepage-video-alt": [
@@ -2222,7 +2222,7 @@
   "open-shared-project-description": [
     {
       "type": 0,
-      "value": "This is a Microsoft MakeCode shared project compatible with KI Training."
+      "value": "This is a Microsoft MakeCode shared project compatible with KI-Training."
     }
   ],
   "open-shared-project-error-description": [
@@ -2234,7 +2234,7 @@
   "open-shared-project-title": [
     {
       "type": 0,
-      "value": "Open shared KI Training project"
+      "value": "Open shared KI-Training project"
     }
   ],
   "other-tabs-body1": [

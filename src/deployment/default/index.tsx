@@ -20,8 +20,8 @@ const stubConsentContext = createContext<CookieConsent | undefined>(
 
 const defaultDeploymentFactory: DeploymentConfigFactory = () => ({
   chakraTheme: theme,
-  appNameFull: "KI Training",
-  appNameShort: "KI Training",
+  appNameFull: "KI-Training",
+  appNameShort: "KI-Training",
   AppLogo: (props: BoxProps) => {
     return (
       <VStack

@@ -868,7 +868,7 @@
     "description": "Home page subtitle"
   },
   "homepage-title": {
-    "defaultMessage": "KI Training",
+    "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
   },
   "homepage-video-alt": {
@@ -1284,7 +1284,7 @@
     "description": "Data preview description text"
   },
   "open-shared-project-description": {
-    "defaultMessage": "This is a Microsoft MakeCode shared project compatible with KI Training.",
+    "defaultMessage": "This is a Microsoft MakeCode shared project compatible with KI-Training.",
     "description": "Import shared ML-Machine project description"
   },
   "open-shared-project-error-description": {
@@ -1292,7 +1292,7 @@
     "description": "Import shared ML-Machine error description"
   },
   "open-shared-project-title": {
-    "defaultMessage": "Open shared KI Training project",
+    "defaultMessage": "Open shared KI-Training project",
     "description": "Import shared ML-Machine project title"
   },
   "other-tabs-body1": {
