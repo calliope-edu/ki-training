@@ -54,10 +54,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Version from the packageManager field in package.json.
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       # Rewrites the pins of calliope-ui and the widget in package.json to the
       # channel's state (dev: newest commit on calliope-main; live: newest tag).
@@ -84,26 +87,22 @@ jobs:
             echo "BUILD_DEPS=$DEPS"
           } >> "$GITHUB_ENV"
 
-      # Everything else as the lockfile has it; the two Calliope packages are
-      # named explicitly, as npm keeps a git dependency's locked commit
-      # otherwise. `npm install <packages>` skips the app's own postinstall,
-      # so it runs on its own: it generates the Chakra theme typings the type
-      # check needs and patches the widget's connection library.
+      # The step above changed the two Calliope pins, so the lockfile may be
+      # updated here; everything else stays as it is locked. The app's
+      # postinstall generates the Chakra theme typings the type check needs and
+      # fails when the widget does not bring Calliope's connection library
+      # (bin/check-widget-connection.cjs).
       - name: Install
-        run: |
-          specs=$(node -p "const d = require('./package.json').dependencies; ['@calliope-edu/ui', '@calliope-edu/mini-connection-widget'].map((n) => n + '@' + d[n]).join(' ')")
-          echo "$specs"
-          npm install --no-audit --no-fund $specs
-          npm run postinstall
+        run: pnpm install --no-frozen-lockfile
 
       - name: Build for the site root
-        run: npm run build && rm -f dist/test.html && mkdir -p "$RUNNER_TEMP/out" && cp -r dist/. "$RUNNER_TEMP/out/"
+        run: pnpm build && rm -f dist/test.html && mkdir -p "$RUNNER_TEMP/out" && cp -r dist/. "$RUNNER_TEMP/out/"
         env:
           VITE_STAGE: PRODUCTION
           NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Build for Campus (/editors/ki-training/)
-        run: npm run build && rm -f dist/test.html && mkdir -p "$RUNNER_TEMP/out/editors/ki-training" && cp -r dist/. "$RUNNER_TEMP/out/editors/ki-training/"
+        run: pnpm build && rm -f dist/test.html && mkdir -p "$RUNNER_TEMP/out/editors/ki-training" && cp -r dist/. "$RUNNER_TEMP/out/editors/ki-training/"
         env:
           # Vite's base: every asset and route is prefixed with this path.
           BASE_URL: /editors/ki-training/

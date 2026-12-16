@@ -4,21 +4,22 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "build": "tsc && cross-env VITE_VERSION=$npm_package_version vite build",
-    "ci": "npm run test && npm run lint && npm run build && npx prettier --check src",
+    "ci": "pnpm run test && pnpm run lint && pnpm run build && prettier --check src",
     "deploy": "website-deploy-aws",
     "dev": "cross-env VITE_VERSION=$npm_package_version vite",
     "invalidate": "invalidate-cloudfront-distribution",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "postinstall": "npm run theme && node bin/patch-widget-connection.cjs",
+    "postinstall": "pnpm run theme && node bin/check-widget-connection.cjs",
     "preview": "vite preview",
     "start": "vite dev",
     "test": "vitest --exclude **/ml4f-output.test.ts",
     "test:e2e": "playwright test --headed",
     "test:e2e:headless": "playwright test",
-    "theme:watch": "chakra-cli tokens src/deployment/default/theme.ts --watch",
-    "theme": "chakra-cli tokens src/deployment/default/theme.ts",
+    "theme:watch": "chakra-cli tokens src/deployment/default/theme.ts --template augmentation --out src/chakra-theme.d.ts --watch",
+    "theme": "chakra-cli tokens src/deployment/default/theme.ts --template augmentation --out src/chakra-theme.d.ts",
     "i18n:compile": "node bin/tidy-lang.cjs && formatjs compile-folder --ast lang src/messages",
     "ml4f-output": "vitest ml4f-output --run"
   },
@@ -32,12 +33,14 @@
     "@testing-library/user-event": "^14.0.0",
     "@types/d3": "^7.4.1",
     "@types/ejs": "^3.1.5",
+    "@types/jest": "^29.5.12",
     "@types/lodash.camelcase": "^4.3.9",
     "@types/lodash.debounce": "^4.0.9",
     "@types/lodash.upperfirst": "^4.3.9",
     "@types/node": "^18.16.0",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
+    "@types/web-bluetooth": "^0.0.20",
     "@typescript-eslint/eslint-plugin": "^7.2.0",
     "@typescript-eslint/parser": "^7.2.0",
     "@vitejs/plugin-react": "^4.5.2",
@@ -58,14 +61,21 @@
     "vitest-dom": "^0.1.1"
   },
   "dependencies": {
-    "@calliope-edu/mini-connection-widget": "github:calliope-edu/mini-connection-widget#v0.3.0",
+    "@calliope-edu/mini-connection-widget": "github:calliope-edu/mini-connection-widget#73547e9296803f1089bac290c4181ee23c8798e8",
     "@calliope-edu/ui": "github:calliope-edu/calliope-ui#v0.1.0",
+    "@chakra-ui/button": "^2.1.0",
     "@chakra-ui/icons": "^2.1.1",
+    "@chakra-ui/layout": "^2.3.1",
+    "@chakra-ui/modal": "^2.3.1",
     "@chakra-ui/react": "^2.8.2",
+    "@chakra-ui/react-use-size": "^2.1.0",
+    "@chakra-ui/styled-system": "^2.9.2",
+    "@chakra-ui/theme": "^3.3.1",
+    "@chakra-ui/theme-tools": "^2.1.2",
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.5",
-    "@microbit/makecode-embed": "git+https://github.com/calliope-edu/makecode-embed.git#calliope-main",
-    "@microbit/microbit-connection": "git+https://github.com/calliope-edu/mini-connection.git#c8d3eff3cfd6621fd6cc3c788c09c36e666b3051",
+    "@microbit/makecode-embed": "github:calliope-edu/makecode-embed#def51ed68c5b98c2b286d2649061854bc934c5e5",
+    "@microbit/microbit-connection": "github:calliope-edu/mini-connection#c8d3eff3cfd6621fd6cc3c788c09c36e666b3051",
     "@microbit/microbit-universal-hex": "^0.2.2",
     "@microbit/ml-header-generator": "^0.4.3",
     "@microbit/smoothie": "^1.37.0-microbit.2",
@@ -79,8 +89,7 @@
     "lodash.camelcase": "^4.3.0",
     "lodash.debounce": "^4.0.8",
     "lodash.upperfirst": "^4.3.1",
-    "microbit-connection-widget": "npm:@microbit/microbit-connection@1.0.0-beta.1",
-    "ml4f": "git://github.com/microsoft/ml4f#v1.10.1",
+    "ml4f": "github:microsoft/ml4f#v1.10.1",
     "nrf-intel-hex": "^1.4.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -93,9 +102,14 @@
     "svelte-sonner": "^1.2.3",
     "zustand": "^4.5.5"
   },
-  "overrides": {
-    "@calliope-edu/mini-connection-widget": {
-      "@microbit/microbit-connection": "$@microbit/microbit-connection"
-    }
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "ml4f@https://codeload.github.com/microsoft/ml4f/tar.gz/ec901a2378827139c4e422ecc196fc4759d397ca"
+    ],
+    "ignoredBuiltDependencies": [
+      "core-js",
+      "preact"
+    ]
   }
 }

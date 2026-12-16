@@ -21,6 +21,7 @@ module.exports = {
     "bootstrap-template.js",
     "playwright.config.ts",
     "CMakeFiles",
+    "src/chakra-theme.d.ts",
   ],
   parser: "@typescript-eslint/parser",
   parserOptions: {

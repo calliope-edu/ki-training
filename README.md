@@ -49,25 +49,23 @@ trainer records.
   and [`src/device/widget-host.ts`](src/device/widget-host.ts) plays Campus'
   part in the page ([`src/widget/`](src/widget/)).
 
-The widget runs on its own patched `@microbit/microbit-connection`
-1.0.0-beta.1, installed as `microbit-connection-widget` and patched by
-`postinstall` ([`bin/patch-widget-connection.cjs`](bin/patch-widget-connection.cjs));
-`vite.config.ts` points the widget's imports at it. The e2e tests (mock
-devices) and `?simulate=campus` run without the widget.
+The widget brings its own `@microbit/microbit-connection`, 1.0.3 from
+[Calliope's fork](https://github.com/calliope-edu/mini-connection), as a
+dependency on a folder of that repository (`&path:`). Only pnpm understands
+that, so the trainer installs with pnpm. The e2e tests (mock devices) and
+`?simulate=campus` run without the widget.
 
-The patch comes with the widget's package. Newer widget versions (since
-[mini-connection-widget#27](https://github.com/calliope-edu/mini-connection-widget/pull/27))
-bring their own library, 1.0.3 from Calliope's fork, and no patch any more. With
-one of those, `postinstall` stops with an error, and the `calliope-build`
-workflow with it, until the trainer has moved to the widget's library. Without
-the patch the app would build, but its widget would lack every Calliope fix and
-would not find a Calliope mini 2 over USB, for example.
+After every install, `postinstall` checks that the widget brings the library
+itself and that it has Calliope's changes
+([`bin/check-widget-connection.cjs`](bin/check-widget-connection.cjs)).
+Otherwise the install stops with an error, and the `calliope-build` workflow
+with it: the app would build, but the widget's Bluetooth search would not list a
+"Calliope mini", for example. Widget versions up to v0.3.0 fail this check.
 
-The trainer's own code uses
-[Calliope's fork](https://github.com/calliope-edu/mini-connection) of that
-library, pinned in `package.json` to a commit from before 1.0
-(`c8d3eff3`, kept on the fork's branch `ki-training`). The pin does not follow
-the fork's `calliope-main`, whose API has changed since. It goes away with W3 of
+The trainer's own code still uses an older copy of the library, pinned in
+`package.json` to a commit of the fork from before 1.0 (`c8d3eff3`, kept on the
+fork's branch `ki-training`). The pin does not follow the fork's
+`calliope-main`, whose API has changed since. It goes away with W3 of
 [the plan to move to calliope-ui](docs/plan/02-from-chakra-to-calliope-ui.md).
 
 ## Building and running the app
@@ -76,10 +74,11 @@ Getting up and running:
 
 1. Ensure you have a working [Node.js environment](https://nodejs.org/en/download/). We recommend using the LTS version of Node.
 2. Checkout this repository with Git. GitHub have some [learning resources for Git](https://docs.github.com/en/get-started/quickstart/git-and-github-learning-resources) that you may find useful.
-3. Install the dependencies by running `npm install` on the command line in the checkout folder.
-4. Choose from the NPM scripts documented below. Try `npm start` if you're not sure.
+3. Install [pnpm](https://pnpm.io/installation) 10 (`package.json` names the version) and Yarn 1: `npm install -g pnpm yarn`. `ml4f` comes from GitHub and is built with Yarn while installing.
+4. Install the dependencies by running `pnpm install` on the command line in the checkout folder. `npm install` does not work.
+5. Choose from the scripts documented below. Try `pnpm start` if you're not sure.
 
-### `npm run dev`
+### `pnpm dev`
 
 Runs the app in the development mode.
 
@@ -88,14 +87,14 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 The page will reload if you make edits.
 
 This does not show TypeScript or lint errors.
-Use the eslint plugin for your editor and consider also running `npm run typecheck:watch` to see full type checking errors.
+Use the eslint plugin for your editor and consider also running `pnpm exec tsc --watch` to see full type checking errors.
 
-### `npm test`
+### `pnpm test`
 
 Launches the [test runner](https://vitest.dev/) in interactive mode (unless the `CI` environment variable is defined).
 See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-### `npm run build`
+### `pnpm build`
 
 Builds the app for production to the `dist` folder.\
 It correctly bundles React in production mode and optimizes the build for the best performance.
@@ -124,7 +123,7 @@ under common Open Source licenses.
 Full details of each package can be found by running `license-checker`:
 
 ```bash
-$ npx license-checker --direct --summary --production
+$ pnpm dlx license-checker --direct --summary --production
 ```
 
 Omit the flags as desired to obtain more detail.

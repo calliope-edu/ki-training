@@ -29,11 +29,11 @@ export default defineConfig({
   webServer: {
     ...(process.env.CI
       ? {
-          command: `npx vite preview --port 5173 --base ${process.env.BASE_URL}`,
+          command: `pnpm exec vite preview --port 5173 --base ${process.env.BASE_URL}`,
           url: `http://localhost:5173${process.env.BASE_URL}`,
         }
       : {
-          command: "npx vite dev",
+          command: "pnpm exec vite dev",
           url: "http://localhost:5173/",
         }),
     reuseExistingServer: !process.env.CI,

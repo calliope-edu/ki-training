@@ -13,9 +13,9 @@
 // widget the build installs). vite.config.ts compiles the same object into
 // both builds as import.meta.env.VITE_BUILD_INFO, and the workflow writes
 // BUILD.json next to each build with `node bin/build-info.cjs`. Without those
-// variables (`npm run dev`, a local `npm run build`) the channel is "local",
+// variables (`pnpm dev`, a local `pnpm build`) the channel is "local",
 // version and commit come from git and calliope-ui and the widget from the
-// pins in package.json and package-lock.json.
+// pins in package.json and pnpm-lock.yaml.
 const { execSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -43,12 +43,26 @@ const git = (args) => {
   }
 };
 
-const readJson = (file) => {
+const read = (file) => {
   try {
-    return JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
+    return fs.readFileSync(path.join(root, file), "utf8");
   } catch {
     return undefined;
   }
+};
+
+/**
+ * The commit pnpm-lock.yaml resolved a direct GitHub dependency to: the end of
+ * the tarball address in the app's own entry,
+ * `version: https://codeload.github.com/<owner>/<repo>/tar.gz/<commit>(<peers>)`.
+ */
+const lockedCommit = (name, lock) => {
+  const entry = (lock ?? "").split(`\n      '${name}':\n`)[1];
+  return (
+    /^ +specifier: .*\r?\n +version: \S+?\/([0-9a-f]{40})(?![0-9a-f])/.exec(
+      entry ?? ""
+    )?.[1] ?? ""
+  );
 };
 
 const refOf = (spec) => /#(.+)$/.exec(spec || "")?.[1] ?? "";
@@ -63,8 +77,8 @@ const pinnedState = (name, pkg, lock) => {
     return null;
   }
   const ref = refOf(spec);
-  const resolved = lock?.packages?.[`node_modules/${name}`]?.resolved;
-  const commit = refOf(resolved) || (/^[0-9a-f]{40}$/.test(ref) ? ref : "");
+  const commit =
+    lockedCommit(name, lock) || (/^[0-9a-f]{40}$/.test(ref) ? ref : "");
   return { tag: /^v\d+\.\d+\.\d+$/.test(ref) ? ref : "", commit };
 };
 
@@ -82,8 +96,8 @@ const packageStates = (deps) => {
         : null;
     return { ui: state("ui"), widget: state("widget") };
   }
-  const pkg = readJson("package.json");
-  const lock = readJson("package-lock.json");
+  const pkg = JSON.parse(read("package.json") ?? "{}");
+  const lock = read("pnpm-lock.yaml");
   return {
     ui: pinnedState(PACKAGES.ui, pkg, lock),
     widget: pinnedState(PACKAGES.widget, pkg, lock),

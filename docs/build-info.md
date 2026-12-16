@@ -9,18 +9,18 @@ editor copies it. The plan behind it is calliope-campus
 
 ## Channels
 
-| Channel | Built from                             | Build branch | Served at                                         |
-| ------- | -------------------------------------- | ------------ | ------------------------------------------------- |
-| `live`  | a tag `calliope-vX.Y.Z`                | `build-live` | `ki-training.calliope.cc`, Campus pins it         |
-| `dev`   | a push to `calliope-main`              | `build-dev`  | `ki-training-dev.calliope.cc`, campus-dev proxies |
-| `local` | `npm run dev`, a local `npm run build` | none         | your machine                                      |
+| Channel | Built from                       | Build branch | Served at                                         |
+| ------- | -------------------------------- | ------------ | ------------------------------------------------- |
+| `live`  | a tag `calliope-vX.Y.Z`          | `build-live` | `ki-training.calliope.cc`, Campus pins it         |
+| `dev`   | a push to `calliope-main`        | `build-dev`  | `ki-training-dev.calliope.cc`, campus-dev proxies |
+| `local` | `pnpm dev`, a local `pnpm build` | none         | your machine                                      |
 
 calliope-ui and the connection widget follow the channel: the workflow runs
 calliope-ui's `resolve-calliope-deps` action before installing, which sets
 them to their newest commit on `calliope-main` (dev) or their newest release
 tag within the major `package.json` pins (live). The pins in `package.json`
-(release tags) only serve local development. A widget version without the patch
-the trainer needs makes the step "Install" fail
+only serve local development. A widget version that does not bring
+Calliope's connection library itself makes the step "Install" fail
 ([README](../README.md#the-calliope-mini-connection)).
 
 ## `BUILD.json`
