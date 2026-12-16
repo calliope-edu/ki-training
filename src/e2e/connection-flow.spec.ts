@@ -6,6 +6,11 @@
 import { dialogTitles as dialog } from "./app/connection-dialogs";
 import { test } from "./fixtures";
 
+// These dialogs are not shown to users any more: the connection widget connects.
+// W3 in docs/plan/02-from-chakra-to-calliope-ui.md removes them and replaces
+// these tests by tests of connecting through `?simulate=campus`.
+test.skip(true, "The dialogs go with W3 of the plan, and so do these tests");
+
 test.describe("bluetooth connection", () => {
   test.beforeEach(async ({ homePage }) => {
     await homePage.setupContext();

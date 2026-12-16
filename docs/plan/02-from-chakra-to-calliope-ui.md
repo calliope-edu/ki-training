@@ -108,8 +108,8 @@ list is in the recommended order.
         target) moves to one small file of the trainer's own. Then the dependency leaves
         `package.json`, and the branch `ki-training` in the fork can be deleted; the commit
         stays reachable from the fork's `calliope-main`, so older tags still install.
-      - **Tests:** the e2e tests in `connection-flow.spec.ts` are replaced by tests of
-        connecting through `?simulate=campus`. The other e2e tests set the cookie
+      - **Tests:** the e2e tests in `connection-flow.spec.ts` (skipped until then) are
+        replaced by tests of connecting through `?simulate=campus`. The other e2e tests set the cookie
         `mockDevice` too (`src/e2e/app/home-page.ts`), which also keeps the widget off their
         pages; they need a replacement for that.
 - [ ] **W1:** Bridges between React and Svelte. A React component `<SvelteIsland>` that
