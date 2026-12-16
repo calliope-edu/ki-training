@@ -527,6 +527,18 @@
     "defaultMessage": "您確定您要刪除所有的數據樣本嗎？",
     "description": "Confirmation dialog text"
   },
+  "delete-project-action": {
+    "defaultMessage": "刪除",
+    "description": "Menu item and button to delete a project"
+  },
+  "delete-project-confirm-heading": {
+    "defaultMessage": "刪除專案",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-project-confirm-text": {
+    "defaultMessage": "確定要刪除專案「{name}」嗎？此操作無法復原。",
+    "description": "Confirmation dialog text"
+  },
   "delete-recording-aria": {
     "defaultMessage": "刪除對於動作「{action}」的 {numSamples} 個記錄 {sample}",
     "description": "Aria label for data sample delete action"
@@ -755,10 +767,6 @@
     "defaultMessage": "韌體需要更新",
     "description": "Connection error dialog"
   },
-  "get-started-action": {
-    "defaultMessage": "入門指南",
-    "description": "Get started action"
-  },
   "go-action": {
     "defaultMessage": "進行",
     "description": "Go action"
@@ -835,33 +843,9 @@
     "defaultMessage": "顯示代表 Calliope mini 加速計數據的 x、y、z 圖線的圖表",
     "description": "Alt text for image in homepage"
   },
-  "homepage-alt-hands": {
-    "defaultMessage": "拍手",
-    "description": "Alt text for image in homepage"
-  },
   "homepage-description": {
     "defaultMessage": "以您自己的移動數據來訓練機器學習模型並且在您的 Calliope mini 上運行它。",
     "description": "Home page description"
-  },
-  "homepage-how-it-works": {
-    "defaultMessage": "這是神經網絡的外觀",
-    "description": "Home page section heading"
-  },
-  "homepage-how-it-works-paragraph": {
-    "defaultMessage": "觀看影片即可開始。請參閱<link>使用者指南</link>以瞭解更多資訊。",
-    "description": "Home page content under the video"
-  },
-  "homepage-projects": {
-    "defaultMessage": "專案",
-    "description": "Home page section heading"
-  },
-  "homepage-projects-more": {
-    "defaultMessage": "探索更多<link>有關於 Calliope mini 和 AI 的內容及資源</link>。",
-    "description": "Link back to AI landing page"
-  },
-  "homepage-step-by-step": {
-    "defaultMessage": "一步一步的",
-    "description": "Home page section heading"
   },
   "homepage-subtitle": {
     "defaultMessage": "利用移動和機器學習在您的 Calliope mini 上建立 AI。",
@@ -870,10 +854,6 @@
   "homepage-title": {
     "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
-  },
-  "homepage-video-alt": {
-    "defaultMessage": "介紹視訊",
-    "description": "Home page video alt text"
   },
   "import-data-samples-action": {
     "defaultMessage": "匯入數據樣本",
@@ -1183,6 +1163,10 @@
     "defaultMessage": "儲存 HEX 檔案時，使用該名稱。",
     "description": "Text under project name field"
   },
+  "new-project-action": {
+    "defaultMessage": "新專案",
+    "description": "Start page button that opens a new project"
+  },
   "new-session-setup-description": {
     "defaultMessage": "啟動新會話將覆蓋您現有的會話。您可能需要先<link>儲存您的現有會話</link>。",
     "description": "New session setup description"
@@ -1190,50 +1174,6 @@
   "new-session-setup-title": {
     "defaultMessage": "新會話設定",
     "description": "New session setup title"
-  },
-  "newpage-continue-session-subtitle": {
-    "defaultMessage": "利用您儲存到您電腦的十六進位檔案或數據樣本檔案以繼續會話。",
-    "description": "Continue session subtitle"
-  },
-  "newpage-continue-session-title": {
-    "defaultMessage": "繼續一個已儲存會話",
-    "description": "Continue session title"
-  },
-  "newpage-last-session-date": {
-    "defaultMessage": "<strong>日期：</strong> {date}",
-    "description": "Last session date label"
-  },
-  "newpage-last-session-name": {
-    "defaultMessage": "<strong>名稱：</strong> {name}",
-    "description": "Last session name label"
-  },
-  "newpage-last-session-none": {
-    "defaultMessage": "未找到會話",
-    "description": "Last session not found text"
-  },
-  "newpage-last-session-title": {
-    "defaultMessage": "開啟上一個會話",
-    "description": "Open last session title"
-  },
-  "newpage-new-session-subtitle": {
-    "defaultMessage": "連線您的 Calliope mini 並收集移動數據以建立機器學習模型。",
-    "description": "Start new session subtitle"
-  },
-  "newpage-new-session-title": {
-    "defaultMessage": "新會話",
-    "description": "Start new session title"
-  },
-  "newpage-section-one-title": {
-    "defaultMessage": "從您上次離開的地方繼續",
-    "description": "Homepage section one title"
-  },
-  "newpage-section-two-title": {
-    "defaultMessage": "開始新專案",
-    "description": "Homepage section two title"
-  },
-  "newpage-title": {
-    "defaultMessage": "新會話",
-    "description": "New page title"
   },
   "next-action": {
     "defaultMessage": "下一個",
@@ -1260,8 +1200,8 @@
     "description": "Page not found page title"
   },
   "open-file-action": {
-    "defaultMessage": "開啟...",
-    "description": "Open file button text"
+    "defaultMessage": "開啟檔案",
+    "description": "Start page button that opens a project from a file on the computer"
   },
   "open-file-dropped": {
     "defaultMessage": "放置時開啟檔案",
@@ -1315,9 +1255,29 @@
     "defaultMessage": "專案已載入",
     "description": "Toast when a new project is loaded"
   },
+  "project-menu-aria": {
+    "defaultMessage": "專案「{name}」的選單",
+    "description": "Aria label for the menu of a project in the list"
+  },
   "project-name-not-empty": {
     "defaultMessage": "專案名稱不可為空白",
     "description": "Validation message for project name"
+  },
+  "project-num-actions": {
+    "defaultMessage": "{count, plural, other {# 個動作}}",
+    "description": "Number of actions (movements) in a project, in the list of projects. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "project-open-error": {
+    "defaultMessage": "無法開啟專案。",
+    "description": "Message when a project of the list could not be opened"
+  },
+  "projects-not-saved-description": {
+    "defaultMessage": "新的或開啟的專案會取代目前的專案。如果想保留目前的專案，請先將它儲存為檔案。",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
+  },
+  "projects-not-saved-title": {
+    "defaultMessage": "無法在此瀏覽器中儲存你的專案",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
   },
   "radio-link-microbit": {
     "defaultMessage": "無線電連結 Calliope mini",
@@ -1326,6 +1286,10 @@
   "radio-link-microbit-label": {
     "defaultMessage": "顯示無線電連結 Calliope mini 與電腦連線的示意圖",
     "description": "Aria label for radio link image"
+  },
+  "recent-projects-title": {
+    "defaultMessage": "最近的專案",
+    "description": "Heading of the list of projects on the start page"
   },
   "recognition-point-label": {
     "defaultMessage": "辨識點：",
@@ -1447,6 +1411,14 @@
     "defaultMessage": "重新載入",
     "description": "Reload button text"
   },
+  "rename-project-action": {
+    "defaultMessage": "重新命名",
+    "description": "Menu item and button to rename a project"
+  },
+  "rename-project-title": {
+    "defaultMessage": "重新命名專案",
+    "description": "Heading of the dialog to rename a project"
+  },
   "reset-to-default-action": {
     "defaultMessage": "重設為預設區塊",
     "description": "Reset to default blocks button text"
@@ -1518,6 +1490,14 @@
   "settings-menu-action": {
     "defaultMessage": "設定動作選單",
     "description": "Label for settings actions menu button"
+  },
+  "show-all-projects-action": {
+    "defaultMessage": "顯示全部 ({count})",
+    "description": "Button that shows all projects in the list instead of the latest few"
+  },
+  "show-fewer-projects-action": {
+    "defaultMessage": "顯示較少",
+    "description": "Button that shows only the latest few projects in the list again"
   },
   "show-graphs-checkbox-label-text": {
     "defaultMessage": "顯示圖表",

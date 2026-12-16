@@ -527,6 +527,18 @@
     "defaultMessage": "Είσαι σίγουρος/η ότι θέλεις να διαγράψεις όλα τα δείγματα δεδομένων;",
     "description": "Confirmation dialog text"
   },
+  "delete-project-action": {
+    "defaultMessage": "Διαγραφή",
+    "description": "Menu item and button to delete a project"
+  },
+  "delete-project-confirm-heading": {
+    "defaultMessage": "Διαγραφή έργου",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-project-confirm-text": {
+    "defaultMessage": "Θέλεις σίγουρα να διαγράψεις το έργο «{name}»; Δεν είναι δυνατή η αναίρεση.",
+    "description": "Confirmation dialog text"
+  },
   "delete-recording-aria": {
     "defaultMessage": "Διαγραφή εγγραφής {sample} από {numSamples} για την ενέργεια «{action}»",
     "description": "Aria label for data sample delete action"
@@ -755,10 +767,6 @@
     "defaultMessage": "Απαιτείται ενημέρωση firmware",
     "description": "Connection error dialog"
   },
-  "get-started-action": {
-    "defaultMessage": "Ξεκίνα",
-    "description": "Get started action"
-  },
   "go-action": {
     "defaultMessage": "Πάμε",
     "description": "Go action"
@@ -835,33 +843,9 @@
     "defaultMessage": "γράφημα που δείχνει τις γραμμές x, y, z που αναπαριστούν τα δεδομένα του επιταχυνσιόμετρου του Calliope mini",
     "description": "Alt text for image in homepage"
   },
-  "homepage-alt-hands": {
-    "defaultMessage": "χέρια που χτυπούν παλαμάκια",
-    "description": "Alt text for image in homepage"
-  },
   "homepage-description": {
     "defaultMessage": "Εκπαίδευσε ένα μοντέλο μηχανικής μάθησης με τα δικά σου δεδομένα κίνησης και τρέξε το στο Calliope mini σου.",
     "description": "Home page description"
-  },
-  "homepage-how-it-works": {
-    "defaultMessage": "Έτσι μοιάζει ένα νευρωνικό δίκτυο",
-    "description": "Home page section heading"
-  },
-  "homepage-how-it-works-paragraph": {
-    "defaultMessage": "Δες το βίντεο για να ξεκινήσεις. Μάθε περισσότερα στον <link>οδηγό χρήστη</link>.",
-    "description": "Home page content under the video"
-  },
-  "homepage-projects": {
-    "defaultMessage": "Έργα",
-    "description": "Home page section heading"
-  },
-  "homepage-projects-more": {
-    "defaultMessage": "Εξερεύνησε περισσότερο <link>περιεχόμενο και πόρους για το Calliope mini και την AI</link>.",
-    "description": "Link back to AI landing page"
-  },
-  "homepage-step-by-step": {
-    "defaultMessage": "Βήμα προς βήμα",
-    "description": "Home page section heading"
   },
   "homepage-subtitle": {
     "defaultMessage": "Δημιούργησε AI στο Calliope mini σου χρησιμοποιώντας κίνηση και μηχανική μάθηση.",
@@ -870,10 +854,6 @@
   "homepage-title": {
     "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
-  },
-  "homepage-video-alt": {
-    "defaultMessage": "Εισαγωγικό βίντεο",
-    "description": "Home page video alt text"
   },
   "import-data-samples-action": {
     "defaultMessage": "Εισαγωγή δειγμάτων δεδομένων",
@@ -1183,6 +1163,10 @@
     "defaultMessage": "Το όνομα χρησιμοποιείται όταν αποθηκεύεις ένα αρχείο.",
     "description": "Text under project name field"
   },
+  "new-project-action": {
+    "defaultMessage": "Νέο έργο",
+    "description": "Start page button that opens a new project"
+  },
   "new-session-setup-description": {
     "defaultMessage": "Η έναρξη μιας νέας συνεδρίας θα αντικαταστήσει την υπάρχουσα συνεδρία σου. Μπορεί να θέλεις να <link>αποθηκεύσεις την υπάρχουσα συνεδρία σου</link> πρώτα.",
     "description": "New session setup description"
@@ -1190,50 +1174,6 @@
   "new-session-setup-title": {
     "defaultMessage": "Ρύθμιση νέας συνεδρίας",
     "description": "New session setup title"
-  },
-  "newpage-continue-session-subtitle": {
-    "defaultMessage": "Χρησιμοποίησε ένα αποθηκευμένο αρχείο hex ή δειγμάτων για να συνεχίσεις μια συνεδρία.",
-    "description": "Continue session subtitle"
-  },
-  "newpage-continue-session-title": {
-    "defaultMessage": "Συνέχισε μια αποθηκευμένη συνεδρία",
-    "description": "Continue session title"
-  },
-  "newpage-last-session-date": {
-    "defaultMessage": "<strong>Ημερομηνία:</strong> {date}",
-    "description": "Last session date label"
-  },
-  "newpage-last-session-name": {
-    "defaultMessage": "<strong>Όνομα:</strong> {name}",
-    "description": "Last session name label"
-  },
-  "newpage-last-session-none": {
-    "defaultMessage": "Δεν βρέθηκε συνεδρία",
-    "description": "Last session not found text"
-  },
-  "newpage-last-session-title": {
-    "defaultMessage": "Άνοιγμα τελευταίας συνεδρίας",
-    "description": "Open last session title"
-  },
-  "newpage-new-session-subtitle": {
-    "defaultMessage": "Σύνδεσε το Calliope mini σου και συνέλεξε δεδομένα κίνησης για να δημιουργήσεις ένα μοντέλο μηχανικής μάθησης.",
-    "description": "Start new session subtitle"
-  },
-  "newpage-new-session-title": {
-    "defaultMessage": "Νέα συνεδρία",
-    "description": "Start new session title"
-  },
-  "newpage-section-one-title": {
-    "defaultMessage": "Συνέχισε από εκεί που σταμάτησες",
-    "description": "Homepage section one title"
-  },
-  "newpage-section-two-title": {
-    "defaultMessage": "Ξεκίνα κάτι νέο",
-    "description": "Homepage section two title"
-  },
-  "newpage-title": {
-    "defaultMessage": "Νέα συνεδρία",
-    "description": "New page title"
   },
   "next-action": {
     "defaultMessage": "Επόμενο",
@@ -1260,8 +1200,8 @@
     "description": "Page not found page title"
   },
   "open-file-action": {
-    "defaultMessage": "Άνοιγμα…",
-    "description": "Open file button text"
+    "defaultMessage": "Άνοιγμα αρχείου",
+    "description": "Start page button that opens a project from a file on the computer"
   },
   "open-file-dropped": {
     "defaultMessage": "Άνοιγμα αρχείου όταν αφεθεί",
@@ -1315,9 +1255,29 @@
     "defaultMessage": "Το έργο φορτώθηκε",
     "description": "Toast when a new project is loaded"
   },
+  "project-menu-aria": {
+    "defaultMessage": "Μενού για το έργο «{name}»",
+    "description": "Aria label for the menu of a project in the list"
+  },
   "project-name-not-empty": {
     "defaultMessage": "Το όνομα του έργου δεν μπορεί να είναι κενό",
     "description": "Validation message for project name"
+  },
+  "project-num-actions": {
+    "defaultMessage": "{count, plural, one {# ενέργεια} other {# ενέργειες}}",
+    "description": "Number of actions (movements) in a project, in the list of projects. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "project-open-error": {
+    "defaultMessage": "Δεν ήταν δυνατό το άνοιγμα του έργου.",
+    "description": "Message when a project of the list could not be opened"
+  },
+  "projects-not-saved-description": {
+    "defaultMessage": "Ένα νέο έργο ή ένα έργο που ανοίγεις αντικαθιστά το τρέχον. Αποθήκευσε πρώτα το τρέχον έργο ως αρχείο, αν θέλεις να το κρατήσεις.",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
+  },
+  "projects-not-saved-title": {
+    "defaultMessage": "Τα έργα σου δεν μπορούν να αποθηκευτούν σε αυτό το πρόγραμμα περιήγησης",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
   },
   "radio-link-microbit": {
     "defaultMessage": "Calliope mini ραδιοζεύξης",
@@ -1326,6 +1286,10 @@
   "radio-link-microbit-label": {
     "defaultMessage": "διάγραμμα που δείχνει το Calliope mini ραδιοζεύξης να συνδέεται με έναν υπολογιστή",
     "description": "Aria label for radio link image"
+  },
+  "recent-projects-title": {
+    "defaultMessage": "Πρόσφατα έργα",
+    "description": "Heading of the list of projects on the start page"
   },
   "recognition-point-label": {
     "defaultMessage": "Σημείο αναγνώρισης:",
@@ -1447,6 +1411,14 @@
     "defaultMessage": "Επαναφόρτωση",
     "description": "Reload button text"
   },
+  "rename-project-action": {
+    "defaultMessage": "Μετονομασία",
+    "description": "Menu item and button to rename a project"
+  },
+  "rename-project-title": {
+    "defaultMessage": "Μετονομασία έργου",
+    "description": "Heading of the dialog to rename a project"
+  },
   "reset-to-default-action": {
     "defaultMessage": "Επαναφορά στα προεπιλεγμένα μπλοκ",
     "description": "Reset to default blocks button text"
@@ -1518,6 +1490,14 @@
   "settings-menu-action": {
     "defaultMessage": "Μενού ενεργειών ρυθμίσεων",
     "description": "Label for settings actions menu button"
+  },
+  "show-all-projects-action": {
+    "defaultMessage": "Εμφάνιση όλων ({count})",
+    "description": "Button that shows all projects in the list instead of the latest few"
+  },
+  "show-fewer-projects-action": {
+    "defaultMessage": "Εμφάνιση λιγότερων",
+    "description": "Button that shows only the latest few projects in the list again"
   },
   "show-graphs-checkbox-label-text": {
     "defaultMessage": "Εμφάνιση γραφημάτων",

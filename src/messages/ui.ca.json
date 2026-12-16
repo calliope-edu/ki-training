@@ -889,6 +889,32 @@
       "value": "Estàs segur que vols suprimir totes les mostres de dades?"
     }
   ],
+  "delete-project-action": [
+    {
+      "type": 0,
+      "value": "Suprimeix"
+    }
+  ],
+  "delete-project-confirm-heading": [
+    {
+      "type": 0,
+      "value": "Suprimeix el projecte"
+    }
+  ],
+  "delete-project-confirm-text": [
+    {
+      "type": 0,
+      "value": "Segur que vols suprimir el projecte \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\"? Aquesta acció no es pot desfer."
+    }
+  ],
   "delete-recording-aria": [
     {
       "type": 0,
@@ -1271,12 +1297,6 @@
       "value": "Cal actualitzar el firmware"
     }
   ],
-  "get-started-action": [
-    {
-      "type": 0,
-      "value": "Comencem"
-    }
-  ],
   "go-action": [
     {
       "type": 0,
@@ -1391,74 +1411,10 @@
       "value": "gràfic que mostra les línies del gràfic x, y, z que representen dades de l'acceleròmetre de la Calliope mini"
     }
   ],
-  "homepage-alt-hands": [
-    {
-      "type": 0,
-      "value": "picant de mans"
-    }
-  ],
   "homepage-description": [
     {
       "type": 0,
       "value": "Entrena un model d'aprenentatge automàtic amb les teves dades de moviment i executa'l a la teva Calliope mini."
-    }
-  ],
-  "homepage-how-it-works": [
-    {
-      "type": 0,
-      "value": "Com funciona una xarxa neuronal"
-    }
-  ],
-  "homepage-how-it-works-paragraph": [
-    {
-      "type": 0,
-      "value": "Mira el vídeo per començar. Més informació a la "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "guia de l'usuari"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "."
-    }
-  ],
-  "homepage-projects": [
-    {
-      "type": 0,
-      "value": "Projectes"
-    }
-  ],
-  "homepage-projects-more": [
-    {
-      "type": 0,
-      "value": "Explora més "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "contingut i recursos sobre la Calliope mini i AI"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "."
-    }
-  ],
-  "homepage-step-by-step": [
-    {
-      "type": 0,
-      "value": "Pas a pas"
     }
   ],
   "homepage-subtitle": [
@@ -1471,12 +1427,6 @@
     {
       "type": 0,
       "value": "KI-Training"
-    }
-  ],
-  "homepage-video-alt": [
-    {
-      "type": 0,
-      "value": "Vídeo de presentació"
     }
   ],
   "import-data-samples-action": [
@@ -1991,6 +1941,12 @@
       "value": "El nom s'utilitza quan deses un fitxer hexadecimal."
     }
   ],
+  "new-project-action": [
+    {
+      "type": 0,
+      "value": "Projecte nou"
+    }
+  ],
   "new-session-setup-description": [
     {
       "type": 0,
@@ -2015,100 +1971,6 @@
     {
       "type": 0,
       "value": "Nova configuració de sessió"
-    }
-  ],
-  "newpage-continue-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Fes servir un fitxer hexadecimal o un fitxer de mostres de dades que has desat a l'ordinador per continuar una sessió."
-    }
-  ],
-  "newpage-continue-session-title": [
-    {
-      "type": 0,
-      "value": "Continuar una sessió desada"
-    }
-  ],
-  "newpage-last-session-date": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Data:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "date"
-    }
-  ],
-  "newpage-last-session-name": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Nom:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "newpage-last-session-none": [
-    {
-      "type": 0,
-      "value": "Sense sessions trobades!"
-    }
-  ],
-  "newpage-last-session-title": [
-    {
-      "type": 0,
-      "value": "Obre l'última sessió"
-    }
-  ],
-  "newpage-new-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Connecta la teva Calliope mini i recull dades de moviment per crear un model d'aprenentatge automàtic."
-    }
-  ],
-  "newpage-new-session-title": [
-    {
-      "type": 0,
-      "value": "Nova sessió"
-    }
-  ],
-  "newpage-section-one-title": [
-    {
-      "type": 0,
-      "value": "Reprèn on ho vas deixar"
-    }
-  ],
-  "newpage-section-two-title": [
-    {
-      "type": 0,
-      "value": "Comença alguna cosa nova"
-    }
-  ],
-  "newpage-title": [
-    {
-      "type": 0,
-      "value": "Nova sessió"
     }
   ],
   "next-action": [
@@ -2154,7 +2016,7 @@
   "open-file-action": [
     {
       "type": 0,
-      "value": "Obert"
+      "value": "Obre un fitxer"
     }
   ],
   "open-file-dropped": [
@@ -2257,10 +2119,74 @@
       "value": "Projecte desat"
     }
   ],
+  "project-menu-aria": [
+    {
+      "type": 0,
+      "value": "Menú del projecte \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\""
+    }
+  ],
   "project-name-not-empty": [
     {
       "type": 0,
       "value": "El nom del projecte no pot estar buit"
+    }
+  ],
+  "project-num-actions": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " acció"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " accions"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "project-open-error": [
+    {
+      "type": 0,
+      "value": "No s'ha pogut obrir el projecte."
+    }
+  ],
+  "projects-not-saved-description": [
+    {
+      "type": 0,
+      "value": "Un projecte nou o obert substitueix l'actual. Desa abans el projecte actual en un fitxer si el vols conservar."
+    }
+  ],
+  "projects-not-saved-title": [
+    {
+      "type": 0,
+      "value": "Els teus projectes no es poden desar en aquest navegador"
     }
   ],
   "radio-link-microbit": [
@@ -2273,6 +2199,12 @@
     {
       "type": 0,
       "value": "diagrama que mostra la Calliope mini de l'enllaç de ràdio connectada amb un ordinador"
+    }
+  ],
+  "recent-projects-title": [
+    {
+      "type": 0,
+      "value": "Projectes recents"
     }
   ],
   "recognition-point-label": [
@@ -2543,6 +2475,18 @@
       "value": "Torna a carregar"
     }
   ],
+  "rename-project-action": [
+    {
+      "type": 0,
+      "value": "Canvia el nom"
+    }
+  ],
+  "rename-project-title": [
+    {
+      "type": 0,
+      "value": "Canvia el nom del projecte"
+    }
+  ],
   "reset-to-default-action": [
     {
       "type": 0,
@@ -2673,6 +2617,26 @@
     {
       "type": 0,
       "value": "Menú de les accions de configuració"
+    }
+  ],
+  "show-all-projects-action": [
+    {
+      "type": 0,
+      "value": "Mostra'ls tots ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "show-fewer-projects-action": [
+    {
+      "type": 0,
+      "value": "Mostra'n menys"
     }
   ],
   "show-graphs-checkbox-label-text": [

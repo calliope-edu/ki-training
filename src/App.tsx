@@ -16,6 +16,7 @@ import { useIntl } from "react-intl";
 import {
   createBrowserRouter,
   Outlet,
+  redirect,
   RouterProvider,
   ScrollRestoration,
   useLocation,
@@ -61,9 +62,9 @@ import CodePage from "./pages/CodePage";
 import DataSamplesPage from "./pages/DataSamplesPage";
 import HomePage from "./pages/HomePage";
 import ImportPage from "./pages/ImportPage";
-import NewPage from "./pages/NewPage";
 import TestingModelPage from "./pages/TestingModelPage";
 import OpenSharedProjectPage from "./pages/OpenSharedProjectPage";
+import { startProjects } from "./projects";
 import { useStore } from "./store";
 import { withLayeredReset } from "./layered-reset";
 import { installTranslationGuard } from "./translation-guard";
@@ -110,9 +111,12 @@ const bluetooth = isMockDeviceMode()
   : isCampusMode()
   ? getCampusDevice()
   : createWebBluetoothConnection({ logging });
-// In a Campus room, Campus keeps the project (see campus-room.ts).
+// In a Campus room, Campus keeps the project (see campus-room.ts); elsewhere
+// the browser keeps them all (see projects.ts).
 if (isCampusRoomMode()) {
   startCampusRoom();
+} else {
+  void startProjects();
 }
 const radioBridge = isMockDeviceMode()
   ? new MockRadioBridgeConnection(usb)
@@ -233,8 +237,10 @@ const createRouter = () => {
           element: <HomePage />,
         },
         {
+          // The start page does what this page did. Old links still use it.
           path: createNewPageUrl(),
-          element: <NewPage />,
+          loader: ({ request }) =>
+            redirect(createHomePageUrl() + new URL(request.url).search),
         },
         { path: createImportPageUrl(), element: <ImportPage /> },
         {

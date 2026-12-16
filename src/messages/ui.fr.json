@@ -893,6 +893,32 @@
       "value": "Voulez-vous supprimer tous les échantillons de données ?"
     }
   ],
+  "delete-project-action": [
+    {
+      "type": 0,
+      "value": "Supprimer"
+    }
+  ],
+  "delete-project-confirm-heading": [
+    {
+      "type": 0,
+      "value": "Supprimer le projet"
+    }
+  ],
+  "delete-project-confirm-text": [
+    {
+      "type": 0,
+      "value": "Voulez-vous vraiment supprimer le projet \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\" ? Cette action est irréversible."
+    }
+  ],
   "delete-recording-aria": [
     {
       "type": 0,
@@ -1289,12 +1315,6 @@
       "value": "Mise à jour du micrologiciel requise"
     }
   ],
-  "get-started-action": [
-    {
-      "type": 0,
-      "value": "C'est parti"
-    }
-  ],
   "go-action": [
     {
       "type": 0,
@@ -1409,74 +1429,10 @@
       "value": "graphique montrant les lignes graphiques x, y, z représentant les données de l'accéléromètre Calliope mini"
     }
   ],
-  "homepage-alt-hands": [
-    {
-      "type": 0,
-      "value": "taper dans les mains"
-    }
-  ],
   "homepage-description": [
     {
       "type": 0,
       "value": "Entraînez un modèle d'apprentissage automatique sur vos propres données de mouvement et exécutez-le sur votre Calliope mini."
-    }
-  ],
-  "homepage-how-it-works": [
-    {
-      "type": 0,
-      "value": "Voici à quoi ressemble un réseau neuronal"
-    }
-  ],
-  "homepage-how-it-works-paragraph": [
-    {
-      "type": 0,
-      "value": "Regardez la vidéo pour commencer. Apprenez-en plus dans le "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "guide de l'utilisateur"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "."
-    }
-  ],
-  "homepage-projects": [
-    {
-      "type": 0,
-      "value": "Projets"
-    }
-  ],
-  "homepage-projects-more": [
-    {
-      "type": 0,
-      "value": "Découvrez plus de "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "contenu et de ressources à propos du Calliope mini et de l'IA"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "."
-    }
-  ],
-  "homepage-step-by-step": [
-    {
-      "type": 0,
-      "value": "Étape par étape"
     }
   ],
   "homepage-subtitle": [
@@ -1489,12 +1445,6 @@
     {
       "type": 0,
       "value": "KI-Training"
-    }
-  ],
-  "homepage-video-alt": [
-    {
-      "type": 0,
-      "value": "Vidéo d'introduction"
     }
   ],
   "import-data-samples-action": [
@@ -2009,6 +1959,12 @@
       "value": "Ce nom est utilisé lorsque vous enregistrez un fichier hex."
     }
   ],
+  "new-project-action": [
+    {
+      "type": 0,
+      "value": "Nouveau projet"
+    }
+  ],
   "new-session-setup-description": [
     {
       "type": 0,
@@ -2033,100 +1989,6 @@
     {
       "type": 0,
       "value": "Configuration d'une nouvelle session"
-    }
-  ],
-  "newpage-continue-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Utilisez un fichier hex ou un fichier d’échantillons de données que vous avez enregistré sur votre ordinateur pour continuer une session."
-    }
-  ],
-  "newpage-continue-session-title": [
-    {
-      "type": 0,
-      "value": "Continuer la session enregistrée"
-    }
-  ],
-  "newpage-last-session-date": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Date :"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "date"
-    }
-  ],
-  "newpage-last-session-name": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Nom"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " : "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "newpage-last-session-none": [
-    {
-      "type": 0,
-      "value": "Aucune session trouvée"
-    }
-  ],
-  "newpage-last-session-title": [
-    {
-      "type": 0,
-      "value": "Ouvrir la dernière session"
-    }
-  ],
-  "newpage-new-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Connectez votre Calliope mini et collectez des données de mouvement pour créer un modèle d'apprentissage automatique."
-    }
-  ],
-  "newpage-new-session-title": [
-    {
-      "type": 0,
-      "value": "Nouvelle session"
-    }
-  ],
-  "newpage-section-one-title": [
-    {
-      "type": 0,
-      "value": "Choisir là où vous vous êtes arrêté"
-    }
-  ],
-  "newpage-section-two-title": [
-    {
-      "type": 0,
-      "value": "Commencer quelque chose de nouveau"
-    }
-  ],
-  "newpage-title": [
-    {
-      "type": 0,
-      "value": "Nouvelle session"
     }
   ],
   "next-action": [
@@ -2172,7 +2034,7 @@
   "open-file-action": [
     {
       "type": 0,
-      "value": "Ouvrir…"
+      "value": "Ouvrir un fichier"
     }
   ],
   "open-file-dropped": [
@@ -2275,10 +2137,74 @@
       "value": "Projet chargé"
     }
   ],
+  "project-menu-aria": [
+    {
+      "type": 0,
+      "value": "Menu du projet \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\""
+    }
+  ],
   "project-name-not-empty": [
     {
       "type": 0,
       "value": "Le nom du projet ne peut pas être vide"
+    }
+  ],
+  "project-num-actions": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " action"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " actions"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "project-open-error": [
+    {
+      "type": 0,
+      "value": "Le projet n'a pas pu être ouvert."
+    }
+  ],
+  "projects-not-saved-description": [
+    {
+      "type": 0,
+      "value": "Un projet nouveau ou ouvert remplace le projet actuel. Enregistrez d'abord le projet actuel dans un fichier si vous voulez le conserver."
+    }
+  ],
+  "projects-not-saved-title": [
+    {
+      "type": 0,
+      "value": "Vos projets ne peuvent pas être enregistrés dans ce navigateur"
     }
   ],
   "radio-link-microbit": [
@@ -2291,6 +2217,12 @@
     {
       "type": 0,
       "value": "diagramme montrant le Calliope mini de liaison radio connecté à un ordinateur"
+    }
+  ],
+  "recent-projects-title": [
+    {
+      "type": 0,
+      "value": "Projets récents"
     }
   ],
   "recognition-point-label": [
@@ -2561,6 +2493,18 @@
       "value": "Recharger"
     }
   ],
+  "rename-project-action": [
+    {
+      "type": 0,
+      "value": "Renommer"
+    }
+  ],
+  "rename-project-title": [
+    {
+      "type": 0,
+      "value": "Renommer le projet"
+    }
+  ],
   "reset-to-default-action": [
     {
       "type": 0,
@@ -2691,6 +2635,26 @@
     {
       "type": 0,
       "value": "Menu d'actions des paramètres"
+    }
+  ],
+  "show-all-projects-action": [
+    {
+      "type": 0,
+      "value": "Tout afficher ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "show-fewer-projects-action": [
+    {
+      "type": 0,
+      "value": "Afficher moins"
     }
   ],
   "show-graphs-checkbox-label-text": [

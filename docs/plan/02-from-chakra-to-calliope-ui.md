@@ -138,9 +138,11 @@ list is in the recommended order.
       toolbar menus become `AppHeader` and `Menu`. `DefaultPageLayout.tsx` stays React and
       holds the header as an island next to the page. The space for the widget's floating
       button (top right) stays free. Size: 2–3.
-- [ ] **W8:** Home page. `HomePage.tsx` with `StartCard`, the video embed and the resource
-      links. The first whole page as an island; it also shows how a Svelte page navigates (a
-      callback to react-router). Size: 1–2.
+- [ ] **W8:** Home page. `HomePage.tsx` with the buttons "New project" and "Open file" and the
+      list of projects (`ProjectList.tsx`: open, rename, delete) from `src/projects.ts`, which
+      does not know React. There is no video any more. The first whole page as an island; it
+      also shows how a Svelte page navigates (a callback to react-router). Its dialogs to
+      rename and delete are the ones of W2 and W5. Size: 1–2.
 - [ ] **W9:** Code page and MakeCode editor. `CodePage.tsx`, `EditCodeDialog.tsx` and
       `Editor.tsx` on the `vanilla` frame driver. The editor stays loaded in the background
       while other pages are open, as today, and `project-hooks.tsx` keeps its driver.
@@ -157,9 +159,9 @@ list is in the recommended order.
 - [ ] **W13:** Data samples page. `DataSamplesPage.tsx`, `DataSamplesTable.tsx` with rows and
       hints, `ActionDataSamplesCard.tsx`, `DataSamplesMenu.tsx`, the view of the data
       features. The largest page. Size: 3–4.
-- [ ] **W14:** New project, import and dropping a file. `NewPage.tsx`, `ImportPage.tsx`,
-      `ProjectDropTarget.tsx`. The drop target wraps the pages, so it becomes a listener
-      beside them instead of a wrapper. Size: 2.
+- [ ] **W14:** Import and dropping a file. `ImportPage.tsx`, `ProjectDropTarget.tsx`. The drop
+      target wraps the pages, so it becomes a listener beside them instead of a wrapper.
+      (`NewPage.tsx` is gone: the home page does what it did.) Size: 1–2.
 - [ ] **W15:** Shared project page. `OpenSharedProjectPage.tsx`. It shows the samples with
       `DataSamplesTableRow`, so it follows W13. Size: 1.
 - [ ] **W16:** Tour. `Tour.tsx` and `TourOverlay.tsx`; the steps in `src/tours.tsx` stay, but
@@ -183,7 +185,7 @@ W1 bridges ──> W2 pilot ──┬──> W4, W5, W6 dialogs ──> W7 heade
                           └──> W12 recording dialog ─┐
                                W5, W6, W10, W11 ─────┴──> W13 data samples page
 W13 ──> W15 shared project page
-W14 new and import, W16 tour: any time after W2
+W14 import, W16 tour: any time after W2
 W3–W16 ──> W17 Svelte shell ──> W18 remove React
 ```
 

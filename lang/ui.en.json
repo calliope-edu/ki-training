@@ -527,6 +527,18 @@
     "defaultMessage": "Are you sure you want to delete all data samples?",
     "description": "Confirmation dialog text"
   },
+  "delete-project-action": {
+    "defaultMessage": "Delete",
+    "description": "Menu item and button to delete a project"
+  },
+  "delete-project-confirm-heading": {
+    "defaultMessage": "Delete project",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-project-confirm-text": {
+    "defaultMessage": "Are you sure you want to delete the project \"{name}\"? This cannot be undone.",
+    "description": "Confirmation dialog text"
+  },
   "delete-recording-aria": {
     "defaultMessage": "Delete recording {sample} of {numSamples} for action \"{action}\"",
     "description": "Aria label for data sample delete action"
@@ -755,10 +767,6 @@
     "defaultMessage": "Firmware update required",
     "description": "Connection error dialog"
   },
-  "get-started-action": {
-    "defaultMessage": "Get started",
-    "description": "Get started action"
-  },
   "go-action": {
     "defaultMessage": "Go",
     "description": "Go action"
@@ -835,33 +843,9 @@
     "defaultMessage": "graph showing x, y, z graph lines representing Calliope mini accelerometer data",
     "description": "Alt text for image in homepage"
   },
-  "homepage-alt-hands": {
-    "defaultMessage": "clapping hands",
-    "description": "Alt text for image in homepage"
-  },
   "homepage-description": {
     "defaultMessage": "Train a machine learning model on your own movement data and run it on your Calliope mini.",
     "description": "Home page description"
-  },
-  "homepage-how-it-works": {
-    "defaultMessage": "This is what a neural network looks like",
-    "description": "Home page section heading"
-  },
-  "homepage-how-it-works-paragraph": {
-    "defaultMessage": "Watch the video to get started. Learn more in the <link>user guide</link>.",
-    "description": "Home page content under the video"
-  },
-  "homepage-projects": {
-    "defaultMessage": "Projects",
-    "description": "Home page section heading"
-  },
-  "homepage-projects-more": {
-    "defaultMessage": "Explore more <link>content and resources about Calliope mini and AI</link>.",
-    "description": "Link back to AI landing page"
-  },
-  "homepage-step-by-step": {
-    "defaultMessage": "Step by step",
-    "description": "Home page section heading"
   },
   "homepage-subtitle": {
     "defaultMessage": "Create AI on your Calliope mini using movement and machine learning.",
@@ -870,10 +854,6 @@
   "homepage-title": {
     "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
-  },
-  "homepage-video-alt": {
-    "defaultMessage": "Introductory video",
-    "description": "Home page video alt text"
   },
   "import-data-samples-action": {
     "defaultMessage": "Import data samples",
@@ -1183,6 +1163,10 @@
     "defaultMessage": "The name is used when you save a file.",
     "description": "Text under project name field"
   },
+  "new-project-action": {
+    "defaultMessage": "New project",
+    "description": "Start page button that opens a new project"
+  },
   "new-session-setup-description": {
     "defaultMessage": "Starting a new session will overwrite your existing session. You may want to <link>save your existing session</link> first.",
     "description": "New session setup description"
@@ -1190,50 +1174,6 @@
   "new-session-setup-title": {
     "defaultMessage": "New session setup",
     "description": "New session setup title"
-  },
-  "newpage-continue-session-subtitle": {
-    "defaultMessage": "Use a hex file or data samples file you saved to your computer to continue a session.",
-    "description": "Continue session subtitle"
-  },
-  "newpage-continue-session-title": {
-    "defaultMessage": "Continue a saved session",
-    "description": "Continue session title"
-  },
-  "newpage-last-session-date": {
-    "defaultMessage": "<strong>Date:</strong> {date}",
-    "description": "Last session date label"
-  },
-  "newpage-last-session-name": {
-    "defaultMessage": "<strong>Name:</strong> {name}",
-    "description": "Last session name label"
-  },
-  "newpage-last-session-none": {
-    "defaultMessage": "No session found",
-    "description": "Last session not found text"
-  },
-  "newpage-last-session-title": {
-    "defaultMessage": "Open last session",
-    "description": "Open last session title"
-  },
-  "newpage-new-session-subtitle": {
-    "defaultMessage": "Connect your Calliope mini and collect movement data to build a machine learning model.",
-    "description": "Start new session subtitle"
-  },
-  "newpage-new-session-title": {
-    "defaultMessage": "New session",
-    "description": "Start new session title"
-  },
-  "newpage-section-one-title": {
-    "defaultMessage": "Pick up where you left off",
-    "description": "Homepage section one title"
-  },
-  "newpage-section-two-title": {
-    "defaultMessage": "Start something new",
-    "description": "Homepage section two title"
-  },
-  "newpage-title": {
-    "defaultMessage": "New session",
-    "description": "New page title"
   },
   "next-action": {
     "defaultMessage": "Next",
@@ -1260,8 +1200,8 @@
     "description": "Page not found page title"
   },
   "open-file-action": {
-    "defaultMessage": "Open…",
-    "description": "Open file button text"
+    "defaultMessage": "Open file",
+    "description": "Start page button that opens a project from a file on the computer"
   },
   "open-file-dropped": {
     "defaultMessage": "Open file when dropped",
@@ -1315,9 +1255,29 @@
     "defaultMessage": "Project loaded",
     "description": "Toast when a new project is loaded"
   },
+  "project-menu-aria": {
+    "defaultMessage": "Menu for project \"{name}\"",
+    "description": "Aria label for the menu of a project in the list"
+  },
   "project-name-not-empty": {
     "defaultMessage": "The project name cannot be empty",
     "description": "Validation message for project name"
+  },
+  "project-num-actions": {
+    "defaultMessage": "{count, plural, one {# action} other {# actions}}",
+    "description": "Number of actions (movements) in a project, in the list of projects. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "project-open-error": {
+    "defaultMessage": "The project could not be opened.",
+    "description": "Message when a project of the list could not be opened"
+  },
+  "projects-not-saved-description": {
+    "defaultMessage": "A new or opened project replaces the current one. Save the current project as a file first if you want to keep it.",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
+  },
+  "projects-not-saved-title": {
+    "defaultMessage": "Your projects cannot be saved in this browser",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
   },
   "radio-link-microbit": {
     "defaultMessage": "Radio link Calliope mini",
@@ -1326,6 +1286,10 @@
   "radio-link-microbit-label": {
     "defaultMessage": "diagram showing radio link Calliope mini being connected with a computer",
     "description": "Aria label for radio link image"
+  },
+  "recent-projects-title": {
+    "defaultMessage": "Recent projects",
+    "description": "Heading of the list of projects on the start page"
   },
   "recognition-point-label": {
     "defaultMessage": "Recognition point:",
@@ -1447,6 +1411,14 @@
     "defaultMessage": "Reload",
     "description": "Reload button text"
   },
+  "rename-project-action": {
+    "defaultMessage": "Rename",
+    "description": "Menu item and button to rename a project"
+  },
+  "rename-project-title": {
+    "defaultMessage": "Rename project",
+    "description": "Heading of the dialog to rename a project"
+  },
   "reset-to-default-action": {
     "defaultMessage": "Reset to default blocks",
     "description": "Reset to default blocks button text"
@@ -1518,6 +1490,14 @@
   "settings-menu-action": {
     "defaultMessage": "Settings actions menu",
     "description": "Label for settings actions menu button"
+  },
+  "show-all-projects-action": {
+    "defaultMessage": "Show all ({count})",
+    "description": "Button that shows all projects in the list instead of the latest few"
+  },
+  "show-fewer-projects-action": {
+    "defaultMessage": "Show fewer",
+    "description": "Button that shows only the latest few projects in the list again"
   },
   "show-graphs-checkbox-label-text": {
     "defaultMessage": "Show graphs",

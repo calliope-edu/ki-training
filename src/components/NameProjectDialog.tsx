@@ -20,7 +20,7 @@ import {
   FormLabel,
   Input,
 } from "@chakra-ui/react";
-import { useCallback, useState } from "react";
+import { FormEvent, RefObject, useCallback, useRef, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import { useProjectName } from "../hooks/project-hooks";
 import { validateProjectName } from "../project-name";
@@ -30,29 +30,50 @@ interface NameProjectDialogProps {
   onClose: () => void;
   isOpen: boolean;
   onSave: (newName?: string) => void;
+  /** The open project's name by default. */
+  initialName?: string;
+  headingId?: string;
+  confirmId?: string;
+  helperTextId?: string | null;
+  finalFocusRef?: RefObject<HTMLElement>;
 }
 
 export const NameProjectDialog = ({
   onClose,
   isOpen,
   onSave,
+  initialName,
+  headingId = "name-project",
+  confirmId = "confirm-save-action",
+  helperTextId = "name-used-when",
+  finalFocusRef,
 }: NameProjectDialogProps) => {
-  const initialName = useProjectName();
-  const [name, setName] = useState<string>(initialName);
+  const openProjectName = useProjectName();
+  const [name, setName] = useState<string>(initialName ?? openProjectName);
   const isValid = validateProjectName(name);
-  const ref = useCallback((input: HTMLInputElement | null) => {
-    input?.setSelectionRange(0, input.value.length);
-  }, []);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleSubmit = useCallback(() => {
-    onSave(name);
-  }, [name, onSave]);
+  const handleSubmit = useCallback(
+    (e: FormEvent) => {
+      // Else Enter in the name field reloads the page.
+      e.preventDefault();
+      if (isValid) {
+        onSave(name);
+      }
+    },
+    [isValid, name, onSave]
+  );
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      initialFocusRef={inputRef}
+      finalFocusRef={finalFocusRef}
+    >
       <ModalOverlay>
         <ModalContent>
           <ModalHeader>
-            <FormattedMessage id="name-project" />
+            <FormattedMessage id={headingId} />
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
@@ -63,14 +84,17 @@ export const NameProjectDialog = ({
                     <FormattedMessage id="name-text" />
                   </FormLabel>
                   <Input
-                    ref={ref}
+                    ref={inputRef}
+                    onFocus={(e) => e.currentTarget.select()}
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.currentTarget.value)}
                   ></Input>
-                  <FormHelperText color="gray.700">
-                    <FormattedMessage id="name-used-when" />
-                  </FormHelperText>
+                  {helperTextId && (
+                    <FormHelperText color="gray.700">
+                      <FormattedMessage id={helperTextId} />
+                    </FormHelperText>
+                  )}
                   {!isValid && (
                     <FormErrorMessage>
                       <FormattedMessage id="project-name-not-empty" />
@@ -90,7 +114,7 @@ export const NameProjectDialog = ({
               ml={3}
               isDisabled={!isValid}
             >
-              <FormattedMessage id="confirm-save-action" />
+              <FormattedMessage id={confirmId} />
             </Button>
           </ModalFooter>
         </ModalContent>

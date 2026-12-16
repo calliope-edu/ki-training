@@ -527,6 +527,18 @@
     "defaultMessage": "Weet je zeker dat je alle data samples wil verwijderen?",
     "description": "Confirmation dialog text"
   },
+  "delete-project-action": {
+    "defaultMessage": "Verwijderen",
+    "description": "Menu item and button to delete a project"
+  },
+  "delete-project-confirm-heading": {
+    "defaultMessage": "Project verwijderen",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-project-confirm-text": {
+    "defaultMessage": "Weet je zeker dat je het project \"{name}\" wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "description": "Confirmation dialog text"
+  },
   "delete-recording-aria": {
     "defaultMessage": "Verwijder opname {sample} van {numSamples} voor actie \"{action}\"",
     "description": "Aria label for data sample delete action"
@@ -755,10 +767,6 @@
     "defaultMessage": "Firmware update vereist",
     "description": "Connection error dialog"
   },
-  "get-started-action": {
-    "defaultMessage": "Hoe te beginnen",
-    "description": "Get started action"
-  },
   "go-action": {
     "defaultMessage": "Gaan",
     "description": "Go action"
@@ -835,33 +843,9 @@
     "defaultMessage": "grafiek toont x, y, z grafieklijnen die de Calliope mini versnellingsmetergegevens weergeven",
     "description": "Alt text for image in homepage"
   },
-  "homepage-alt-hands": {
-    "defaultMessage": "klappende handen",
-    "description": "Alt text for image in homepage"
-  },
   "homepage-description": {
     "defaultMessage": "Train een machine learning model op je eigen bewegingsgegevens en voer het uit op je Calliope mini.",
     "description": "Home page description"
-  },
-  "homepage-how-it-works": {
-    "defaultMessage": "Zo ziet een neuraal netwerk eruit",
-    "description": "Home page section heading"
-  },
-  "homepage-how-it-works-paragraph": {
-    "defaultMessage": "Bekijk de video om te beginnen. Lees meer in de <link>gebruikershandleiding</link>.",
-    "description": "Home page content under the video"
-  },
-  "homepage-projects": {
-    "defaultMessage": "Projecten",
-    "description": "Home page section heading"
-  },
-  "homepage-projects-more": {
-    "defaultMessage": "Ontdek meer <link>inhoud en bronnen over Calliope mini en AI</link>.",
-    "description": "Link back to AI landing page"
-  },
-  "homepage-step-by-step": {
-    "defaultMessage": "Stap voor stap",
-    "description": "Home page section heading"
   },
   "homepage-subtitle": {
     "defaultMessage": "Maak AI aan op je Calliope mini met behulp van beweging en machine learning.",
@@ -870,10 +854,6 @@
   "homepage-title": {
     "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
-  },
-  "homepage-video-alt": {
-    "defaultMessage": "Introductievideo",
-    "description": "Home page video alt text"
   },
   "import-data-samples-action": {
     "defaultMessage": "Importeer data samples",
@@ -1183,6 +1163,10 @@
     "defaultMessage": "De naam wordt gebruikt wanneer je een hex-bestand opslaat.",
     "description": "Text under project name field"
   },
+  "new-project-action": {
+    "defaultMessage": "Nieuw project",
+    "description": "Start page button that opens a new project"
+  },
   "new-session-setup-description": {
     "defaultMessage": "Een nieuwe sessie starten overschrijft je bestaande sessie. Mogelijk wil je eerst <link>je bestaande sessie opslaan</link>.",
     "description": "New session setup description"
@@ -1190,50 +1174,6 @@
   "new-session-setup-title": {
     "defaultMessage": "Nieuwe sessie-instellingen",
     "description": "New session setup title"
-  },
-  "newpage-continue-session-subtitle": {
-    "defaultMessage": "Gebruik een hex-bestand of data samples die je op je computer hebt opgeslagen om door te gaan met een sessie.",
-    "description": "Continue session subtitle"
-  },
-  "newpage-continue-session-title": {
-    "defaultMessage": "Doorgaan met opgeslagen sessie",
-    "description": "Continue session title"
-  },
-  "newpage-last-session-date": {
-    "defaultMessage": "<strong>Datum:</strong> {date}",
-    "description": "Last session date label"
-  },
-  "newpage-last-session-name": {
-    "defaultMessage": "<strong>Naam:</strong> {name}",
-    "description": "Last session name label"
-  },
-  "newpage-last-session-none": {
-    "defaultMessage": "Geen sessie gevonden",
-    "description": "Last session not found text"
-  },
-  "newpage-last-session-title": {
-    "defaultMessage": "Laatste sessie openen",
-    "description": "Open last session title"
-  },
-  "newpage-new-session-subtitle": {
-    "defaultMessage": "Verbind je Calliope mini en verzamel bewegingsgegevens om een machine learning model te bouwen.",
-    "description": "Start new session subtitle"
-  },
-  "newpage-new-session-title": {
-    "defaultMessage": "Nieuwe sessie",
-    "description": "Start new session title"
-  },
-  "newpage-section-one-title": {
-    "defaultMessage": "Ga verder waar u was gebleven",
-    "description": "Homepage section one title"
-  },
-  "newpage-section-two-title": {
-    "defaultMessage": "Begin iets nieuws",
-    "description": "Homepage section two title"
-  },
-  "newpage-title": {
-    "defaultMessage": "Nieuwe sessie",
-    "description": "New page title"
   },
   "next-action": {
     "defaultMessage": "Volgende",
@@ -1260,8 +1200,8 @@
     "description": "Page not found page title"
   },
   "open-file-action": {
-    "defaultMessage": "Open…",
-    "description": "Open file button text"
+    "defaultMessage": "Bestand openen",
+    "description": "Start page button that opens a project from a file on the computer"
   },
   "open-file-dropped": {
     "defaultMessage": "Open bestand wanneer gedropt",
@@ -1315,9 +1255,29 @@
     "defaultMessage": "Project geladen",
     "description": "Toast when a new project is loaded"
   },
+  "project-menu-aria": {
+    "defaultMessage": "Menu voor project \"{name}\"",
+    "description": "Aria label for the menu of a project in the list"
+  },
   "project-name-not-empty": {
     "defaultMessage": "De projectnaam kan niet leeg zijn",
     "description": "Validation message for project name"
+  },
+  "project-num-actions": {
+    "defaultMessage": "{count, plural, one {# actie} other {# acties}}",
+    "description": "Number of actions (movements) in a project, in the list of projects. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "project-open-error": {
+    "defaultMessage": "Het project kon niet worden geopend.",
+    "description": "Message when a project of the list could not be opened"
+  },
+  "projects-not-saved-description": {
+    "defaultMessage": "Een nieuw of geopend project vervangt het huidige. Sla het huidige project eerst op als bestand als je het wilt bewaren.",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
+  },
+  "projects-not-saved-title": {
+    "defaultMessage": "Je projecten kunnen niet in deze browser worden opgeslagen",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
   },
   "radio-link-microbit": {
     "defaultMessage": "Radio link Calliope mini",
@@ -1326,6 +1286,10 @@
   "radio-link-microbit-label": {
     "defaultMessage": "diagram dat de radio link Calliope mini toont die wordt verbonden met een computer",
     "description": "Aria label for radio link image"
+  },
+  "recent-projects-title": {
+    "defaultMessage": "Recente projecten",
+    "description": "Heading of the list of projects on the start page"
   },
   "recognition-point-label": {
     "defaultMessage": "Herkenningspunt:",
@@ -1447,6 +1411,14 @@
     "defaultMessage": "Herladen",
     "description": "Reload button text"
   },
+  "rename-project-action": {
+    "defaultMessage": "Naam wijzigen",
+    "description": "Menu item and button to rename a project"
+  },
+  "rename-project-title": {
+    "defaultMessage": "Projectnaam wijzigen",
+    "description": "Heading of the dialog to rename a project"
+  },
   "reset-to-default-action": {
     "defaultMessage": "Herstel naar standaardblokken",
     "description": "Reset to default blocks button text"
@@ -1518,6 +1490,14 @@
   "settings-menu-action": {
     "defaultMessage": "Instellingen acties menu",
     "description": "Label for settings actions menu button"
+  },
+  "show-all-projects-action": {
+    "defaultMessage": "Alles tonen ({count})",
+    "description": "Button that shows all projects in the list instead of the latest few"
+  },
+  "show-fewer-projects-action": {
+    "defaultMessage": "Minder tonen",
+    "description": "Button that shows only the latest few projects in the list again"
   },
   "show-graphs-checkbox-label-text": {
     "defaultMessage": "Grafieken weergeven",

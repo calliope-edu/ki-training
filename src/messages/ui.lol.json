@@ -863,6 +863,32 @@
       "value": "crwdns362884:0crwdne362884:0"
     }
   ],
+  "delete-project-action": [
+    {
+      "type": 0,
+      "value": "Delete"
+    }
+  ],
+  "delete-project-confirm-heading": [
+    {
+      "type": 0,
+      "value": "Delete project"
+    }
+  ],
+  "delete-project-confirm-text": [
+    {
+      "type": 0,
+      "value": "Are you sure you want to delete the project \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\"? This cannot be undone."
+    }
+  ],
   "delete-recording-aria": [
     {
       "type": 0,
@@ -1245,12 +1271,6 @@
       "value": "crwdns362998:0crwdne362998:0"
     }
   ],
-  "get-started-action": [
-    {
-      "type": 0,
-      "value": "crwdns363002:0crwdne363002:0"
-    }
-  ],
   "go-action": [
     {
       "type": 0,
@@ -1365,46 +1385,10 @@
       "value": "crwdns363024:0crwdne363024:0"
     }
   ],
-  "homepage-alt-hands": [
-    {
-      "type": 0,
-      "value": "crwdns363026:0crwdne363026:0"
-    }
-  ],
   "homepage-description": [
     {
       "type": 0,
       "value": "crwdns363028:0crwdne363028:0"
-    }
-  ],
-  "homepage-how-it-works": [
-    {
-      "type": 0,
-      "value": "crwdns363030:0crwdne363030:0"
-    }
-  ],
-  "homepage-how-it-works-paragraph": [
-    {
-      "type": 0,
-      "value": "crwdns363032:0crwdne363032:0"
-    }
-  ],
-  "homepage-projects": [
-    {
-      "type": 0,
-      "value": "crwdns363034:0crwdne363034:0"
-    }
-  ],
-  "homepage-projects-more": [
-    {
-      "type": 0,
-      "value": "crwdns363036:0crwdne363036:0"
-    }
-  ],
-  "homepage-step-by-step": [
-    {
-      "type": 0,
-      "value": "crwdns363038:0crwdne363038:0"
     }
   ],
   "homepage-subtitle": [
@@ -1417,12 +1401,6 @@
     {
       "type": 0,
       "value": "KI-Training"
-    }
-  ],
-  "homepage-video-alt": [
-    {
-      "type": 0,
-      "value": "crwdns363042:0crwdne363042:0"
     }
   ],
   "import-data-samples-action": [
@@ -1903,6 +1881,12 @@
       "value": "crwdns363186:0crwdne363186:0"
     }
   ],
+  "new-project-action": [
+    {
+      "type": 0,
+      "value": "New project"
+    }
+  ],
   "new-session-setup-description": [
     {
       "type": 0,
@@ -1913,88 +1897,6 @@
     {
       "type": 0,
       "value": "crwdns363190:0crwdne363190:0"
-    }
-  ],
-  "newpage-continue-session-subtitle": [
-    {
-      "type": 0,
-      "value": "crwdns363192:0crwdne363192:0"
-    }
-  ],
-  "newpage-continue-session-title": [
-    {
-      "type": 0,
-      "value": "crwdns363194:0crwdne363194:0"
-    }
-  ],
-  "newpage-last-session-date": [
-    {
-      "type": 0,
-      "value": "crwdns363196:0"
-    },
-    {
-      "type": 1,
-      "value": "date"
-    },
-    {
-      "type": 0,
-      "value": "crwdne363196:0"
-    }
-  ],
-  "newpage-last-session-name": [
-    {
-      "type": 0,
-      "value": "crwdns363198:0"
-    },
-    {
-      "type": 1,
-      "value": "name"
-    },
-    {
-      "type": 0,
-      "value": "crwdne363198:0"
-    }
-  ],
-  "newpage-last-session-none": [
-    {
-      "type": 0,
-      "value": "crwdns363200:0crwdne363200:0"
-    }
-  ],
-  "newpage-last-session-title": [
-    {
-      "type": 0,
-      "value": "crwdns363202:0crwdne363202:0"
-    }
-  ],
-  "newpage-new-session-subtitle": [
-    {
-      "type": 0,
-      "value": "crwdns363204:0crwdne363204:0"
-    }
-  ],
-  "newpage-new-session-title": [
-    {
-      "type": 0,
-      "value": "crwdns363206:0crwdne363206:0"
-    }
-  ],
-  "newpage-section-one-title": [
-    {
-      "type": 0,
-      "value": "crwdns363208:0crwdne363208:0"
-    }
-  ],
-  "newpage-section-two-title": [
-    {
-      "type": 0,
-      "value": "crwdns363210:0crwdne363210:0"
-    }
-  ],
-  "newpage-title": [
-    {
-      "type": 0,
-      "value": "crwdns363212:0crwdne363212:0"
     }
   ],
   "next-action": [
@@ -2147,10 +2049,74 @@
       "value": "crwdns363238:0crwdne363238:0"
     }
   ],
+  "project-menu-aria": [
+    {
+      "type": 0,
+      "value": "Menu for project \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\""
+    }
+  ],
   "project-name-not-empty": [
     {
       "type": 0,
       "value": "crwdns363240:0crwdne363240:0"
+    }
+  ],
+  "project-num-actions": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " action"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " actions"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "project-open-error": [
+    {
+      "type": 0,
+      "value": "The project could not be opened."
+    }
+  ],
+  "projects-not-saved-description": [
+    {
+      "type": 0,
+      "value": "A new or opened project replaces the current one. Save the current project as a file first if you want to keep it."
+    }
+  ],
+  "projects-not-saved-title": [
+    {
+      "type": 0,
+      "value": "Your projects cannot be saved in this browser"
     }
   ],
   "radio-link-microbit": [
@@ -2163,6 +2129,12 @@
     {
       "type": 0,
       "value": "crwdns363244:0crwdne363244:0"
+    }
+  ],
+  "recent-projects-title": [
+    {
+      "type": 0,
+      "value": "Recent projects"
     }
   ],
   "recognition-point-label": [
@@ -2433,6 +2405,18 @@
       "value": "crwdns363298:0crwdne363298:0"
     }
   ],
+  "rename-project-action": [
+    {
+      "type": 0,
+      "value": "Rename"
+    }
+  ],
+  "rename-project-title": [
+    {
+      "type": 0,
+      "value": "Rename project"
+    }
+  ],
   "reset-to-default-action": [
     {
       "type": 0,
@@ -2563,6 +2547,26 @@
     {
       "type": 0,
       "value": "crwdns363334:0crwdne363334:0"
+    }
+  ],
+  "show-all-projects-action": [
+    {
+      "type": 0,
+      "value": "Show all ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "show-fewer-projects-action": [
+    {
+      "type": 0,
+      "value": "Show fewer"
     }
   ],
   "show-graphs-checkbox-label-text": [

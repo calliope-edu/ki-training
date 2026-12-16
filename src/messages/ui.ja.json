@@ -877,6 +877,32 @@
       "value": "すべてのデータサンプルを削除してもよろしいですか？"
     }
   ],
+  "delete-project-action": [
+    {
+      "type": 0,
+      "value": "削除"
+    }
+  ],
+  "delete-project-confirm-heading": [
+    {
+      "type": 0,
+      "value": "プロジェクトを削除"
+    }
+  ],
+  "delete-project-confirm-text": [
+    {
+      "type": 0,
+      "value": "プロジェクト「"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "」を削除してもよろしいですか？この操作は元に戻せません。"
+    }
+  ],
   "delete-recording-aria": [
     {
       "type": 0,
@@ -1273,12 +1299,6 @@
       "value": "ファームウェアの更新が必要です"
     }
   ],
-  "get-started-action": [
-    {
-      "type": 0,
-      "value": "はじめよう"
-    }
-  ],
   "go-action": [
     {
       "type": 0,
@@ -1393,70 +1413,10 @@
       "value": "Calliope miniの加速度センサーデータを表すx, y, zのグラフ線を示すグラフ"
     }
   ],
-  "homepage-alt-hands": [
-    {
-      "type": 0,
-      "value": "拍手"
-    }
-  ],
   "homepage-description": [
     {
       "type": 0,
       "value": "自分の動作データで機械学習モデルをトレーニングし、Calliope miniで実行します。"
-    }
-  ],
-  "homepage-how-it-works": [
-    {
-      "type": 0,
-      "value": "これがニューラルネットワークの構造です"
-    }
-  ],
-  "homepage-how-it-works-paragraph": [
-    {
-      "type": 0,
-      "value": "ビデオを見て、始めましょう。 "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "利用者ガイド"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "で詳細をご覧ください。"
-    }
-  ],
-  "homepage-projects": [
-    {
-      "type": 0,
-      "value": "サンプルプロジェクト"
-    }
-  ],
-  "homepage-projects-more": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Calliope miniとAIに関するコンテンツとリソース"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "を探る。"
-    }
-  ],
-  "homepage-step-by-step": [
-    {
-      "type": 0,
-      "value": "セットアップ手順"
     }
   ],
   "homepage-subtitle": [
@@ -1469,12 +1429,6 @@
     {
       "type": 0,
       "value": "KI-Training"
-    }
-  ],
-  "homepage-video-alt": [
-    {
-      "type": 0,
-      "value": "紹介動画"
     }
   ],
   "import-data-samples-action": [
@@ -1985,6 +1939,12 @@
       "value": "この名前は hex ファイルを保存するときに使用されます。"
     }
   ],
+  "new-project-action": [
+    {
+      "type": 0,
+      "value": "新しいプロジェクト"
+    }
+  ],
   "new-session-setup-description": [
     {
       "type": 0,
@@ -2009,100 +1969,6 @@
     {
       "type": 0,
       "value": "新しいセッションの設定"
-    }
-  ],
-  "newpage-continue-session-subtitle": [
-    {
-      "type": 0,
-      "value": "セッションを続行するには、コンピュータに保存したhexファイルまたはデータサンプルファイルを使います。"
-    }
-  ],
-  "newpage-continue-session-title": [
-    {
-      "type": 0,
-      "value": "保存したセッションを続ける"
-    }
-  ],
-  "newpage-last-session-date": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "日付:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "date"
-    }
-  ],
-  "newpage-last-session-name": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "名前:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "newpage-last-session-none": [
-    {
-      "type": 0,
-      "value": "セッションが見つかりませんでした"
-    }
-  ],
-  "newpage-last-session-title": [
-    {
-      "type": 0,
-      "value": "最後のセッションを開く"
-    }
-  ],
-  "newpage-new-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Calliope miniに接続し、動作データを収集して機械学習モデルを構築します。"
-    }
-  ],
-  "newpage-new-session-title": [
-    {
-      "type": 0,
-      "value": "新規セッション"
-    }
-  ],
-  "newpage-section-one-title": [
-    {
-      "type": 0,
-      "value": "前に終了したところから再開する"
-    }
-  ],
-  "newpage-section-two-title": [
-    {
-      "type": 0,
-      "value": "新しく始める"
-    }
-  ],
-  "newpage-title": [
-    {
-      "type": 0,
-      "value": "新規セッション"
     }
   ],
   "next-action": [
@@ -2148,7 +2014,7 @@
   "open-file-action": [
     {
       "type": 0,
-      "value": "開く…"
+      "value": "ファイルを開く"
     }
   ],
   "open-file-dropped": [
@@ -2251,10 +2117,63 @@
       "value": "プロジェクトが読み込まれました"
     }
   ],
+  "project-menu-aria": [
+    {
+      "type": 0,
+      "value": "プロジェクト「"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "」のメニュー"
+    }
+  ],
   "project-name-not-empty": [
     {
       "type": 0,
       "value": "プロジェクト名は空にできません"
+    }
+  ],
+  "project-num-actions": [
+    {
+      "offset": 0,
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " 個のアクション"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "project-open-error": [
+    {
+      "type": 0,
+      "value": "プロジェクトを開けませんでした。"
+    }
+  ],
+  "projects-not-saved-description": [
+    {
+      "type": 0,
+      "value": "新しいプロジェクトや開いたプロジェクトは、現在のプロジェクトを置き換えます。残しておきたい場合は、先に現在のプロジェクトをファイルとして保存してください。"
+    }
+  ],
+  "projects-not-saved-title": [
+    {
+      "type": 0,
+      "value": "このブラウザにはプロジェクトを保存できません"
     }
   ],
   "radio-link-microbit": [
@@ -2267,6 +2186,12 @@
     {
       "type": 0,
       "value": "無線リンク用Calliope miniがPCに接続しているところを示す図"
+    }
+  ],
+  "recent-projects-title": [
+    {
+      "type": 0,
+      "value": "最近のプロジェクト"
     }
   ],
   "recognition-point-label": [
@@ -2525,6 +2450,18 @@
       "value": "再読み込み"
     }
   ],
+  "rename-project-action": [
+    {
+      "type": 0,
+      "value": "名前を変更"
+    }
+  ],
+  "rename-project-title": [
+    {
+      "type": 0,
+      "value": "プロジェクト名を変更"
+    }
+  ],
   "reset-to-default-action": [
     {
       "type": 0,
@@ -2655,6 +2592,26 @@
     {
       "type": 0,
       "value": "設定アクションメニュー"
+    }
+  ],
+  "show-all-projects-action": [
+    {
+      "type": 0,
+      "value": "すべて表示 ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "show-fewer-projects-action": [
+    {
+      "type": 0,
+      "value": "表示を減らす"
     }
   ],
   "show-graphs-checkbox-label-text": [

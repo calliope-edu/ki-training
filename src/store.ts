@@ -54,7 +54,12 @@ import { createPromise, PromiseInfo } from "./hooks/use-promise-ref";
 import { isCampusRoomMode } from "./device/campus-host";
 import { isReadonly } from "./campus-room-state";
 
-export const modelUrl = "indexeddb://micro:bit-ai-creator-model";
+/**
+ * An id of our own for each project. The one in the MakeCode header does not
+ * do: it is the same for all new projects and changes with each import.
+ */
+const createProjectId = (): string =>
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 
 const createFirstAction = () => ({
   icon: defaultIcons[0],
@@ -223,7 +228,21 @@ const updateProject = (
   };
 };
 
+/** What makes up a project, as the project archive keeps it. */
+export interface ProjectContent {
+  id: string;
+  actions: ActionData[];
+  project: MakeCodeProject;
+  projectEdited: boolean;
+  dataWindow: DataWindow;
+}
+
 export interface State {
+  /**
+   * Identifies the open project in the project archive (src/projects.ts).
+   * Changes whenever another project is opened.
+   */
+  projectId: string;
   actions: ActionData[];
   dataWindow: DataWindow;
   model: tf.LayersModel | undefined;
@@ -318,6 +337,10 @@ export interface Actions {
 
   loadDataset(actions: ActionData[]): void;
   loadProject(project: MakeCodeProject, name: string): void;
+  /** Opens a project from the project archive, with its trained model. */
+  openProject(content: ProjectContent, model: tf.LayersModel | undefined): void;
+  /** Leaves no project open, as on a first visit. */
+  closeProject(): void;
   /**
    * Opens the project a Campus room hands over (src/campus-room.ts), or a new
    * one named `name` when it has none yet.
@@ -418,6 +441,7 @@ const createMlStore = (logging: Logging) => {
     devtools(
       persist(
         (set, get) => ({
+          projectId: createProjectId(),
           timestamp: undefined,
           actions: [],
           dataWindow: currentDataWindow,
@@ -535,6 +559,7 @@ const createMlStore = (logging: Logging) => {
             // default (0.99 s) so the user begins from a known baseline.
             set(
               ({ settings }) => ({
+                projectId: createProjectId(),
                 actions: [],
                 dataWindow: buildDataWindowForDuration(
                   recordingDurationDefault
@@ -549,11 +574,52 @@ const createMlStore = (logging: Logging) => {
                   : untitledProject,
                 projectEdited: false,
                 appEditNeedsFlushToEditor: true,
+                // An import still running would bring back the project before.
+                isEditorImportingState: false,
                 timestamp: Date.now(),
               }),
               false,
               "newSession"
             );
+          },
+
+          openProject(content, model) {
+            const { id, actions, project, projectEdited, dataWindow } = content;
+            set(
+              ({ settings }) => ({
+                projectId: id,
+                actions,
+                project,
+                projectEdited,
+                dataWindow,
+                // In the same step as the actions, so neither is ever saved
+                // with another project's.
+                model,
+                predictionResult: undefined,
+                settings: hasRecordings(actions)
+                  ? {
+                      ...settings,
+                      toursCompleted: Array.from(
+                        new Set([
+                          ...settings.toursCompleted,
+                          "DataSamplesRecorded",
+                        ])
+                      ),
+                    }
+                  : // Without recordings the length is the one in the settings.
+                    { ...settings, recordingDuration: dataWindow.duration },
+                appEditNeedsFlushToEditor: true,
+                isEditorImportingState: false,
+                timestamp: Date.now(),
+              }),
+              false,
+              "openProject"
+            );
+          },
+
+          closeProject() {
+            get().newSession();
+            set({ timestamp: undefined }, false, "closeProject");
           },
 
           setEditorOpen(open: boolean) {
@@ -890,6 +956,7 @@ const createMlStore = (logging: Logging) => {
               };
               const timestamp = Date.now();
               return {
+                projectId: createProjectId(),
                 settings: {
                   ...settings,
                   toursCompleted: Array.from(
@@ -905,6 +972,7 @@ const createMlStore = (logging: Logging) => {
                 project,
                 projectEdited: true,
                 appEditNeedsFlushToEditor: true,
+                isEditorImportingState: false,
                 timestamp,
                 // We don't update projectLoadTimestamp here as we don't want a toast notification for .org import
               };
@@ -1178,6 +1246,8 @@ const createMlStore = (logging: Logging) => {
                     const timestamp = Date.now();
                     const newActions = getActionsFromProject(newProject);
                     return {
+                      // A hex file is always a project of its own.
+                      projectId: createProjectId(),
                       settings: {
                         ...settings,
                         toursCompleted: Array.from(
@@ -1538,6 +1608,7 @@ const createMlStore = (logging: Logging) => {
           // trainer's session on the same origin.
           name: isCampusRoomMode() ? "ml-campus-room" : "ml",
           partialize: ({
+            projectId,
             actions,
             project,
             projectEdited,
@@ -1547,12 +1618,13 @@ const createMlStore = (logging: Logging) => {
             isCampusRoomMode()
               ? { settings }
               : {
+                  projectId,
                   actions,
                   project,
                   projectEdited,
                   settings,
                   timestamp,
-                  // The model itself is in IndexDB
+                  // The model itself is in IndexedDB (src/projects.ts).
                 },
           migrate(persistedStateUnknown, version) {
             switch (version) {
@@ -1588,6 +1660,8 @@ const createMlStore = (logging: Logging) => {
                 ? buildDataWindowForDuration(mergedSettings.recordingDuration)
                 : currentState.dataWindow;
             return {
+              // A session from before there were project ids gets its own from
+              // here; the first setState below persists it.
               ...currentState,
               ...persistedState,
               dataWindow,
@@ -1612,35 +1686,6 @@ useStore.setState(
   false,
   "setDataWindow"
 );
-
-// In a Campus room the model travels with the project (src/campus-room.ts).
-if (!isCampusRoomMode()) {
-  tf.loadLayersModel(modelUrl)
-    .then((model) => {
-      if (model) {
-        useStore.setState({ model }, false, "loadModel");
-      }
-    })
-    .catch(() => {
-      // This happens if there's no model.
-    });
-
-  useStore.subscribe((state, prevState) => {
-    const { model: newModel } = state;
-    const { model: previousModel } = prevState;
-    if (newModel !== previousModel) {
-      if (!newModel) {
-        tf.io.removeModel(modelUrl).catch(() => {
-          // No IndexedDB/no model.
-        });
-      } else {
-        newModel.save(modelUrl).catch(() => {
-          // IndexedDB not available?
-        });
-      }
-    }
-  });
-}
 
 /**
  * The project with its generated files (dataset.json, autogenerated.ts, and
@@ -1728,7 +1773,7 @@ const getActionsFromProject = (project: MakeCodeProject): ActionData[] => {
   return dataset.data as ActionData[];
 };
 
-const renameProject = (
+export const renameProject = (
   project: MakeCodeProject,
   name: string
 ): MakeCodeProject => {

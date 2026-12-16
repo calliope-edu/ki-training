@@ -213,6 +213,10 @@ Requested after the first draft of this report: instead of the single "last
 session" card on `/new`, a list of recent projects on the start page, like the
 room list on the Calliope Campus start page (name, date, a click opens it).
 
+Built on 2026-12-16 as the smaller version recommended below: `src/projects.ts`
+and `src/project-archive.ts` (plain IndexedDB, with the trained models), only
+outside Campus rooms, and without `/new`.
+
 **What upstream built.** #722 "Add support for multiple projects using
 IndexedDB" (`c765589f`, merged in `d4633ddd` on 2026-02-24) plus about 50
 follow-ups up to April 2026 (UI #744, storage error handling #828, renaming

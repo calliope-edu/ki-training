@@ -38,6 +38,7 @@ import { useProject } from "../hooks/project-hooks";
 import { useLogging } from "../logging/logging-hooks";
 import { ActionData, DatasetEditorJsonFormat } from "../model";
 import { getMakeCodeLang } from "../settings";
+import { saveOpenProject, useProjectList } from "../projects";
 import { useSettings, useStore } from "../store";
 import { createDataSamplesPageUrl } from "../urls";
 
@@ -72,8 +73,9 @@ const OpenSharedProjectPage = () => {
     useProjectPreload(setName);
   const { shortId } = useParams();
 
-  const handleOpenProject = useCallback(() => {
+  const handleOpenProject = useCallback(async () => {
     if (!header || !projectText) return;
+    await saveOpenProject();
     loadProject({ header: { ...header, name }, text: projectText }, name);
     logging.event({
       type: "import-shared-project-complete",
@@ -189,6 +191,8 @@ interface ProjectLoadDetailsProps {
 const ProjectLoadDetails = ({ name, setName }: ProjectLoadDetailsProps) => {
   const intl = useIntl();
   const timestamp = useStore((s) => s.timestamp);
+  // Else the open project stays in the list on the start page.
+  const isOverwriting = useProjectList((s) => s.failed);
   const nameLabel = intl.formatMessage({ id: "name-text" });
   const { saveHex } = useProject();
   const handleSave = useCallback(() => {
@@ -200,7 +204,7 @@ const ProjectLoadDetails = ({ name, setName }: ProjectLoadDetailsProps) => {
       <Text>
         <FormattedMessage id="open-shared-project-description" />
       </Text>
-      {timestamp !== undefined && (
+      {isOverwriting && timestamp !== undefined && (
         <Text>
           <FormattedMessage
             id="open-project-setup-description"
