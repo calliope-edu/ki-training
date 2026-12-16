@@ -56,7 +56,7 @@ const CodePage = () => {
             thickness="16px"
             speed="2s"
             emptyColor="whitesmoke"
-            color="brand.600"
+            color="brand2.500"
             h="166px"
             w="166px"
           />

@@ -133,7 +133,7 @@ const ImportPage = () => {
                     <Button
                       onClick={handleSave}
                       variant="link"
-                      color="brand.600"
+                      color="brand2.500"
                       textDecoration="underline"
                     >
                       {chunks}

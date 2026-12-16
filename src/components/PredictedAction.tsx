@@ -37,7 +37,7 @@ const PredictedAction = () => {
   const commonEstimatedActionProps: TextProps = {
     size: "md",
     fontWeight: "bold",
-    color: predictionResult?.detected ? "brand2.600" : "gray.600",
+    color: predictionResult?.detected ? "brand2.500" : "gray.600",
     isTruncated: true,
     textAlign: "center",
     w: `${predictedActionDisplayWidth}px`,

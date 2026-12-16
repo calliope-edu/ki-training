@@ -277,7 +277,6 @@ const DataSamplesTable = ({
                   link1: (chunks: ReactNode) => (
                     <Button
                       fontSize="lg"
-                      color="brand.600"
                       variant="link"
                       onClick={handleConnect}
                     >
@@ -287,7 +286,6 @@ const DataSamplesTable = ({
                   link2: (chunks: ReactNode) => (
                     <Button
                       fontSize="lg"
-                      color="brand.600"
                       variant="link"
                       onClick={() => loadProjectInputRef.current?.chooseFile()}
                     >
