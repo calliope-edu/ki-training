@@ -168,7 +168,7 @@
   "campus-connect-needs-program": [
     {
       "type": 0,
-      "value": "To record and test it needs the data collection program. Connect transfers it."
+      "value": "Για καταγραφή και δοκιμή χρειάζεται το πρόγραμμα συλλογής δεδομένων."
     }
   ],
   "campus-connect-needs-serial": [
@@ -198,13 +198,13 @@
   "campus-microbit-ble-connected": [
     {
       "type": 0,
-      "value": "Your Calliope mini is connected via Bluetooth"
+      "value": "Το Calliope mini σου είναι συνδεδεμένο μέσω Bluetooth"
     }
   ],
   "campus-microbit-usb-connected": [
     {
       "type": 0,
-      "value": "Your Calliope mini is connected via USB"
+      "value": "Το Calliope mini σου είναι συνδεδεμένο μέσω USB"
     }
   ],
   "campus-transfer-program-action": [
