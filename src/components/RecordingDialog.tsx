@@ -8,7 +8,6 @@ import {
   Button,
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -24,6 +23,7 @@ import { TimedXYZ } from "../buffered-data";
 import { useBufferedData } from "../buffered-data-hooks";
 import { ActionData, XYZData } from "../model";
 import { useStore } from "../store";
+import ModalCloseButton from "./ModalCloseButton";
 
 interface CountdownStage {
   value: string | number;

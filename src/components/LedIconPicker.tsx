@@ -4,7 +4,9 @@
  * SPDX-License-Identifier: MIT
  */
 import {
+  Center,
   Grid,
+  HStack,
   IconButton,
   Popover,
   PopoverArrow,
@@ -12,19 +14,21 @@ import {
   PopoverContent,
   PopoverTrigger,
   Portal,
+  VisuallyHidden,
 } from "@chakra-ui/react";
 import { memo, useCallback } from "react";
 import { RiArrowDropDownFill } from "react-icons/ri";
 import { useIntl } from "react-intl";
-import { MakeCodeIcon, makecodeIcons } from "../utils/icons";
+import { LedIconType, MakeCodeIcon, makecodeIcons } from "../utils/icons";
 import LedIconSvg from "./icons/LedIconSvg";
 
 interface LedIconPicker {
   actionName: string;
+  icon: LedIconType;
   onIconSelected: (icon: MakeCodeIcon) => void;
 }
 
-const LedIconPicker = ({ actionName, onIconSelected }: LedIconPicker) => {
+const LedIconPicker = ({ actionName, icon, onIconSelected }: LedIconPicker) => {
   const intl = useIntl();
   const handleClick = useCallback(
     (icon: MakeCodeIcon, callback: () => void) => {
@@ -38,10 +42,17 @@ const LedIconPicker = ({ actionName, onIconSelected }: LedIconPicker) => {
     <Popover placement="right-start" isLazy lazyBehavior="keepMounted">
       {({ onClose }) => (
         <>
+          <VisuallyHidden>
+            {/* The button's label hides the icon in it from screen readers. */}
+            <LedIconSvg icon={icon} />
+          </VisuallyHidden>
           <PopoverTrigger>
-            <IconButton
-              variant="ghost"
-              color="blackAlpha.700"
+            <HStack
+              as="button"
+              type="button"
+              data-group
+              borderRadius="md"
+              _focusVisible={{ boxShadow: "outline", outline: "none" }}
               aria-label={
                 actionName
                   ? intl.formatMessage(
@@ -52,10 +63,17 @@ const LedIconPicker = ({ actionName, onIconSelected }: LedIconPicker) => {
                       id: "select-icon-action-untitled-aria",
                     })
               }
-              size="sm"
             >
-              <RiArrowDropDownFill size={32} />
-            </IconButton>
+              <LedIconSvg icon={icon} />
+              <Center
+                boxSize={8}
+                borderRadius="md"
+                color="blackAlpha.700"
+                _groupHover={{ bg: "gray.100" }}
+              >
+                <RiArrowDropDownFill size={32} />
+              </Center>
+            </HStack>
           </PopoverTrigger>
           <Portal>
             <PopoverContent w="100%" height="300px" overflowY="auto">

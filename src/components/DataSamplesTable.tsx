@@ -200,11 +200,16 @@ const DataSamplesTable = ({
     },
     [actionNameInputEl, actions.length, recordButtonEl, setSelectedActionIdx]
   );
-  useShortcut(keyboardShortcuts.focusBelowAction, () =>
-    focusAction(selectedActionIdx + 1)
-  );
-  useShortcut(keyboardShortcuts.focusAboveAction, () =>
-    focusAction(selectedActionIdx - 1)
+  const tableRef = useRef<HTMLDivElement>(null);
+  useShortcut(
+    keyboardShortcuts.focusVerticalAction,
+    (_, { hotkey }) =>
+      focusAction(selectedActionIdx + (hotkey === "down" ? 1 : -1)),
+    {
+      // Not the hook's own ref: it would listen on the table itself, ahead of
+      // the menu buttons in it, which open with the down key.
+      ignoreEventWhen: (e) => !tableRef.current?.contains(e.target as Node),
+    }
   );
 
   return (
@@ -303,6 +308,7 @@ const DataSamplesTable = ({
           overflow="auto"
           flexGrow={1}
           h={0}
+          ref={tableRef}
         >
           {actions.map((action, idx) => (
             <DataSamplesTableRow

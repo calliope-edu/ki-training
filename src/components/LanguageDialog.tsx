@@ -13,7 +13,9 @@ import {
   ModalOverlay,
 } from "@chakra-ui/modal";
 import {
+  Box,
   BoxProps,
+  CloseButton,
   HStack,
   Icon,
   Link,
@@ -22,6 +24,7 @@ import {
   SimpleGrid,
   Stack,
   Text,
+  Toast,
   Tooltip,
   VStack,
   useToast,
@@ -120,18 +123,20 @@ export const LanguageDialog = ({
             </VStack>
           </ModalBody>
           <ModalFooter justifyContent="space-between">
-            <Link
-              pl={1}
-              alignSelf="flex-start"
-              href={deployment.translationLink}
-              target="_blank"
-              rel="noopener"
-              color="brand.500"
-            >
-              <FormattedMessage id="help-translate" />{" "}
-              <Icon as={RiExternalLinkLine} />
-            </Link>
-            <Button variant="primary" onClick={onClose}>
+            {deployment.translationLink && (
+              <Link
+                pl={1}
+                alignSelf="flex-start"
+                href={deployment.translationLink}
+                target="_blank"
+                rel="noopener"
+                color="brand.500"
+              >
+                <FormattedMessage id="help-translate" />{" "}
+                <Icon as={RiExternalLinkLine} />
+              </Link>
+            )}
+            <Button variant="primary" onClick={onClose} ml="auto">
               <FormattedMessage id="close-action" />
             </Button>
           </ModalFooter>
@@ -157,15 +162,31 @@ const LanguageCard = ({ language, onChooseLanguage }: LanguageCardProps) => {
         onChooseLanguage(language.id);
         if (!fullySupported(language)) {
           toast({
-            title: intl.formatMessage({ id: "language-toast-title" }),
-            description: (
-              <SupportStatement language={language} intl={intl} mt={2} />
-            ),
-            status: "info",
             duration: 5_000,
-            isClosable: true,
             position: "top",
-            variant: "toast",
+            render: ({ onClose }) => (
+              <Box position="relative">
+                <Toast
+                  title={intl.formatMessage({ id: "language-toast-title" })}
+                  description={
+                    <SupportStatement language={language} intl={intl} mt={2} />
+                  }
+                  status="info"
+                  variant="toast"
+                  onClose={onClose}
+                />
+                {/* Chakra's own is announced as "Close" in every language. */}
+                <CloseButton
+                  aria-label={intl.formatMessage({ id: "close-action" })}
+                  size="sm"
+                  color="white"
+                  position="absolute"
+                  insetEnd={1}
+                  top={1}
+                  onClick={onClose}
+                />
+              </Box>
+            ),
           });
         }
       }
@@ -213,11 +234,12 @@ const LanguageCard = ({ language, onChooseLanguage }: LanguageCardProps) => {
             >
               <Text
                 as="span"
+                color="gray.600"
                 onMouseEnter={() => setTooltipOpen(true)}
                 onMouseLeave={() => setTooltipOpen(false)}
                 onClick={handleTooltipClick}
               >
-                <RiErrorWarningLine fill="#A0AEC0" />
+                <RiErrorWarningLine />
               </Text>
             </Tooltip>
           )}

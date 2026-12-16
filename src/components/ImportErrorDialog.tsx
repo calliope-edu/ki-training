@@ -7,7 +7,6 @@ import {
   Button,
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -17,6 +16,7 @@ import {
 } from "@chakra-ui/react";
 import { FormattedMessage } from "react-intl";
 import { useDeployment } from "../deployment";
+import ModalCloseButton from "./ModalCloseButton";
 
 const ImportErrorDialog = ({
   onClose,

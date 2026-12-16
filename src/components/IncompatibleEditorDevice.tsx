@@ -9,7 +9,6 @@ import {
   Link,
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -21,6 +20,7 @@ import { ReactNode } from "react";
 import { FormattedMessage } from "react-intl";
 import { useProject } from "../hooks/project-hooks";
 import { ButtonWithLoading } from "./ButtonWithLoading";
+import ModalCloseButton from "./ModalCloseButton";
 
 interface IncompatibleEditorDeviceProps {
   isOpen: boolean;

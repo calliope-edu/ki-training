@@ -238,6 +238,13 @@ export const SettingsDialog = ({
                     max={recordingDurationMax}
                     step={10}
                     value={shownRecordingDuration}
+                    getAriaValueText={(value) =>
+                      intl.formatNumber(value / 1000, {
+                        style: "unit",
+                        unit: "second",
+                        unitDisplay: "long",
+                      })
+                    }
                     isDisabled={recordingDurationLocked}
                     onChange={handleRecordingDurationChange}
                     onChangeEnd={handleRecordingDurationChangeEnd}

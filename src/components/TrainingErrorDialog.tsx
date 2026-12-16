@@ -6,7 +6,6 @@
 import {
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -16,6 +15,7 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { FormattedMessage } from "react-intl";
+import ModalCloseButton from "./ModalCloseButton";
 
 const TrainingErrorDialog = ({ ...rest }: Omit<ModalProps, "children">) => {
   return (

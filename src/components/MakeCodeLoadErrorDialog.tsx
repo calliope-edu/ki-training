@@ -8,7 +8,6 @@ import {
   HStack,
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -21,6 +20,7 @@ import { FormattedMessage } from "react-intl";
 import { useStore } from "../store";
 import ExternalLink from "./ExternalLink";
 import { useDeployment } from "../deployment";
+import ModalCloseButton from "./ModalCloseButton";
 
 const MakeCodeLoadErrorDialog = () => {
   const isOpen = useStore((s) => s.isEditorTimedOutDialogOpen);

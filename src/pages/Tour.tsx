@@ -33,6 +33,7 @@ const Tour = () => {
   const tourNext = useStore((s) => s.tourNext);
   const tourBack = useStore((s) => s.tourBack);
   const tourComplete = useStore((s) => s.tourComplete);
+  const isEditorOpen = useStore((s) => s.isEditorOpen);
   const isOpen = !!tourState;
   const enabled = isOpen && !!step?.selector;
   const spotlightPadding = step?.spotlightStyle?.padding ?? 5;
@@ -82,6 +83,9 @@ const Tour = () => {
   return (
     <Modal
       closeOnOverlayClick={false}
+      // Over MakeCode the focus would return to its iframe, so into the
+      // workspace. Without it the next Tab enters the page from the top.
+      returnFocusOnClose={!isEditorOpen}
       key={step.selector}
       isOpen={isOpen}
       onClose={() => {}}

@@ -19,12 +19,12 @@ import {
   FormHelperText,
   FormLabel,
   Input,
-  ModalCloseButton,
 } from "@chakra-ui/react";
 import { useCallback, useState } from "react";
 import { FormattedMessage } from "react-intl";
 import { useProjectName } from "../hooks/project-hooks";
 import { validateProjectName } from "../project-name";
+import ModalCloseButton from "./ModalCloseButton";
 
 interface NameProjectDialogProps {
   onClose: () => void;

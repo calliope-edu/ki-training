@@ -17,6 +17,7 @@ import { Action, ActionData } from "../model";
 import { useStore } from "../store";
 import { tourElClassname } from "../tours";
 import { MakeCodeIcon } from "../utils/icons";
+import { closeButtonHitArea } from "./close-button-hit-area";
 import LedIconSvg from "./icons/LedIconSvg";
 import LedIcon from "./LedIcon";
 import LedIconPicker from "./LedIconPicker";
@@ -129,6 +130,7 @@ const ActionNameCard = ({
           onClick={onDeleteAction}
           size="sm"
           borderRadius="sm"
+          _after={closeButtonHitArea}
           aria-label={intl.formatMessage(
             { id: "delete-action-aria" },
             { action: localName }
@@ -140,14 +142,14 @@ const ActionNameCard = ({
           <HStack>
             {viewMode === ActionCardNameViewMode.ReadOnly ? (
               <LedIcon icon={icon} isTriggered={isTriggered} />
-            ) : (
-              <LedIconSvg icon={icon} />
-            )}
-            {viewMode === ActionCardNameViewMode.Editable && (
+            ) : viewMode === ActionCardNameViewMode.Editable ? (
               <LedIconPicker
                 actionName={value.name}
+                icon={icon}
                 onIconSelected={handleIconSelected}
               />
+            ) : (
+              <LedIconSvg icon={icon} />
             )}
           </HStack>
           <Input
@@ -155,6 +157,7 @@ const ActionNameCard = ({
             autoFocus={localName.length === 0}
             isTruncated
             readOnly={viewMode !== ActionCardNameViewMode.Editable}
+            tabIndex={disabled ? -1 : undefined}
             value={localName}
             borderWidth={0}
             maxLength={18}

@@ -19,6 +19,12 @@ export const createOpenSharedProjectPageUrl = () => `${basepath}:shortId`;
 
 export const createDataSamplesPageUrl = () => `${basepath}data-samples`;
 
+export interface TestingModelPageHistoryState {
+  /** Came back from MakeCode: "Edit in MakeCode" gets the focus. */
+  fromEditor?: boolean;
+  focusVisible?: boolean;
+}
+
 export const createTestingModelPageUrl = () => `${basepath}testing-model`;
 
 export const createCodePageUrl = () => `${basepath}code`;

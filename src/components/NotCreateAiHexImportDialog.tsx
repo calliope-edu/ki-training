@@ -7,7 +7,6 @@ import {
   Button,
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -16,6 +15,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { FormattedMessage } from "react-intl";
+import ModalCloseButton from "./ModalCloseButton";
 
 const NotCreateAiHexImportDialog = ({
   onClose,

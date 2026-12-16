@@ -3,14 +3,9 @@
  *
  * SPDX-License-Identifier: MIT
  */
-import {
-  Modal,
-  ModalBody,
-  ModalContent,
-  ModalOverlay,
-  ModalCloseButton,
-} from "@chakra-ui/modal";
+import { Modal, ModalBody, ModalContent, ModalOverlay } from "@chakra-ui/modal";
 import { useEffect, useRef } from "react";
+import ModalCloseButton from "./ModalCloseButton";
 
 interface FeedbackFormProps {
   isOpen: boolean;

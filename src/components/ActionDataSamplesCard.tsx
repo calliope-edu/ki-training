@@ -29,6 +29,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { DataSamplesView, ActionData, RecordingData } from "../model";
 import { useStore } from "../store";
 import { tourElClassname } from "../tours";
+import { closeButtonHitArea } from "./close-button-hit-area";
 import MoreMenuButton from "./MoreMenuButton";
 import RecordingFingerprint from "./RecordingFingerprint";
 import RecordingGraph from "./RecordingGraph";
@@ -109,6 +110,7 @@ const ActionDataSamplesCard = ({
                 borderColor="blackAlpha.500"
                 boxShadow="sm"
                 onClick={() => deleteActionRecording(value.ID, idx)}
+                _after={closeButtonHitArea}
               />
             )}
             <DataSample
@@ -362,6 +364,7 @@ const DataSample = ({
             }
           )}
           onClick={handleDelete}
+          _after={closeButtonHitArea}
         />
       )}
       {hasGraph && (

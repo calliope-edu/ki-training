@@ -9,7 +9,6 @@ import {
   ListItem,
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -25,6 +24,7 @@ import {
 } from "../connection-stage-hooks";
 import ExternalLink from "./ExternalLink";
 import { useDeployment } from "../deployment";
+import ModalCloseButton from "./ModalCloseButton";
 
 interface ConnectErrorDialogProps {
   isOpen: boolean;

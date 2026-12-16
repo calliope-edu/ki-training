@@ -10,11 +10,10 @@ import {
   HStack,
   Icon,
   Image,
-  Portal,
   Text,
   VStack,
 } from "@chakra-ui/react";
-import { useCallback, useRef } from "react";
+import { useCallback } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { useCampusConnectPrompt } from "../campus-connection-hooks";
 import { ConnectionStatus } from "../connect-status-hooks";
@@ -50,7 +49,6 @@ const LiveGraphPanel = ({
       s.trainModelDialogStage === TrainModelDialogStage.Help ||
       s.trainModelDialogStage === TrainModelDialogStage.TrainingInProgress
   );
-  const parentPortalRef = useRef(null);
   const logging = useLogging();
   const isReconnecting =
     status === ConnectionStatus.ReconnectingAutomatically ||
@@ -104,6 +102,7 @@ const LiveGraphPanel = ({
       role="region"
       aria-label={intl.formatMessage({ id: "data-connection-region" })}
       position="relative"
+      isolation="isolate"
       h={160}
       width="100%"
       bgColor="white"
@@ -116,7 +115,7 @@ const LiveGraphPanel = ({
           h="100%"
           gap={10}
           justifyContent="center"
-          zIndex={1}
+          zIndex={2}
         >
           <MicrobitWarningIllustration
             display={{ base: "none", sm: "block" }}
@@ -141,51 +140,52 @@ const LiveGraphPanel = ({
         </HStack>
       )}
       <HStack
-        ref={parentPortalRef}
+        // Faded behind the "not connected" note: out of the tab order and the
+        // accessibility tree, too. React 18 does not know the attribute.
+        {...(isDisconnected ? { inert: "" } : {})}
         pointerEvents={isDisconnected ? "none" : undefined}
         opacity={isDisconnected ? 0.2 : undefined}
       >
-        <Portal containerRef={parentPortalRef}>
-          <HStack
-            position="absolute"
-            top={0}
-            left={0}
-            right={0}
-            px={5}
-            py={2.5}
-            w={`calc(100% - ${
-              showPredictedAction ? `${predictedActionDisplayWidth}px` : "0"
-            })`}
-          >
-            <HStack gap={4}>
-              <HStack gap={2}>
-                <Text fontWeight="bold">
-                  <FormattedMessage id="live-data-graph" />
-                </Text>
-                <InfoToolTip
-                  titleId="live-graph"
-                  descriptionId="live-graph-tooltip"
-                  isDisabled={isDisconnected}
-                />
-              </HStack>
-              {isConnected && !isCampus && (
-                <Button
-                  backgroundColor="white"
-                  variant="secondary"
-                  size="xs"
-                  onClick={handleDisconnect}
-                >
-                  <FormattedMessage id="disconnect-action" />
-                </Button>
-              )}
-              {isReconnecting && (
-                <Text bg="white" fontWeight="bold">
-                  <FormattedMessage id="reconnecting" />
-                </Text>
-              )}
+        <HStack
+          position="absolute"
+          zIndex={1}
+          top={0}
+          left={0}
+          right={0}
+          px={5}
+          py={2.5}
+          w={`calc(100% - ${
+            showPredictedAction ? `${predictedActionDisplayWidth}px` : "0"
+          })`}
+        >
+          <HStack gap={4}>
+            <HStack gap={2}>
+              <Text fontWeight="bold">
+                <FormattedMessage id="live-data-graph" />
+              </Text>
+              <InfoToolTip
+                titleId="live-graph"
+                descriptionId="live-graph-tooltip"
+                isDisabled={isDisconnected}
+              />
             </HStack>
+            {isConnected && !isCampus && (
+              <Button
+                backgroundColor="white"
+                variant="secondary"
+                size="xs"
+                onClick={handleDisconnect}
+              >
+                <FormattedMessage id="disconnect-action" />
+              </Button>
+            )}
+            {isReconnecting && (
+              <Text bg="white" fontWeight="bold">
+                <FormattedMessage id="reconnecting" />
+              </Text>
+            )}
           </HStack>
-        </Portal>
+        </HStack>
         <HStack position="absolute" width="100%" height="100%" spacing={0}>
           <LiveGraph paused={isTraining} />
           {showPredictedAction && <PredictedAction />}
