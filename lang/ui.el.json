@@ -1420,7 +1420,7 @@
     "description": "Text in recording dialog"
   },
   "recording-duration-helper": {
-    "defaultMessage": "Διάρκεια κάθε εγγραφής χειρονομίας. Εύρος: {min} δευτ. – {max} δευτ. Οι αλλαγές ισχύουν για όλες τις επόμενες εγγραφές.",
+    "defaultMessage": "Διάρκεια κάθε εγγραφής. Εύρος: {min} δευτ. – {max} δευτ. Όλες οι εγγραφές σε ένα έργο έχουν την ίδια διάρκεια, οπότε όρισέ την πριν από την πρώτη εγγραφή.",
     "description": "Helper text for the recording length setting in the settings dialog. {min} and {max} are numbers of seconds"
   },
   "recording-duration-label": {
