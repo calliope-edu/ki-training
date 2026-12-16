@@ -17,10 +17,10 @@ import {
   usePrevious,
   VStack,
 } from "@chakra-ui/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { RiDeleteBin2Line } from "react-icons/ri";
 import { FormattedMessage, useIntl } from "react-intl";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { useBufferedData } from "../buffered-data-hooks";
 import BackArrow from "../components/BackArrow";
 import DefaultPageLayout, {
@@ -37,11 +37,16 @@ import { useProject } from "../hooks/project-hooks";
 import { keyboardShortcuts, useShortcut } from "../keyboard-shortcut-hooks";
 import { useStore } from "../store";
 import { tourElClassname } from "../tours";
-import { createDataSamplesPageUrl } from "../urls";
+import {
+  createDataSamplesPageUrl,
+  TestingModelPageHistoryState,
+} from "../urls";
 import { ButtonWithLoading } from "../components/ButtonWithLoading";
 
 const TestingModelPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const editButtonRef = useRef<HTMLButtonElement>(null);
   const model = useStore((s) => s.model);
   const startPredicting = useStore((s) => s.startPredicting);
   const stopPredicting = useStore((s) => s.stopPredicting);
@@ -90,19 +95,22 @@ const TestingModelPage = () => {
     (s) => s.isIncompatibleEditorDeviceDialogOpen
   );
   const closeDialog = useStore((s) => s.closeDialog);
-  const maybeOpenEditor = useCallback(async () => {
-    // Open editor if device is not a V1, otherwise show warning dialog.
-    if (getDataCollectionBoardVersion() === "V1") {
-      return incompatibleEditorDeviceDialogOnOpen();
-    }
-    setEditorLoading(true);
-    await openEditor();
-    setEditorLoading(false);
-  }, [
-    getDataCollectionBoardVersion,
-    incompatibleEditorDeviceDialogOnOpen,
-    openEditor,
-  ]);
+  const maybeOpenEditor = useCallback(
+    async (viaKeyboard?: boolean) => {
+      // Open editor if device is not a V1, otherwise show warning dialog.
+      if (getDataCollectionBoardVersion() === "V1") {
+        return incompatibleEditorDeviceDialogOnOpen();
+      }
+      setEditorLoading(true);
+      await openEditor(viaKeyboard);
+      setEditorLoading(false);
+    },
+    [
+      getDataCollectionBoardVersion,
+      incompatibleEditorDeviceDialogOnOpen,
+      openEditor,
+    ]
+  );
   const [editorLoading, setEditorLoading] = useState(false);
   // Read-only in Campus: the room's MakeCode programs are its owner's.
   const readonly = useIsReadonly();
@@ -112,7 +120,15 @@ const TestingModelPage = () => {
     closeDialog();
     setEditorLoading(false);
   }, [closeDialog, openEditor]);
-  useShortcut(keyboardShortcuts.editInMakeCode, maybeOpenEditor);
+  useShortcut(keyboardShortcuts.editInMakeCode, () => maybeOpenEditor(true));
+  useEffect(() => {
+    const state = location.state as TestingModelPageHistoryState | null;
+    if (state?.fromEditor) {
+      editButtonRef.current?.focus({ focusVisible: !!state.focusVisible });
+      // So that reloading the page does not focus the button again.
+      navigate(location.pathname, { replace: true });
+    }
+  }, [location.pathname, location.state, navigate]);
 
   return model ? (
     <DefaultPageLayout
@@ -159,8 +175,9 @@ const TestingModelPage = () => {
             <Menu>
               <ButtonGroup isAttached>
                 <ButtonWithLoading
+                  ref={editButtonRef}
                   variant="primary"
-                  onClick={maybeOpenEditor}
+                  onClick={() => maybeOpenEditor()}
                   className={tourElClassname.editInMakeCodeButton}
                   isLoading={
                     editorLoading && !isIncompatibleEditorDeviceDialogOpen

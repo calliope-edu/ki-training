@@ -13,7 +13,6 @@ import {
   Icon,
   VStack,
 } from "@chakra-ui/react";
-import { MakeCodeRenderBlocksProvider } from "@microbit/makecode-embed/react";
 import { useRef } from "react";
 import { RiArrowRightLine } from "react-icons/ri";
 import { useIntl } from "react-intl";
@@ -24,6 +23,7 @@ import { getMakeCodeLang } from "../settings";
 import { useSettings, useStore } from "../store";
 import ActionCertaintyCard from "./ActionCertaintyCard";
 import ActionNameCard, { ActionCardNameViewMode } from "./ActionNameCard";
+import BlocksRenderingProvider from "./BlocksRenderingProvider";
 import CodeViewCard from "./CodeViewCard";
 import CodeViewDefaultBlockCard from "./CodeViewDefaultBlockCard";
 import HeadingGrid from "./HeadingGrid";
@@ -61,7 +61,7 @@ const TestingModelTable = () => {
   const scrollableAreaRef = useRef<HTMLDivElement>(null);
   const intl = useIntl();
   return (
-    <MakeCodeRenderBlocksProvider key={makeCodeLang} lang={makeCodeLang}>
+    <BlocksRenderingProvider lang={makeCodeLang}>
       <HeadingGrid {...gridCommonProps} px={5} headings={headings} />
       <VStack
         px={5}
@@ -134,7 +134,7 @@ const TestingModelTable = () => {
           )}
         </HStack>
       </VStack>
-    </MakeCodeRenderBlocksProvider>
+    </BlocksRenderingProvider>
   );
 };
 

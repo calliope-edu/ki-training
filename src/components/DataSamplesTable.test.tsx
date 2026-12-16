@@ -4,7 +4,13 @@
  * SPDX-License-Identifier: MIT
  */
 import { ChakraProvider } from "@chakra-ui/react";
-import { act, cleanup, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { IntlProvider } from "react-intl";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -70,14 +76,14 @@ const recordingOptions = (): unknown => {
 
 const oneSample = { recordingsToCapture: 1, continuousRecording: false };
 
-const renderTable = () =>
+const renderTable = (setSelectedActionIdx: (idx: number) => void = () => {}) =>
   render(
     <IntlProvider locale="en" onError={() => {}}>
       <ChakraProvider>
         <MemoryRouter>
           <DataSamplesTable
             selectedActionIdx={0}
-            setSelectedActionIdx={() => {}}
+            setSelectedActionIdx={setSelectedActionIdx}
           />
         </MemoryRouter>
       </ChakraProvider>
@@ -163,5 +169,44 @@ describe("DataSamplesTable button B", () => {
     renderTable();
     pressB();
     expect(recordingOptions()).toBeUndefined();
+  });
+});
+
+describe("DataSamplesTable up and down keys", () => {
+  const arrowDown = { key: "ArrowDown", code: "ArrowDown" };
+
+  beforeEach(() => {
+    useStore.getState().newSession();
+    useStore.getState().addNewAction();
+    useStore.getState().addNewAction();
+    // Both may have been made in the same millisecond, their ID.
+    useStore.setState((s) => ({
+      actions: s.actions.map((a, idx) => ({ ...a, ID: idx })),
+    }));
+  });
+
+  afterEach(cleanup);
+
+  it("move between the actions, only from within the table", () => {
+    const select = vi.fn();
+    renderTable(select);
+    // Not prevented, so it still scrolls the page.
+    expect(fireEvent.keyDown(document.body, arrowDown)).toBe(true);
+    expect(select).not.toHaveBeenCalled();
+
+    const inTable = screen.getAllByText("Record 10")[0];
+    expect(fireEvent.keyDown(inTable, arrowDown)).toBe(false);
+    expect(select).toHaveBeenCalledWith(1);
+  });
+
+  it("leave the keys to a menu button in the table", () => {
+    const select = vi.fn();
+    renderTable(select);
+    const menuButton = screen.getAllByText("Record 10")[0];
+    const stop = (e: Event) => e.stopPropagation();
+    // As React does for a handler that stops the event.
+    menuButton.parentElement!.addEventListener("keydown", stop);
+    fireEvent.keyDown(menuButton, arrowDown);
+    expect(select).not.toHaveBeenCalled();
   });
 });

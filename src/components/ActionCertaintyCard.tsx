@@ -108,6 +108,12 @@ const ActionCertaintyCard = ({
               },
             }}
             value={sliderValue}
+            getAriaValueText={(value) =>
+              intl.formatNumber(value / 100, { style: "percent" })
+            }
+            isDisabled={disabled}
+            // The faded card shows it already.
+            _disabled={{ opacity: 1 }}
             w={`${barWidth}px`}
           >
             <SliderMark
@@ -126,10 +132,10 @@ const ActionCertaintyCard = ({
             >
               {sliderValue.toFixed(0)}%
             </SliderMark>
-            <SliderTrack h="8px" rounded="full">
+            <SliderTrack h="8px" rounded="full" _disabled={{ bg: "gray.200" }}>
               <SliderFilledTrack bg="gray.600" />
             </SliderTrack>
-            <SliderThumb bg="gray.600" />
+            <SliderThumb bg="gray.600" _disabled={{ bg: "gray.600" }} />
           </Slider>
         </VStack>
       </CardBody>

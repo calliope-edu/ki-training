@@ -7,7 +7,6 @@ import {
   Button,
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -21,6 +20,7 @@ import { ConnectionStatus } from "../connect-status-hooks";
 import { useConnectionStage } from "../connection-stage-hooks";
 import { ConnectOptions } from "../store";
 import { ButtonWithLoading } from "./ButtonWithLoading";
+import ModalCloseButton from "./ModalCloseButton";
 
 interface ConnectFirstDialogProps
   extends Omit<ComponentProps<typeof Modal>, "children"> {

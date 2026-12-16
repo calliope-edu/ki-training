@@ -36,6 +36,7 @@ import {
   createCodePageUrl,
   createDataSamplesPageUrl,
   createTestingModelPageUrl,
+  TestingModelPageHistoryState,
 } from "../urls";
 import { getTotalNumSamples } from "../utils/actions";
 import {
@@ -54,7 +55,11 @@ export type LoadType = "drop-load" | "file-upload";
 
 interface ProjectContext {
   browserNavigationToEditor(): Promise<boolean>;
-  openEditor(): Promise<void>;
+  /**
+   * `viaKeyboard` tells whether it was opened by keyboard, where the focused
+   * element does not show it (a keyboard shortcut).
+   */
+  openEditor(viaKeyboard?: boolean): Promise<void>;
   project: MakeCodeProject;
   projectEdited: boolean;
   resetProject: () => void;
@@ -275,33 +280,44 @@ export const ProjectProvider = ({
       editorTimedOut,
     ]
   );
-  const openEditor = useCallback(async () => {
-    logging.event({
-      type: "edit-in-makecode",
-    });
-    if (isCampusRoomMode()) {
-      // Campus opens the room's MakeCode program for this KI-Training.
-      await editInMakeCodeProgram();
-      return;
-    }
-    try {
-      setProjectEdited();
-      await doAfterEditorUpdate(() => {
-        navigate(createCodePageUrl());
-        return Promise.resolve();
+  // Whether the way back from MakeCode is taken by mouse or keyboard cannot be
+  // told, as its button is in the iframe. So the way there decides whether
+  // "Edit in MakeCode" shows its focus ring again.
+  const openedViaKeyboardRef = useRef(false);
+  const openEditor = useCallback(
+    async (viaKeyboard?: boolean) => {
+      openedViaKeyboardRef.current =
+        viaKeyboard ??
+        document.activeElement?.matches(":focus-visible") ??
+        false;
+      logging.event({
+        type: "edit-in-makecode",
       });
-    } catch (e) {
-      if (e instanceof CodeEditorError) {
-        openEditorTimedOutDialog();
+      if (isCampusRoomMode()) {
+        // Campus opens the room's MakeCode program for this KI-Training.
+        await editInMakeCodeProgram();
+        return;
       }
-    }
-  }, [
-    doAfterEditorUpdate,
-    logging,
-    navigate,
-    openEditorTimedOutDialog,
-    setProjectEdited,
-  ]);
+      try {
+        setProjectEdited();
+        await doAfterEditorUpdate(() => {
+          navigate(createCodePageUrl());
+          return Promise.resolve();
+        });
+      } catch (e) {
+        if (e instanceof CodeEditorError) {
+          openEditorTimedOutDialog();
+        }
+      }
+    },
+    [
+      doAfterEditorUpdate,
+      logging,
+      navigate,
+      openEditorTimedOutDialog,
+      setProjectEdited,
+    ]
+  );
   const browserNavigationToEditor = useCallback(async () => {
     try {
       setProjectEdited();
@@ -460,7 +476,11 @@ export const ProjectProvider = ({
   );
 
   const onBack = useCallback(() => {
-    navigate(createTestingModelPageUrl());
+    const state: TestingModelPageHistoryState = {
+      fromEditor: true,
+      focusVisible: openedViaKeyboardRef.current,
+    };
+    navigate(createTestingModelPageUrl(), { state });
   }, [navigate]);
   const onSave = saveHex;
   const downloadActions = useDownloadActions();

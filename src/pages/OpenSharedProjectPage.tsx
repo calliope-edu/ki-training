@@ -15,10 +15,7 @@ import {
   VisuallyHidden,
   VStack,
 } from "@chakra-ui/react";
-import {
-  MakeCodeBlocksRendering,
-  MakeCodeRenderBlocksProvider,
-} from "@microbit/makecode-embed";
+import { MakeCodeBlocksRendering } from "@microbit/makecode-embed/react";
 import {
   BlockLayout,
   Header,
@@ -31,6 +28,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { useNavigate, useParams } from "react-router";
 import { ButtonWithLoading } from "../components/ButtonWithLoading";
 import DataSamplesTableRow from "../components/DataSamplesTableRow";
+import BlocksRenderingProvider from "../components/BlocksRenderingProvider";
 import DefaultPageLayout, {
   HomeMenuItem,
   HomeToolbarItem,
@@ -321,7 +319,7 @@ const MakeCodePreview = ({ project }: MakeCodePreviewProps) => {
       <Text>
         <FormattedMessage id="open-shared-project-blocks-preview-description" />
       </Text>
-      <MakeCodeRenderBlocksProvider key={makeCodeLang} lang={makeCodeLang}>
+      <BlocksRenderingProvider lang={makeCodeLang}>
         <Box
           {...previewFrameOuter}
           sx={{
@@ -342,7 +340,7 @@ const MakeCodePreview = ({ project }: MakeCodePreviewProps) => {
             }
           />
         </Box>
-      </MakeCodeRenderBlocksProvider>
+      </BlocksRenderingProvider>
     </>
   );
 };

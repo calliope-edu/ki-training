@@ -9,7 +9,6 @@ import {
   Heading,
   Modal,
   ModalBody,
-  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalHeader,
@@ -22,6 +21,7 @@ import { FormattedMessage } from "react-intl";
 import { useSettings } from "../store";
 import { ChangeEvent, useCallback } from "react";
 import { useDeployment } from "../deployment";
+import ModalCloseButton from "./ModalCloseButton";
 
 interface SaveHelpDialogProps {
   isOpen: boolean;

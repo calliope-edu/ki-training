@@ -10,16 +10,11 @@ import {
   ModalFooter,
   ModalOverlay,
 } from "@chakra-ui/modal";
-import {
-  Button,
-  HStack,
-  ModalCloseButton,
-  ModalHeader,
-  VStack,
-} from "@chakra-ui/react";
+import { Button, HStack, ModalHeader, VStack } from "@chakra-ui/react";
 import { ReactNode } from "react";
 import { FormattedMessage } from "react-intl";
 import TextWrap from "./TextWrap";
+import ModalCloseButton from "./ModalCloseButton";
 
 export interface ConnectContainerDialogProps {
   isOpen: boolean;

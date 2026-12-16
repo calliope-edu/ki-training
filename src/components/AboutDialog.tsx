@@ -18,7 +18,6 @@ import {
   Icon,
   Image,
   Link,
-  ModalCloseButton,
   SimpleGrid,
   Table,
   TableCaption,
@@ -36,6 +35,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { useDeployment } from "../deployment";
 import aarhusLogo from "../images/aulogo_uk_var2_blue.png";
 import microbitHeartImage from "../images/microbit-heart.png";
+import ModalCloseButton from "./ModalCloseButton";
 
 interface AboutDialogProps {
   isOpen: boolean;

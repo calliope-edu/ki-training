@@ -122,10 +122,10 @@ const RadioCard = ({ id, imgSrc, isSelected, ...props }: RadioCardProps) => {
         cursor="pointer"
         borderWidth="5px"
         borderRadius="md"
-        borderColor="gray.500"
+        borderColor="gray.600"
         _checked={{
           borderWidth: "5px",
-          borderColor: "brand.600",
+          borderColor: "brand2.500",
         }}
         _focus={{
           boxShadow: "outline",
@@ -134,9 +134,9 @@ const RadioCard = ({ id, imgSrc, isSelected, ...props }: RadioCardProps) => {
       >
         <HStack justifyContent="right" mb={-7} mt={-1} mr={-1}>
           {isSelected ? (
-            <Icon as={RiCheckboxFill} boxSize={6} color="brand.600" />
+            <Icon as={RiCheckboxFill} boxSize={6} color="brand2.500" />
           ) : (
-            <Icon as={RiCheckboxBlankLine} boxSize={6} color="gray.500" />
+            <Icon as={RiCheckboxBlankLine} boxSize={6} color="gray.600" />
           )}
         </HStack>
         <VStack>
