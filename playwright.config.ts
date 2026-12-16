@@ -10,10 +10,16 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "./src/e2e",
+  globalSetup: "./src/e2e/global-setup.ts",
+  // Training a model and loading MakeCode take their time, the more so with
+  // several tests running side by side.
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // More than four slow each other down, as each test loads MakeCode.
+  workers: process.env.CI ? 1 : 4,
   reporter: "html",
   use: {
     trace: "on-first-retry",
@@ -37,6 +43,8 @@ export default defineConfig({
           url: "http://localhost:5173/",
         }),
     reuseExistingServer: !process.env.CI,
+    // Right after an install the first start can take more than a minute.
+    timeout: 240_000,
     stdout: "pipe",
     ignoreHTTPSErrors: true,
   },

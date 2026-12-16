@@ -9,13 +9,7 @@ import {
   type Locator,
   type Page,
 } from "@playwright/test";
-import path from "path";
-import { fileURLToPath } from "url";
-import { Navbar } from "./shared";
-
-/** `filePath` starts from `src`. */
-const getAbsoluteFilePath = (filePath: string) =>
-  path.join(path.dirname(fileURLToPath(import.meta.url)), "../..", filePath);
+import { getAbsoluteFilePath, Navbar } from "./shared";
 
 export class HomePage {
   public navbar: Navbar;

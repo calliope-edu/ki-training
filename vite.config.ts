@@ -132,22 +132,15 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
 
 const createServer = (mode: string): ServerOptions => {
   const commonEnv = loadEnv(mode, process.cwd(), "");
-  const options = {
+  return {
     port: 5173,
-    proxy: {
-      "/microbit-org-proxy/": {
-        target: "https://calliope.cc/",
-        changeOrigin: true,
-        rewrite: (path: string) => path.replace(/^\/microbit-org-proxy/, ""),
-      },
-    },
+    proxy: commonEnv.API_PROXY
+      ? {
+          "/api/v1": {
+            target: commonEnv.API_PROXY,
+            changeOrigin: true,
+          },
+        }
+      : undefined,
   };
-
-  if (commonEnv.API_PROXY) {
-    options.proxy["/api/v1"] = {
-      target: commonEnv.API_PROXY,
-      changeOrigin: true,
-    };
-  }
-  return options;
 };

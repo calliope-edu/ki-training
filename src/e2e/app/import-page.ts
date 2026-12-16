@@ -14,12 +14,8 @@ export class ImportPage {
     this.nameInputField = page.getByRole("textbox", { name: "Name" });
   }
 
-  async gotoSimpleAIExerciseTimer() {
-    // The import process relies on the e2e flag in this query string
-    // for the proxy to be used.
-    const query =
-      "flag=e2e&id=simple-ai-exercise-timer&project=Project%3A%20Simple%20AI%20exercise%20timer&name=Simple%20AI%20exercise%20timer&editors=makecode";
-    return this.page.goto(`${this.url}import?${query}`);
+  async goto(name: string) {
+    return this.page.goto(`${this.url}import?name=${encodeURIComponent(name)}`);
   }
 
   expectName(expected: string) {
@@ -28,9 +24,7 @@ export class ImportPage {
 
   async startSession() {
     // Might still be loading.
-    await expect(this.startSessionBtn).toBeEnabled({
-      timeout: 5_000,
-    });
+    await expect(this.startSessionBtn).toBeEnabled();
     await this.startSessionBtn.click();
   }
 

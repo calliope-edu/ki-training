@@ -4,6 +4,12 @@
  * SPDX-License-Identifier: MIT
  */
 import type { Locator, Page } from "@playwright/test";
+import path from "path";
+import { fileURLToPath } from "url";
+
+/** `filePath` starts from `src`. */
+export const getAbsoluteFilePath = (filePath: string) =>
+  path.join(path.dirname(fileURLToPath(import.meta.url)), "../..", filePath);
 
 export class Navbar {
   private saveButton: Locator;

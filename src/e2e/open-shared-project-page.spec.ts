@@ -3,6 +3,7 @@
  *
  * SPDX-License-Identifier: MIT
  */
+import { sharedProject } from "./app/open-shared-project-page";
 import { test } from "./fixtures";
 
 test.describe("import shared page", () => {
@@ -14,20 +15,22 @@ test.describe("import shared page", () => {
     dataSamplesPage,
     openSharedProjectPage,
   }) => {
-    await openSharedProjectPage.goto("_fDpWJaY67cgR");
+    const releaseProject = await openSharedProjectPage.mockProject(
+      sharedProject
+    );
+    await openSharedProjectPage.goto("_shared");
     await openSharedProjectPage
       .expectMain()
       .toHaveAttribute("aria-busy", "true");
+    releaseProject();
     // loading header
     await openSharedProjectPage.expectMain().not.toHaveAttribute("aria-busy");
 
     await openSharedProjectPage.expectTitle().toBeVisible();
     await openSharedProjectPage.expectOpenProjectBtn().toBeEnabled();
-    await openSharedProjectPage.expectName().toHaveValue("loop and wave");
-    await openSharedProjectPage.expectAction("loop").toBeVisible();
-    await openSharedProjectPage.expectAction("wave").toBeVisible();
-    await openSharedProjectPage.expectAction("idle").toBeVisible();
-    await openSharedProjectPage.expectAction("fist").toBeVisible();
+    await openSharedProjectPage.expectName().toHaveValue("Jump or not");
+    await openSharedProjectPage.expectAction("active").toBeVisible();
+    await openSharedProjectPage.expectAction("inactive").toBeVisible();
     await openSharedProjectPage.expectMakecodePreview().toBeVisible();
 
     await openSharedProjectPage.expectErrorMessage().not.toBeVisible();
@@ -36,13 +39,16 @@ test.describe("import shared page", () => {
     await openSharedProjectPage.clickOpenProjectBtn();
     // importing the loaded project
     await dataSamplesPage.expectOnPage();
+    await dataSamplesPage.expectActions(["active", "inactive"]);
   });
 
   test("error", async ({ openSharedProjectPage }) => {
+    const releaseProject = await openSharedProjectPage.mockProject();
     await openSharedProjectPage.goto("_aBadSh0rt1d");
     await openSharedProjectPage
       .expectMain()
       .toHaveAttribute("aria-busy", "true");
+    releaseProject();
     // loading...
     await openSharedProjectPage.expectMain().not.toHaveAttribute("aria-busy");
 

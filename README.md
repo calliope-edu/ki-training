@@ -94,6 +94,24 @@ Use the eslint plugin for your editor and consider also running `pnpm exec tsc -
 Launches the [test runner](https://vitest.dev/) in interactive mode (unless the `CI` environment variable is defined).
 See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
+### `pnpm test:e2e:headless`
+
+Runs the end-to-end tests (`src/e2e`, [Playwright](https://playwright.dev/))
+in Chromium. Install the browser first, once per Playwright version:
+
+```bash
+pnpm exec playwright install chromium
+```
+
+The tests start the app themselves with `vite dev` on port 5173. If something
+already answers on that port, they test that instead, so stop any other app
+there first. They need an internet connection, as MakeCode comes from
+makecode.calliope.cc.
+
+`pnpm test:e2e` runs them in a visible browser window. Add a file name or
+`-g "part of the test name"` to run only some of them, and open the report of
+the last run with `pnpm exec playwright show-report`.
+
 ### `pnpm build`
 
 Builds the app for production to the `dist` folder.\

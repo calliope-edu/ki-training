@@ -15,6 +15,8 @@ test.describe("test model page", () => {
   });
 
   test("edit in makecode", async ({ dataSamplesPage, testModelPage }) => {
+    // Loads the MakeCode editor from makecode.calliope.cc.
+    test.slow();
     const trainModelDialog = await dataSamplesPage.trainModel();
     await trainModelDialog.train();
     const makecodeEditor = await testModelPage.editInMakeCode();
