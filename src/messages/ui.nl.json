@@ -889,6 +889,32 @@
       "value": "Weet je zeker dat je alle data samples wil verwijderen?"
     }
   ],
+  "delete-project-action": [
+    {
+      "type": 0,
+      "value": "Verwijderen"
+    }
+  ],
+  "delete-project-confirm-heading": [
+    {
+      "type": 0,
+      "value": "Project verwijderen"
+    }
+  ],
+  "delete-project-confirm-text": [
+    {
+      "type": 0,
+      "value": "Weet je zeker dat je het project \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\" wilt verwijderen? Dit kan niet ongedaan worden gemaakt."
+    }
+  ],
   "delete-recording-aria": [
     {
       "type": 0,
@@ -1285,12 +1311,6 @@
       "value": "Firmware update vereist"
     }
   ],
-  "get-started-action": [
-    {
-      "type": 0,
-      "value": "Hoe te beginnen"
-    }
-  ],
   "go-action": [
     {
       "type": 0,
@@ -1405,74 +1425,10 @@
       "value": "grafiek toont x, y, z grafieklijnen die de Calliope mini versnellingsmetergegevens weergeven"
     }
   ],
-  "homepage-alt-hands": [
-    {
-      "type": 0,
-      "value": "klappende handen"
-    }
-  ],
   "homepage-description": [
     {
       "type": 0,
       "value": "Train een machine learning model op je eigen bewegingsgegevens en voer het uit op je Calliope mini."
-    }
-  ],
-  "homepage-how-it-works": [
-    {
-      "type": 0,
-      "value": "Zo ziet een neuraal netwerk eruit"
-    }
-  ],
-  "homepage-how-it-works-paragraph": [
-    {
-      "type": 0,
-      "value": "Bekijk de video om te beginnen. Lees meer in de "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "gebruikershandleiding"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "."
-    }
-  ],
-  "homepage-projects": [
-    {
-      "type": 0,
-      "value": "Projecten"
-    }
-  ],
-  "homepage-projects-more": [
-    {
-      "type": 0,
-      "value": "Ontdek meer "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "inhoud en bronnen over Calliope mini en AI"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "."
-    }
-  ],
-  "homepage-step-by-step": [
-    {
-      "type": 0,
-      "value": "Stap voor stap"
     }
   ],
   "homepage-subtitle": [
@@ -1485,12 +1441,6 @@
     {
       "type": 0,
       "value": "KI-Training"
-    }
-  ],
-  "homepage-video-alt": [
-    {
-      "type": 0,
-      "value": "Introductievideo"
     }
   ],
   "import-data-samples-action": [
@@ -2005,6 +1955,12 @@
       "value": "De naam wordt gebruikt wanneer je een hex-bestand opslaat."
     }
   ],
+  "new-project-action": [
+    {
+      "type": 0,
+      "value": "Nieuw project"
+    }
+  ],
   "new-session-setup-description": [
     {
       "type": 0,
@@ -2029,100 +1985,6 @@
     {
       "type": 0,
       "value": "Nieuwe sessie-instellingen"
-    }
-  ],
-  "newpage-continue-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Gebruik een hex-bestand of data samples die je op je computer hebt opgeslagen om door te gaan met een sessie."
-    }
-  ],
-  "newpage-continue-session-title": [
-    {
-      "type": 0,
-      "value": "Doorgaan met opgeslagen sessie"
-    }
-  ],
-  "newpage-last-session-date": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Datum:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "date"
-    }
-  ],
-  "newpage-last-session-name": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Naam:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "newpage-last-session-none": [
-    {
-      "type": 0,
-      "value": "Geen sessie gevonden"
-    }
-  ],
-  "newpage-last-session-title": [
-    {
-      "type": 0,
-      "value": "Laatste sessie openen"
-    }
-  ],
-  "newpage-new-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Verbind je Calliope mini en verzamel bewegingsgegevens om een machine learning model te bouwen."
-    }
-  ],
-  "newpage-new-session-title": [
-    {
-      "type": 0,
-      "value": "Nieuwe sessie"
-    }
-  ],
-  "newpage-section-one-title": [
-    {
-      "type": 0,
-      "value": "Ga verder waar u was gebleven"
-    }
-  ],
-  "newpage-section-two-title": [
-    {
-      "type": 0,
-      "value": "Begin iets nieuws"
-    }
-  ],
-  "newpage-title": [
-    {
-      "type": 0,
-      "value": "Nieuwe sessie"
     }
   ],
   "next-action": [
@@ -2168,7 +2030,7 @@
   "open-file-action": [
     {
       "type": 0,
-      "value": "Open…"
+      "value": "Bestand openen"
     }
   ],
   "open-file-dropped": [
@@ -2271,10 +2133,74 @@
       "value": "Project geladen"
     }
   ],
+  "project-menu-aria": [
+    {
+      "type": 0,
+      "value": "Menu voor project \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\""
+    }
+  ],
   "project-name-not-empty": [
     {
       "type": 0,
       "value": "De projectnaam kan niet leeg zijn"
+    }
+  ],
+  "project-num-actions": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " actie"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " acties"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "project-open-error": [
+    {
+      "type": 0,
+      "value": "Het project kon niet worden geopend."
+    }
+  ],
+  "projects-not-saved-description": [
+    {
+      "type": 0,
+      "value": "Een nieuw of geopend project vervangt het huidige. Sla het huidige project eerst op als bestand als je het wilt bewaren."
+    }
+  ],
+  "projects-not-saved-title": [
+    {
+      "type": 0,
+      "value": "Je projecten kunnen niet in deze browser worden opgeslagen"
     }
   ],
   "radio-link-microbit": [
@@ -2287,6 +2213,12 @@
     {
       "type": 0,
       "value": "diagram dat de radio link Calliope mini toont die wordt verbonden met een computer"
+    }
+  ],
+  "recent-projects-title": [
+    {
+      "type": 0,
+      "value": "Recente projecten"
     }
   ],
   "recognition-point-label": [
@@ -2557,6 +2489,18 @@
       "value": "Herladen"
     }
   ],
+  "rename-project-action": [
+    {
+      "type": 0,
+      "value": "Naam wijzigen"
+    }
+  ],
+  "rename-project-title": [
+    {
+      "type": 0,
+      "value": "Projectnaam wijzigen"
+    }
+  ],
   "reset-to-default-action": [
     {
       "type": 0,
@@ -2687,6 +2631,26 @@
     {
       "type": 0,
       "value": "Instellingen acties menu"
+    }
+  ],
+  "show-all-projects-action": [
+    {
+      "type": 0,
+      "value": "Alles tonen ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "show-fewer-projects-action": [
+    {
+      "type": 0,
+      "value": "Minder tonen"
     }
   ],
   "show-graphs-checkbox-label-text": [

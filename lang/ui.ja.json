@@ -527,6 +527,18 @@
     "defaultMessage": "すべてのデータサンプルを削除してもよろしいですか？",
     "description": "Confirmation dialog text"
   },
+  "delete-project-action": {
+    "defaultMessage": "削除",
+    "description": "Menu item and button to delete a project"
+  },
+  "delete-project-confirm-heading": {
+    "defaultMessage": "プロジェクトを削除",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-project-confirm-text": {
+    "defaultMessage": "プロジェクト「{name}」を削除してもよろしいですか？この操作は元に戻せません。",
+    "description": "Confirmation dialog text"
+  },
   "delete-recording-aria": {
     "defaultMessage": "アクション \"{action}\" の {numSamples} 個の記録 {sample} を削除",
     "description": "Aria label for data sample delete action"
@@ -755,10 +767,6 @@
     "defaultMessage": "ファームウェアの更新が必要です",
     "description": "Connection error dialog"
   },
-  "get-started-action": {
-    "defaultMessage": "はじめよう",
-    "description": "Get started action"
-  },
   "go-action": {
     "defaultMessage": "実行",
     "description": "Go action"
@@ -835,33 +843,9 @@
     "defaultMessage": "Calliope miniの加速度センサーデータを表すx, y, zのグラフ線を示すグラフ",
     "description": "Alt text for image in homepage"
   },
-  "homepage-alt-hands": {
-    "defaultMessage": "拍手",
-    "description": "Alt text for image in homepage"
-  },
   "homepage-description": {
     "defaultMessage": "自分の動作データで機械学習モデルをトレーニングし、Calliope miniで実行します。",
     "description": "Home page description"
-  },
-  "homepage-how-it-works": {
-    "defaultMessage": "これがニューラルネットワークの構造です",
-    "description": "Home page section heading"
-  },
-  "homepage-how-it-works-paragraph": {
-    "defaultMessage": "ビデオを見て、始めましょう。 <link>利用者ガイド</link>で詳細をご覧ください。",
-    "description": "Home page content under the video"
-  },
-  "homepage-projects": {
-    "defaultMessage": "サンプルプロジェクト",
-    "description": "Home page section heading"
-  },
-  "homepage-projects-more": {
-    "defaultMessage": "<link>Calliope miniとAIに関するコンテンツとリソース</link>を探る。",
-    "description": "Link back to AI landing page"
-  },
-  "homepage-step-by-step": {
-    "defaultMessage": "セットアップ手順",
-    "description": "Home page section heading"
   },
   "homepage-subtitle": {
     "defaultMessage": "動作と機械学習を使ってCalliope miniでAIを作ります。",
@@ -870,10 +854,6 @@
   "homepage-title": {
     "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
-  },
-  "homepage-video-alt": {
-    "defaultMessage": "紹介動画",
-    "description": "Home page video alt text"
   },
   "import-data-samples-action": {
     "defaultMessage": "データサンプルをインポート",
@@ -1183,6 +1163,10 @@
     "defaultMessage": "この名前は hex ファイルを保存するときに使用されます。",
     "description": "Text under project name field"
   },
+  "new-project-action": {
+    "defaultMessage": "新しいプロジェクト",
+    "description": "Start page button that opens a new project"
+  },
   "new-session-setup-description": {
     "defaultMessage": "新しいセッションを開始すると、既存のセッションを上書きすることになります。<link>既存のセッションを保存</link>することもできますよ。",
     "description": "New session setup description"
@@ -1190,50 +1174,6 @@
   "new-session-setup-title": {
     "defaultMessage": "新しいセッションの設定",
     "description": "New session setup title"
-  },
-  "newpage-continue-session-subtitle": {
-    "defaultMessage": "セッションを続行するには、コンピュータに保存したhexファイルまたはデータサンプルファイルを使います。",
-    "description": "Continue session subtitle"
-  },
-  "newpage-continue-session-title": {
-    "defaultMessage": "保存したセッションを続ける",
-    "description": "Continue session title"
-  },
-  "newpage-last-session-date": {
-    "defaultMessage": "<strong>日付:</strong> {date}",
-    "description": "Last session date label"
-  },
-  "newpage-last-session-name": {
-    "defaultMessage": "<strong>名前:</strong> {name}",
-    "description": "Last session name label"
-  },
-  "newpage-last-session-none": {
-    "defaultMessage": "セッションが見つかりませんでした",
-    "description": "Last session not found text"
-  },
-  "newpage-last-session-title": {
-    "defaultMessage": "最後のセッションを開く",
-    "description": "Open last session title"
-  },
-  "newpage-new-session-subtitle": {
-    "defaultMessage": "Calliope miniに接続し、動作データを収集して機械学習モデルを構築します。",
-    "description": "Start new session subtitle"
-  },
-  "newpage-new-session-title": {
-    "defaultMessage": "新規セッション",
-    "description": "Start new session title"
-  },
-  "newpage-section-one-title": {
-    "defaultMessage": "前に終了したところから再開する",
-    "description": "Homepage section one title"
-  },
-  "newpage-section-two-title": {
-    "defaultMessage": "新しく始める",
-    "description": "Homepage section two title"
-  },
-  "newpage-title": {
-    "defaultMessage": "新規セッション",
-    "description": "New page title"
   },
   "next-action": {
     "defaultMessage": "次",
@@ -1260,8 +1200,8 @@
     "description": "Page not found page title"
   },
   "open-file-action": {
-    "defaultMessage": "開く…",
-    "description": "Open file button text"
+    "defaultMessage": "ファイルを開く",
+    "description": "Start page button that opens a project from a file on the computer"
   },
   "open-file-dropped": {
     "defaultMessage": "ドロップ時にファイルを開く",
@@ -1315,9 +1255,29 @@
     "defaultMessage": "プロジェクトが読み込まれました",
     "description": "Toast when a new project is loaded"
   },
+  "project-menu-aria": {
+    "defaultMessage": "プロジェクト「{name}」のメニュー",
+    "description": "Aria label for the menu of a project in the list"
+  },
   "project-name-not-empty": {
     "defaultMessage": "プロジェクト名は空にできません",
     "description": "Validation message for project name"
+  },
+  "project-num-actions": {
+    "defaultMessage": "{count, plural, other {# 個のアクション}}",
+    "description": "Number of actions (movements) in a project, in the list of projects. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "project-open-error": {
+    "defaultMessage": "プロジェクトを開けませんでした。",
+    "description": "Message when a project of the list could not be opened"
+  },
+  "projects-not-saved-description": {
+    "defaultMessage": "新しいプロジェクトや開いたプロジェクトは、現在のプロジェクトを置き換えます。残しておきたい場合は、先に現在のプロジェクトをファイルとして保存してください。",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
+  },
+  "projects-not-saved-title": {
+    "defaultMessage": "このブラウザにはプロジェクトを保存できません",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
   },
   "radio-link-microbit": {
     "defaultMessage": "無線リンク用Calliope mini",
@@ -1326,6 +1286,10 @@
   "radio-link-microbit-label": {
     "defaultMessage": "無線リンク用Calliope miniがPCに接続しているところを示す図",
     "description": "Aria label for radio link image"
+  },
+  "recent-projects-title": {
+    "defaultMessage": "最近のプロジェクト",
+    "description": "Heading of the list of projects on the start page"
   },
   "recognition-point-label": {
     "defaultMessage": "認識ポイント:",
@@ -1447,6 +1411,14 @@
     "defaultMessage": "再読み込み",
     "description": "Reload button text"
   },
+  "rename-project-action": {
+    "defaultMessage": "名前を変更",
+    "description": "Menu item and button to rename a project"
+  },
+  "rename-project-title": {
+    "defaultMessage": "プロジェクト名を変更",
+    "description": "Heading of the dialog to rename a project"
+  },
   "reset-to-default-action": {
     "defaultMessage": "初期ブロックにリセット",
     "description": "Reset to default blocks button text"
@@ -1518,6 +1490,14 @@
   "settings-menu-action": {
     "defaultMessage": "設定アクションメニュー",
     "description": "Label for settings actions menu button"
+  },
+  "show-all-projects-action": {
+    "defaultMessage": "すべて表示 ({count})",
+    "description": "Button that shows all projects in the list instead of the latest few"
+  },
+  "show-fewer-projects-action": {
+    "defaultMessage": "表示を減らす",
+    "description": "Button that shows only the latest few projects in the list again"
   },
   "show-graphs-checkbox-label-text": {
     "defaultMessage": "グラフを表示",

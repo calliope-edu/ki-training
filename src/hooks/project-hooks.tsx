@@ -31,6 +31,7 @@ import {
   SaveStep,
 } from "../model";
 import { untitledProjectName as untitled } from "../project-name";
+import { saveOpenProject, startNewProject } from "../projects";
 import { useStore } from "../store";
 import {
   createCodePageUrl,
@@ -47,6 +48,21 @@ import {
 import { useDownloadActions } from "./download-hooks";
 
 class CodeEditorError extends Error {}
+
+/** Whether the page shows the open project, rather than offering others. */
+const isProjectPage = (pathname: string): boolean =>
+  [
+    createDataSamplesPageUrl(),
+    createTestingModelPageUrl(),
+    createCodePageUrl(),
+  ].includes(pathname);
+
+/**
+ * The project name in the name of a data samples file (see downloadDataset in
+ * src/store.ts), if it is one the browser has not renamed beyond a counter.
+ */
+const projectNameFromDatasetFile = (filename: string): string | undefined =>
+  /^(.+)-data-samples(?: ?\(\d+\))?\.json$/i.exec(filename)?.[1];
 
 /**
  * Distinguishes the different ways to trigger the load action.
@@ -231,11 +247,15 @@ export const ProjectProvider = ({
             logging.log("[MakeCode] Importing project");
             await editorReadyPromise.promise;
             const project = getCurrentProject();
+            const { projectId } = useStore.getState();
             try {
               setEditorImportingState();
               await driverRef.current.importProject({ project });
               logging.log("[MakeCode] Project import succeeded");
-              projectFlushedToEditor();
+              if (projectId === useStore.getState().projectId) {
+                // Else another project was opened, which MakeCode needs yet.
+                projectFlushedToEditor();
+              }
               langChangeFlushedToEditor();
             } catch (e) {
               logging.log("[MakeCode] Project import failed");
@@ -351,6 +371,11 @@ export const ProjectProvider = ({
         const actionsString = await readFileAsText(file);
         const actions = JSON.parse(actionsString) as unknown;
         if (isDatasetUserFileFormat(actions)) {
+          // Within a project its data is replaced. Elsewhere, on the start
+          // page in particular, the file becomes a project of its own.
+          if (!isProjectPage(window.location.pathname)) {
+            await startNewProject(projectNameFromDatasetFile(file.name));
+          }
           loadDataset(actions);
           navigate(createDataSamplesPageUrl());
         } else {
@@ -368,6 +393,7 @@ export const ProjectProvider = ({
             openEditorTimedOutDialog();
             return;
           }
+          await saveOpenProject();
           // This triggers the code in editorChanged to update actions etc.
           setEditorLoadingFile();
           driverRef.current!.importFile({

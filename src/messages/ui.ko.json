@@ -881,6 +881,32 @@
       "value": "모든 데이터 샘플을 삭제하시겠습니까?"
     }
   ],
+  "delete-project-action": [
+    {
+      "type": 0,
+      "value": "삭제"
+    }
+  ],
+  "delete-project-confirm-heading": [
+    {
+      "type": 0,
+      "value": "프로젝트 삭제"
+    }
+  ],
+  "delete-project-confirm-text": [
+    {
+      "type": 0,
+      "value": "프로젝트 \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+    }
+  ],
   "delete-recording-aria": [
     {
       "type": 0,
@@ -1277,12 +1303,6 @@
       "value": "펌웨어 업데이트 필요"
     }
   ],
-  "get-started-action": [
-    {
-      "type": 0,
-      "value": "시작하기"
-    }
-  ],
   "go-action": [
     {
       "type": 0,
@@ -1397,74 +1417,10 @@
       "value": "Calliope mini 가속도계 데이터를 나타내는 x, y, z 그래프 선을 보여주는 그래프"
     }
   ],
-  "homepage-alt-hands": [
-    {
-      "type": 0,
-      "value": "박수 치는 손"
-    }
-  ],
   "homepage-description": [
     {
       "type": 0,
       "value": "사용자의 움직임 데이터로 기계 학습 모델을 훈련하여 Calliope mini에서 실행하세요."
-    }
-  ],
-  "homepage-how-it-works": [
-    {
-      "type": 0,
-      "value": "신경망은 이렇게 생겼습니다"
-    }
-  ],
-  "homepage-how-it-works-paragraph": [
-    {
-      "type": 0,
-      "value": "시작하려면 동영상을 시청하세요. "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "사용자 가이드"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "에서 자세히 알아보세요."
-    }
-  ],
-  "homepage-projects": [
-    {
-      "type": 0,
-      "value": "프로젝트"
-    }
-  ],
-  "homepage-projects-more": [
-    {
-      "type": 0,
-      "value": "더 많은 "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Calliope mini와 AI 콘텐츠와 리소스"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "를 살펴보세요."
-    }
-  ],
-  "homepage-step-by-step": [
-    {
-      "type": 0,
-      "value": "단계별"
     }
   ],
   "homepage-subtitle": [
@@ -1477,12 +1433,6 @@
     {
       "type": 0,
       "value": "KI-Training"
-    }
-  ],
-  "homepage-video-alt": [
-    {
-      "type": 0,
-      "value": "소개 동영상"
     }
   ],
   "import-data-samples-action": [
@@ -1993,6 +1943,12 @@
       "value": "hex 파일을 저장할 때 해당 이름을 사용합니다."
     }
   ],
+  "new-project-action": [
+    {
+      "type": 0,
+      "value": "새 프로젝트"
+    }
+  ],
   "new-session-setup-description": [
     {
       "type": 0,
@@ -2017,100 +1973,6 @@
     {
       "type": 0,
       "value": "새 세션 설정"
-    }
-  ],
-  "newpage-continue-session-subtitle": [
-    {
-      "type": 0,
-      "value": "컴퓨터에 저장한 데이터 샘플 파일 또는 hex 파일을 사용하여 세션을 계속 진행하세요."
-    }
-  ],
-  "newpage-continue-session-title": [
-    {
-      "type": 0,
-      "value": "저장된 세션 계속"
-    }
-  ],
-  "newpage-last-session-date": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "날짜:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "date"
-    }
-  ],
-  "newpage-last-session-name": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "이름:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "newpage-last-session-none": [
-    {
-      "type": 0,
-      "value": "세션을 찾을 수 없음"
-    }
-  ],
-  "newpage-last-session-title": [
-    {
-      "type": 0,
-      "value": "마지막 세션 열기"
-    }
-  ],
-  "newpage-new-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Calliope mini를 연결하고 움직임 데이터를 수집하여 기계 학습 모델을 구축하세요."
-    }
-  ],
-  "newpage-new-session-title": [
-    {
-      "type": 0,
-      "value": "새 세션"
-    }
-  ],
-  "newpage-section-one-title": [
-    {
-      "type": 0,
-      "value": "중단한 곳에서 다시 시작하기"
-    }
-  ],
-  "newpage-section-two-title": [
-    {
-      "type": 0,
-      "value": "새로 시작하기"
-    }
-  ],
-  "newpage-title": [
-    {
-      "type": 0,
-      "value": "새 세션"
     }
   ],
   "next-action": [
@@ -2156,7 +2018,7 @@
   "open-file-action": [
     {
       "type": 0,
-      "value": "열기…"
+      "value": "파일 열기"
     }
   ],
   "open-file-dropped": [
@@ -2259,10 +2121,67 @@
       "value": "프로젝트 불러오기 완료"
     }
   ],
+  "project-menu-aria": [
+    {
+      "type": 0,
+      "value": "프로젝트 \""
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "\" 메뉴"
+    }
+  ],
   "project-name-not-empty": [
     {
       "type": 0,
       "value": "프로젝트 이름을 입력해야 합니다"
+    }
+  ],
+  "project-num-actions": [
+    {
+      "offset": 0,
+      "options": {
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "행동 "
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "개"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "project-open-error": [
+    {
+      "type": 0,
+      "value": "프로젝트를 열 수 없습니다."
+    }
+  ],
+  "projects-not-saved-description": [
+    {
+      "type": 0,
+      "value": "새 프로젝트나 연 프로젝트가 현재 프로젝트를 대체합니다. 현재 프로젝트를 보관하려면 먼저 파일로 저장하세요."
+    }
+  ],
+  "projects-not-saved-title": [
+    {
+      "type": 0,
+      "value": "이 브라우저에는 프로젝트를 저장할 수 없습니다"
     }
   ],
   "radio-link-microbit": [
@@ -2275,6 +2194,12 @@
     {
       "type": 0,
       "value": "라디오 링크 Calliope mini가 컴퓨터에 연결된 것을 보여주는 다이어그램"
+    }
+  ],
+  "recent-projects-title": [
+    {
+      "type": 0,
+      "value": "최근 프로젝트"
     }
   ],
   "recognition-point-label": [
@@ -2541,6 +2466,18 @@
       "value": "새로 고침"
     }
   ],
+  "rename-project-action": [
+    {
+      "type": 0,
+      "value": "이름 바꾸기"
+    }
+  ],
+  "rename-project-title": [
+    {
+      "type": 0,
+      "value": "프로젝트 이름 바꾸기"
+    }
+  ],
   "reset-to-default-action": [
     {
       "type": 0,
@@ -2671,6 +2608,26 @@
     {
       "type": 0,
       "value": "설정 행동 메뉴"
+    }
+  ],
+  "show-all-projects-action": [
+    {
+      "type": 0,
+      "value": "모두 보기 ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "show-fewer-projects-action": [
+    {
+      "type": 0,
+      "value": "간단히 보기"
     }
   ],
   "show-graphs-checkbox-label-text": [

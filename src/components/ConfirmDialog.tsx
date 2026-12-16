@@ -13,7 +13,7 @@ import {
   AlertDialogOverlay,
 } from "@chakra-ui/modal";
 import { Heading } from "@chakra-ui/react";
-import { ReactNode, useRef } from "react";
+import { ReactNode, RefObject, useRef } from "react";
 import { useIntl } from "react-intl";
 
 export interface ConfirmDialogProps {
@@ -24,6 +24,7 @@ export interface ConfirmDialogProps {
   onCancel: () => void;
   confirmText?: string;
   cancelText?: string;
+  finalFocusRef?: RefObject<HTMLElement>;
 }
 
 export const ConfirmDialog = ({
@@ -34,6 +35,7 @@ export const ConfirmDialog = ({
   onCancel,
   confirmText,
   cancelText,
+  finalFocusRef,
 }: ConfirmDialogProps) => {
   const intl = useIntl();
   confirmText = confirmText ?? intl.formatMessage({ id: "confirm-action" });
@@ -44,6 +46,7 @@ export const ConfirmDialog = ({
       isOpen={isOpen}
       leastDestructiveRef={leastDestructiveRef}
       onClose={onCancel}
+      finalFocusRef={finalFocusRef}
     >
       <AlertDialogOverlay>
         <AlertDialogContent>

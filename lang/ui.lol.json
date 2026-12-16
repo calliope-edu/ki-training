@@ -527,6 +527,18 @@
     "defaultMessage": "crwdns362884:0crwdne362884:0",
     "description": "Confirmation dialog text"
   },
+  "delete-project-action": {
+    "defaultMessage": "Delete",
+    "description": "Menu item and button to delete a project"
+  },
+  "delete-project-confirm-heading": {
+    "defaultMessage": "Delete project",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-project-confirm-text": {
+    "defaultMessage": "Are you sure you want to delete the project \"{name}\"? This cannot be undone.",
+    "description": "Confirmation dialog text"
+  },
   "delete-recording-aria": {
     "defaultMessage": "crwdns362886:0{sample}crwdnd362886:0{numSamples}crwdnd362886:0{action}crwdne362886:0",
     "description": "Aria label for data sample delete action"
@@ -755,10 +767,6 @@
     "defaultMessage": "crwdns362998:0crwdne362998:0",
     "description": "Connection error dialog"
   },
-  "get-started-action": {
-    "defaultMessage": "crwdns363002:0crwdne363002:0",
-    "description": "Get started action"
-  },
   "go-action": {
     "defaultMessage": "crwdns363004:0crwdne363004:0",
     "description": "Go action"
@@ -835,33 +843,9 @@
     "defaultMessage": "crwdns363024:0crwdne363024:0",
     "description": "Alt text for image in homepage"
   },
-  "homepage-alt-hands": {
-    "defaultMessage": "crwdns363026:0crwdne363026:0",
-    "description": "Alt text for image in homepage"
-  },
   "homepage-description": {
     "defaultMessage": "crwdns363028:0crwdne363028:0",
     "description": "Home page description"
-  },
-  "homepage-how-it-works": {
-    "defaultMessage": "crwdns363030:0crwdne363030:0",
-    "description": "Home page section heading"
-  },
-  "homepage-how-it-works-paragraph": {
-    "defaultMessage": "crwdns363032:0crwdne363032:0",
-    "description": "Home page content under the video"
-  },
-  "homepage-projects": {
-    "defaultMessage": "crwdns363034:0crwdne363034:0",
-    "description": "Home page section heading"
-  },
-  "homepage-projects-more": {
-    "defaultMessage": "crwdns363036:0crwdne363036:0",
-    "description": "Link back to AI landing page"
-  },
-  "homepage-step-by-step": {
-    "defaultMessage": "crwdns363038:0crwdne363038:0",
-    "description": "Home page section heading"
   },
   "homepage-subtitle": {
     "defaultMessage": "crwdns363040:0crwdne363040:0",
@@ -870,10 +854,6 @@
   "homepage-title": {
     "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
-  },
-  "homepage-video-alt": {
-    "defaultMessage": "crwdns363042:0crwdne363042:0",
-    "description": "Home page video alt text"
   },
   "import-data-samples-action": {
     "defaultMessage": "crwdns363044:0crwdne363044:0",
@@ -1183,6 +1163,10 @@
     "defaultMessage": "crwdns363186:0crwdne363186:0",
     "description": "Text under project name field"
   },
+  "new-project-action": {
+    "defaultMessage": "New project",
+    "description": "Start page button that opens a new project"
+  },
   "new-session-setup-description": {
     "defaultMessage": "crwdns363188:0crwdne363188:0",
     "description": "New session setup description"
@@ -1190,50 +1174,6 @@
   "new-session-setup-title": {
     "defaultMessage": "crwdns363190:0crwdne363190:0",
     "description": "New session setup title"
-  },
-  "newpage-continue-session-subtitle": {
-    "defaultMessage": "crwdns363192:0crwdne363192:0",
-    "description": "Continue session subtitle"
-  },
-  "newpage-continue-session-title": {
-    "defaultMessage": "crwdns363194:0crwdne363194:0",
-    "description": "Continue session title"
-  },
-  "newpage-last-session-date": {
-    "defaultMessage": "crwdns363196:0{date}crwdne363196:0",
-    "description": "Last session date label"
-  },
-  "newpage-last-session-name": {
-    "defaultMessage": "crwdns363198:0{name}crwdne363198:0",
-    "description": "Last session name label"
-  },
-  "newpage-last-session-none": {
-    "defaultMessage": "crwdns363200:0crwdne363200:0",
-    "description": "Last session not found text"
-  },
-  "newpage-last-session-title": {
-    "defaultMessage": "crwdns363202:0crwdne363202:0",
-    "description": "Open last session title"
-  },
-  "newpage-new-session-subtitle": {
-    "defaultMessage": "crwdns363204:0crwdne363204:0",
-    "description": "Start new session subtitle"
-  },
-  "newpage-new-session-title": {
-    "defaultMessage": "crwdns363206:0crwdne363206:0",
-    "description": "Start new session title"
-  },
-  "newpage-section-one-title": {
-    "defaultMessage": "crwdns363208:0crwdne363208:0",
-    "description": "Homepage section one title"
-  },
-  "newpage-section-two-title": {
-    "defaultMessage": "crwdns363210:0crwdne363210:0",
-    "description": "Homepage section two title"
-  },
-  "newpage-title": {
-    "defaultMessage": "crwdns363212:0crwdne363212:0",
-    "description": "New page title"
   },
   "next-action": {
     "defaultMessage": "crwdns363214:0crwdne363214:0",
@@ -1315,9 +1255,29 @@
     "defaultMessage": "crwdns363238:0crwdne363238:0",
     "description": "Toast when a new project is loaded"
   },
+  "project-menu-aria": {
+    "defaultMessage": "Menu for project \"{name}\"",
+    "description": "Aria label for the menu of a project in the list"
+  },
   "project-name-not-empty": {
     "defaultMessage": "crwdns363240:0crwdne363240:0",
     "description": "Validation message for project name"
+  },
+  "project-num-actions": {
+    "defaultMessage": "{count, plural, one {# action} other {# actions}}",
+    "description": "Number of actions (movements) in a project, in the list of projects. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "project-open-error": {
+    "defaultMessage": "The project could not be opened.",
+    "description": "Message when a project of the list could not be opened"
+  },
+  "projects-not-saved-description": {
+    "defaultMessage": "A new or opened project replaces the current one. Save the current project as a file first if you want to keep it.",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
+  },
+  "projects-not-saved-title": {
+    "defaultMessage": "Your projects cannot be saved in this browser",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
   },
   "radio-link-microbit": {
     "defaultMessage": "crwdns363242:0crwdne363242:0",
@@ -1326,6 +1286,10 @@
   "radio-link-microbit-label": {
     "defaultMessage": "crwdns363244:0crwdne363244:0",
     "description": "Aria label for radio link image"
+  },
+  "recent-projects-title": {
+    "defaultMessage": "Recent projects",
+    "description": "Heading of the list of projects on the start page"
   },
   "recognition-point-label": {
     "defaultMessage": "crwdns363246:0crwdne363246:0",
@@ -1447,6 +1411,14 @@
     "defaultMessage": "crwdns363298:0crwdne363298:0",
     "description": "Reload button text"
   },
+  "rename-project-action": {
+    "defaultMessage": "Rename",
+    "description": "Menu item and button to rename a project"
+  },
+  "rename-project-title": {
+    "defaultMessage": "Rename project",
+    "description": "Heading of the dialog to rename a project"
+  },
   "reset-to-default-action": {
     "defaultMessage": "crwdns363300:0crwdne363300:0",
     "description": "Reset to default blocks button text"
@@ -1518,6 +1490,14 @@
   "settings-menu-action": {
     "defaultMessage": "crwdns363334:0crwdne363334:0",
     "description": "Label for settings actions menu button"
+  },
+  "show-all-projects-action": {
+    "defaultMessage": "Show all ({count})",
+    "description": "Button that shows all projects in the list instead of the latest few"
+  },
+  "show-fewer-projects-action": {
+    "defaultMessage": "Show fewer",
+    "description": "Button that shows only the latest few projects in the list again"
   },
   "show-graphs-checkbox-label-text": {
     "defaultMessage": "crwdns363336:0crwdne363336:0",

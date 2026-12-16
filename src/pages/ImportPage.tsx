@@ -26,6 +26,7 @@ import { useDefaultProjectName, useProject } from "../hooks/project-hooks";
 import { useLogging } from "../logging/logging-hooks";
 import { MicrobitOrgResource } from "../model";
 import { validateProjectName } from "../project-name";
+import { saveOpenProject, startNewProject, useProjectList } from "../projects";
 import { useStore } from "../store";
 import { createDataSamplesPageUrl } from "../urls";
 import { ButtonWithLoading } from "../components/ButtonWithLoading";
@@ -76,20 +77,21 @@ const ImportPage = () => {
   }, [activitiesBaseUrl, defaultProjectName, intl, logging, params]);
 
   const loadProject = useStore((s) => s.loadProject);
-  const newSession = useStore((s) => s.newSession);
   const timestamp = useStore((s) => s.timestamp);
+  // Else the open project stays in the list on the start page.
+  const isOverwriting = useProjectList((s) => s.failed);
 
-  const handleStartSession = useCallback(() => {
+  const handleStartSession = useCallback(async () => {
     if (project) {
+      await saveOpenProject();
       loadProject(project, name);
-      navigate(createDataSamplesPageUrl());
     } else {
       // If no resource fetched, start as new empty session
       // with provided project name
-      newSession(name);
-      navigate(createDataSamplesPageUrl());
+      await startNewProject(name === defaultProjectName ? undefined : name);
     }
-  }, [loadProject, name, navigate, newSession, project]);
+    navigate(createDataSamplesPageUrl());
+  }, [defaultProjectName, loadProject, name, navigate, project]);
 
   const { saveHex } = useProject();
   const handleSave = useCallback(() => {
@@ -122,7 +124,7 @@ const ImportPage = () => {
           <Heading as="h1" mb={5}>
             <FormattedMessage id="new-session-setup-title" />
           </Heading>
-          {timestamp !== undefined && (
+          {isOverwriting && timestamp !== undefined && (
             <Text>
               <FormattedMessage
                 id="new-session-setup-description"

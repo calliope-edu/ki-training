@@ -527,6 +527,18 @@
     "defaultMessage": "Tem certeza de que deseja excluir todas as amostras de dados?",
     "description": "Confirmation dialog text"
   },
+  "delete-project-action": {
+    "defaultMessage": "Excluir",
+    "description": "Menu item and button to delete a project"
+  },
+  "delete-project-confirm-heading": {
+    "defaultMessage": "Excluir projeto",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-project-confirm-text": {
+    "defaultMessage": "Tem certeza de que deseja excluir o projeto \"{name}\"? Isso não pode ser desfeito.",
+    "description": "Confirmation dialog text"
+  },
   "delete-recording-aria": {
     "defaultMessage": "Excluir gravação {sample} de {numSamples} para a ação \"{action}\".",
     "description": "Aria label for data sample delete action"
@@ -755,10 +767,6 @@
     "defaultMessage": "Atualização do firmware necessária",
     "description": "Connection error dialog"
   },
-  "get-started-action": {
-    "defaultMessage": "Começar",
-    "description": "Get started action"
-  },
   "go-action": {
     "defaultMessage": "Ir",
     "description": "Go action"
@@ -835,33 +843,9 @@
     "defaultMessage": "Gráfico mostrando as linhas dos eixos x, y e z representando os dados do acelerômetro do Calliope mini.",
     "description": "Alt text for image in homepage"
   },
-  "homepage-alt-hands": {
-    "defaultMessage": "Batendo palmas",
-    "description": "Alt text for image in homepage"
-  },
   "homepage-description": {
     "defaultMessage": "Treine um modelo de aprendizado de máquina com seus próprios dados de movimento e execute-o no seu Calliope mini.",
     "description": "Home page description"
-  },
-  "homepage-how-it-works": {
-    "defaultMessage": "Esta é a aparência de uma rede neural",
-    "description": "Home page section heading"
-  },
-  "homepage-how-it-works-paragraph": {
-    "defaultMessage": "Assista ao vídeo para começar. Saiba mais no <link>guia do usuário</link>.",
-    "description": "Home page content under the video"
-  },
-  "homepage-projects": {
-    "defaultMessage": "Projetos",
-    "description": "Home page section heading"
-  },
-  "homepage-projects-more": {
-    "defaultMessage": "Explore mais <link>conteúdos e recursos sobre Calliope mini e IA</link>.",
-    "description": "Link back to AI landing page"
-  },
-  "homepage-step-by-step": {
-    "defaultMessage": "Passo a passo",
-    "description": "Home page section heading"
   },
   "homepage-subtitle": {
     "defaultMessage": "Crie IA no seu Calliope mini usando movimento e aprendizado de máquina.",
@@ -870,10 +854,6 @@
   "homepage-title": {
     "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
-  },
-  "homepage-video-alt": {
-    "defaultMessage": "Vídeo de Introdução",
-    "description": "Home page video alt text"
   },
   "import-data-samples-action": {
     "defaultMessage": "Importar amostras de dados",
@@ -1183,6 +1163,10 @@
     "defaultMessage": "O nome é usado quando você salva um arquivo.",
     "description": "Text under project name field"
   },
+  "new-project-action": {
+    "defaultMessage": "Novo projeto",
+    "description": "Start page button that opens a new project"
+  },
   "new-session-setup-description": {
     "defaultMessage": "Iniciar uma nova sessão substituirá sua sessão atual. Você pode querer <link>salvar sua sessão atual</link> primeiro.",
     "description": "New session setup description"
@@ -1190,50 +1174,6 @@
   "new-session-setup-title": {
     "defaultMessage": "Configuração de nova sessão",
     "description": "New session setup title"
-  },
-  "newpage-continue-session-subtitle": {
-    "defaultMessage": "Use um arquivo hex ou um arquivo de amostras de dados que você salvou no seu computador para continuar uma sessão.",
-    "description": "Continue session subtitle"
-  },
-  "newpage-continue-session-title": {
-    "defaultMessage": "Continuar uma sessão salva",
-    "description": "Continue session title"
-  },
-  "newpage-last-session-date": {
-    "defaultMessage": "Data: {date}",
-    "description": "Last session date label"
-  },
-  "newpage-last-session-name": {
-    "defaultMessage": "Nome: {name}",
-    "description": "Last session name label"
-  },
-  "newpage-last-session-none": {
-    "defaultMessage": "Nenhuma sessão encontrada",
-    "description": "Last session not found text"
-  },
-  "newpage-last-session-title": {
-    "defaultMessage": "Abrir a última sessão",
-    "description": "Open last session title"
-  },
-  "newpage-new-session-subtitle": {
-    "defaultMessage": "Conecte seu Calliope mini e colete dados de movimento para construir um modelo de aprendizado de máquina.",
-    "description": "Start new session subtitle"
-  },
-  "newpage-new-session-title": {
-    "defaultMessage": "Nova sessão",
-    "description": "Start new session title"
-  },
-  "newpage-section-one-title": {
-    "defaultMessage": "Continue de onde você parou",
-    "description": "Homepage section one title"
-  },
-  "newpage-section-two-title": {
-    "defaultMessage": "Começar algo novo",
-    "description": "Homepage section two title"
-  },
-  "newpage-title": {
-    "defaultMessage": "Nova sessão",
-    "description": "New page title"
   },
   "next-action": {
     "defaultMessage": "Próximo",
@@ -1260,8 +1200,8 @@
     "description": "Page not found page title"
   },
   "open-file-action": {
-    "defaultMessage": "Abrir…",
-    "description": "Open file button text"
+    "defaultMessage": "Abrir arquivo",
+    "description": "Start page button that opens a project from a file on the computer"
   },
   "open-file-dropped": {
     "defaultMessage": "Abrir arquivo quando solto",
@@ -1315,9 +1255,29 @@
     "defaultMessage": "Projeto carregado",
     "description": "Toast when a new project is loaded"
   },
+  "project-menu-aria": {
+    "defaultMessage": "Menu do projeto \"{name}\"",
+    "description": "Aria label for the menu of a project in the list"
+  },
   "project-name-not-empty": {
     "defaultMessage": "O nome do projeto não pode estar vazio",
     "description": "Validation message for project name"
+  },
+  "project-num-actions": {
+    "defaultMessage": "{count, plural, one {# ação} other {# ações}}",
+    "description": "Number of actions (movements) in a project, in the list of projects. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "project-open-error": {
+    "defaultMessage": "Não foi possível abrir o projeto.",
+    "description": "Message when a project of the list could not be opened"
+  },
+  "projects-not-saved-description": {
+    "defaultMessage": "Um projeto novo ou aberto substitui o atual. Salve antes o projeto atual como arquivo se quiser mantê-lo.",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
+  },
+  "projects-not-saved-title": {
+    "defaultMessage": "Seus projetos não podem ser salvos neste navegador",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
   },
   "radio-link-microbit": {
     "defaultMessage": "Link de rádio Calliope mini",
@@ -1326,6 +1286,10 @@
   "radio-link-microbit-label": {
     "defaultMessage": "Diagrama mostrando o link de rádio Calliope mini sendo conectado a um computador",
     "description": "Aria label for radio link image"
+  },
+  "recent-projects-title": {
+    "defaultMessage": "Projetos recentes",
+    "description": "Heading of the list of projects on the start page"
   },
   "recognition-point-label": {
     "defaultMessage": "Ponto de reconhecimento:",
@@ -1447,6 +1411,14 @@
     "defaultMessage": "Recarregar",
     "description": "Reload button text"
   },
+  "rename-project-action": {
+    "defaultMessage": "Renomear",
+    "description": "Menu item and button to rename a project"
+  },
+  "rename-project-title": {
+    "defaultMessage": "Renomear projeto",
+    "description": "Heading of the dialog to rename a project"
+  },
   "reset-to-default-action": {
     "defaultMessage": "Resetar para os blocos padrão",
     "description": "Reset to default blocks button text"
@@ -1518,6 +1490,14 @@
   "settings-menu-action": {
     "defaultMessage": "Menu de ações de configurações",
     "description": "Label for settings actions menu button"
+  },
+  "show-all-projects-action": {
+    "defaultMessage": "Mostrar todos ({count})",
+    "description": "Button that shows all projects in the list instead of the latest few"
+  },
+  "show-fewer-projects-action": {
+    "defaultMessage": "Mostrar menos",
+    "description": "Button that shows only the latest few projects in the list again"
   },
   "show-graphs-checkbox-label-text": {
     "defaultMessage": "Mostrar gráficos",

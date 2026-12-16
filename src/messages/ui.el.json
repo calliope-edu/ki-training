@@ -889,6 +889,32 @@
       "value": "Είσαι σίγουρος/η ότι θέλεις να διαγράψεις όλα τα δείγματα δεδομένων;"
     }
   ],
+  "delete-project-action": [
+    {
+      "type": 0,
+      "value": "Διαγραφή"
+    }
+  ],
+  "delete-project-confirm-heading": [
+    {
+      "type": 0,
+      "value": "Διαγραφή έργου"
+    }
+  ],
+  "delete-project-confirm-text": [
+    {
+      "type": 0,
+      "value": "Θέλεις σίγουρα να διαγράψεις το έργο «"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "»; Δεν είναι δυνατή η αναίρεση."
+    }
+  ],
   "delete-recording-aria": [
     {
       "type": 0,
@@ -1285,12 +1311,6 @@
       "value": "Απαιτείται ενημέρωση firmware"
     }
   ],
-  "get-started-action": [
-    {
-      "type": 0,
-      "value": "Ξεκίνα"
-    }
-  ],
   "go-action": [
     {
       "type": 0,
@@ -1405,74 +1425,10 @@
       "value": "γράφημα που δείχνει τις γραμμές x, y, z που αναπαριστούν τα δεδομένα του επιταχυνσιόμετρου του Calliope mini"
     }
   ],
-  "homepage-alt-hands": [
-    {
-      "type": 0,
-      "value": "χέρια που χτυπούν παλαμάκια"
-    }
-  ],
   "homepage-description": [
     {
       "type": 0,
       "value": "Εκπαίδευσε ένα μοντέλο μηχανικής μάθησης με τα δικά σου δεδομένα κίνησης και τρέξε το στο Calliope mini σου."
-    }
-  ],
-  "homepage-how-it-works": [
-    {
-      "type": 0,
-      "value": "Έτσι μοιάζει ένα νευρωνικό δίκτυο"
-    }
-  ],
-  "homepage-how-it-works-paragraph": [
-    {
-      "type": 0,
-      "value": "Δες το βίντεο για να ξεκινήσεις. Μάθε περισσότερα στον "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "οδηγό χρήστη"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "."
-    }
-  ],
-  "homepage-projects": [
-    {
-      "type": 0,
-      "value": "Έργα"
-    }
-  ],
-  "homepage-projects-more": [
-    {
-      "type": 0,
-      "value": "Εξερεύνησε περισσότερο "
-    },
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "περιεχόμενο και πόρους για το Calliope mini και την AI"
-        }
-      ],
-      "type": 8,
-      "value": "link"
-    },
-    {
-      "type": 0,
-      "value": "."
-    }
-  ],
-  "homepage-step-by-step": [
-    {
-      "type": 0,
-      "value": "Βήμα προς βήμα"
     }
   ],
   "homepage-subtitle": [
@@ -1485,12 +1441,6 @@
     {
       "type": 0,
       "value": "KI-Training"
-    }
-  ],
-  "homepage-video-alt": [
-    {
-      "type": 0,
-      "value": "Εισαγωγικό βίντεο"
     }
   ],
   "import-data-samples-action": [
@@ -2005,6 +1955,12 @@
       "value": "Το όνομα χρησιμοποιείται όταν αποθηκεύεις ένα αρχείο."
     }
   ],
+  "new-project-action": [
+    {
+      "type": 0,
+      "value": "Νέο έργο"
+    }
+  ],
   "new-session-setup-description": [
     {
       "type": 0,
@@ -2029,100 +1985,6 @@
     {
       "type": 0,
       "value": "Ρύθμιση νέας συνεδρίας"
-    }
-  ],
-  "newpage-continue-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Χρησιμοποίησε ένα αποθηκευμένο αρχείο hex ή δειγμάτων για να συνεχίσεις μια συνεδρία."
-    }
-  ],
-  "newpage-continue-session-title": [
-    {
-      "type": 0,
-      "value": "Συνέχισε μια αποθηκευμένη συνεδρία"
-    }
-  ],
-  "newpage-last-session-date": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Ημερομηνία:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "date"
-    }
-  ],
-  "newpage-last-session-name": [
-    {
-      "children": [
-        {
-          "type": 0,
-          "value": "Όνομα:"
-        }
-      ],
-      "type": 8,
-      "value": "strong"
-    },
-    {
-      "type": 0,
-      "value": " "
-    },
-    {
-      "type": 1,
-      "value": "name"
-    }
-  ],
-  "newpage-last-session-none": [
-    {
-      "type": 0,
-      "value": "Δεν βρέθηκε συνεδρία"
-    }
-  ],
-  "newpage-last-session-title": [
-    {
-      "type": 0,
-      "value": "Άνοιγμα τελευταίας συνεδρίας"
-    }
-  ],
-  "newpage-new-session-subtitle": [
-    {
-      "type": 0,
-      "value": "Σύνδεσε το Calliope mini σου και συνέλεξε δεδομένα κίνησης για να δημιουργήσεις ένα μοντέλο μηχανικής μάθησης."
-    }
-  ],
-  "newpage-new-session-title": [
-    {
-      "type": 0,
-      "value": "Νέα συνεδρία"
-    }
-  ],
-  "newpage-section-one-title": [
-    {
-      "type": 0,
-      "value": "Συνέχισε από εκεί που σταμάτησες"
-    }
-  ],
-  "newpage-section-two-title": [
-    {
-      "type": 0,
-      "value": "Ξεκίνα κάτι νέο"
-    }
-  ],
-  "newpage-title": [
-    {
-      "type": 0,
-      "value": "Νέα συνεδρία"
     }
   ],
   "next-action": [
@@ -2168,7 +2030,7 @@
   "open-file-action": [
     {
       "type": 0,
-      "value": "Άνοιγμα…"
+      "value": "Άνοιγμα αρχείου"
     }
   ],
   "open-file-dropped": [
@@ -2271,10 +2133,74 @@
       "value": "Το έργο φορτώθηκε"
     }
   ],
+  "project-menu-aria": [
+    {
+      "type": 0,
+      "value": "Μενού για το έργο «"
+    },
+    {
+      "type": 1,
+      "value": "name"
+    },
+    {
+      "type": 0,
+      "value": "»"
+    }
+  ],
   "project-name-not-empty": [
     {
       "type": 0,
       "value": "Το όνομα του έργου δεν μπορεί να είναι κενό"
+    }
+  ],
+  "project-num-actions": [
+    {
+      "offset": 0,
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ενέργεια"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " ενέργειες"
+            }
+          ]
+        }
+      },
+      "pluralType": "cardinal",
+      "type": 6,
+      "value": "count"
+    }
+  ],
+  "project-open-error": [
+    {
+      "type": 0,
+      "value": "Δεν ήταν δυνατό το άνοιγμα του έργου."
+    }
+  ],
+  "projects-not-saved-description": [
+    {
+      "type": 0,
+      "value": "Ένα νέο έργο ή ένα έργο που ανοίγεις αντικαθιστά το τρέχον. Αποθήκευσε πρώτα το τρέχον έργο ως αρχείο, αν θέλεις να το κρατήσεις."
+    }
+  ],
+  "projects-not-saved-title": [
+    {
+      "type": 0,
+      "value": "Τα έργα σου δεν μπορούν να αποθηκευτούν σε αυτό το πρόγραμμα περιήγησης"
     }
   ],
   "radio-link-microbit": [
@@ -2287,6 +2213,12 @@
     {
       "type": 0,
       "value": "διάγραμμα που δείχνει το Calliope mini ραδιοζεύξης να συνδέεται με έναν υπολογιστή"
+    }
+  ],
+  "recent-projects-title": [
+    {
+      "type": 0,
+      "value": "Πρόσφατα έργα"
     }
   ],
   "recognition-point-label": [
@@ -2557,6 +2489,18 @@
       "value": "Επαναφόρτωση"
     }
   ],
+  "rename-project-action": [
+    {
+      "type": 0,
+      "value": "Μετονομασία"
+    }
+  ],
+  "rename-project-title": [
+    {
+      "type": 0,
+      "value": "Μετονομασία έργου"
+    }
+  ],
   "reset-to-default-action": [
     {
       "type": 0,
@@ -2687,6 +2631,26 @@
     {
       "type": 0,
       "value": "Μενού ενεργειών ρυθμίσεων"
+    }
+  ],
+  "show-all-projects-action": [
+    {
+      "type": 0,
+      "value": "Εμφάνιση όλων ("
+    },
+    {
+      "type": 1,
+      "value": "count"
+    },
+    {
+      "type": 0,
+      "value": ")"
+    }
+  ],
+  "show-fewer-projects-action": [
+    {
+      "type": 0,
+      "value": "Εμφάνιση λιγότερων"
     }
   ],
   "show-graphs-checkbox-label-text": [

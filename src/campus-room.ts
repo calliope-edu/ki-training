@@ -17,93 +17,15 @@
  *   project but changes and saves nothing.
  * Protocol in src/device/campus-host.ts.
  */
-import * as tf from "@tensorflow/tfjs";
 import { MakeCodeProject } from "@microbit/makecode-embed/react";
 import debounce from "lodash.debounce";
 import { useCampusRoomState } from "./campus-room-state";
 import { CampusLoad, CampusModel, getCampusHost } from "./device/campus-host";
 import { filenames } from "./makecode/utils";
+import { restoreModel, serializeModel } from "./model-serialization";
 import { DataWindow, getProjectWithCurrentFiles, useStore } from "./store";
 
 const saveDelayMs = 1000;
-
-// A model is serialized once, however often the project is saved with it.
-const serializedModels = new WeakMap<tf.LayersModel, Promise<CampusModel>>();
-
-const bytesToBase64 = (bytes: Uint8Array): string => {
-  let binary = "";
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary);
-};
-
-const base64ToBuffer = (b64: string): ArrayBuffer => {
-  const raw = atob(b64);
-  const bytes = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) {
-    bytes[i] = raw.charCodeAt(i);
-  }
-  return bytes.buffer;
-};
-
-const serializeModel = (
-  model: tf.LayersModel,
-  dataWindow: DataWindow
-): Promise<CampusModel> => {
-  let serialized = serializedModels.get(model);
-  if (!serialized) {
-    serialized = new Promise<CampusModel>((resolve, reject) => {
-      model
-        .save(
-          tf.io.withSaveHandler((artifacts) => {
-            resolve({
-              topology: artifacts.modelTopology as object,
-              weightSpecs: artifacts.weightSpecs ?? [],
-              weights: bytesToBase64(
-                new Uint8Array(
-                  tf.io.CompositeArrayBuffer.join(
-                    artifacts.weightData ?? new ArrayBuffer(0)
-                  )
-                )
-              ),
-              dataWindow,
-            });
-            return Promise.resolve({
-              modelArtifactsInfo: {
-                dateSaved: new Date(),
-                modelTopologyType: "JSON",
-              },
-            });
-          })
-        )
-        .catch(reject);
-    });
-    serializedModels.set(model, serialized);
-  }
-  return serialized;
-};
-
-const restoreModel = async (
-  model: CampusModel
-): Promise<tf.LayersModel | undefined> => {
-  try {
-    const restored = await tf.loadLayersModel(
-      tf.io.fromMemory({
-        modelTopology: model.topology,
-        weightSpecs: model.weightSpecs as tf.io.WeightsManifestEntry[],
-        weightData: base64ToBuffer(model.weights),
-      })
-    );
-    // Serializing it again gives what Campus has already.
-    serializedModels.set(restored, Promise.resolve(model));
-    return restored;
-  } catch (e) {
-    console.warn("[campus-room] Could not restore the model", e);
-    return undefined;
-  }
-};
 
 const isDataWindow = (value: unknown): value is DataWindow => {
   if (!value || typeof value !== "object") {

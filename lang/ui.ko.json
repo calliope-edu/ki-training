@@ -527,6 +527,18 @@
     "defaultMessage": "모든 데이터 샘플을 삭제하시겠습니까?",
     "description": "Confirmation dialog text"
   },
+  "delete-project-action": {
+    "defaultMessage": "삭제",
+    "description": "Menu item and button to delete a project"
+  },
+  "delete-project-confirm-heading": {
+    "defaultMessage": "프로젝트 삭제",
+    "description": "Confirmation dialog heading"
+  },
+  "delete-project-confirm-text": {
+    "defaultMessage": "프로젝트 \"{name}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+    "description": "Confirmation dialog text"
+  },
   "delete-recording-aria": {
     "defaultMessage": "\"{action}\" 행동에 대한 {numSamples}개의 기록 {sample} 삭제",
     "description": "Aria label for data sample delete action"
@@ -755,10 +767,6 @@
     "defaultMessage": "펌웨어 업데이트 필요",
     "description": "Connection error dialog"
   },
-  "get-started-action": {
-    "defaultMessage": "시작하기",
-    "description": "Get started action"
-  },
   "go-action": {
     "defaultMessage": "이동",
     "description": "Go action"
@@ -835,33 +843,9 @@
     "defaultMessage": "Calliope mini 가속도계 데이터를 나타내는 x, y, z 그래프 선을 보여주는 그래프",
     "description": "Alt text for image in homepage"
   },
-  "homepage-alt-hands": {
-    "defaultMessage": "박수 치는 손",
-    "description": "Alt text for image in homepage"
-  },
   "homepage-description": {
     "defaultMessage": "사용자의 움직임 데이터로 기계 학습 모델을 훈련하여 Calliope mini에서 실행하세요.",
     "description": "Home page description"
-  },
-  "homepage-how-it-works": {
-    "defaultMessage": "신경망은 이렇게 생겼습니다",
-    "description": "Home page section heading"
-  },
-  "homepage-how-it-works-paragraph": {
-    "defaultMessage": "시작하려면 동영상을 시청하세요. <link>사용자 가이드</link>에서 자세히 알아보세요.",
-    "description": "Home page content under the video"
-  },
-  "homepage-projects": {
-    "defaultMessage": "프로젝트",
-    "description": "Home page section heading"
-  },
-  "homepage-projects-more": {
-    "defaultMessage": "더 많은 <link>Calliope mini와 AI 콘텐츠와 리소스</link>를 살펴보세요.",
-    "description": "Link back to AI landing page"
-  },
-  "homepage-step-by-step": {
-    "defaultMessage": "단계별",
-    "description": "Home page section heading"
   },
   "homepage-subtitle": {
     "defaultMessage": "움직임과 기계 학습을 사용하여 Calliope mini에서 AI를 만들어 보세요.",
@@ -870,10 +854,6 @@
   "homepage-title": {
     "defaultMessage": "KI-Training",
     "description": "Main heading on the home page"
-  },
-  "homepage-video-alt": {
-    "defaultMessage": "소개 동영상",
-    "description": "Home page video alt text"
   },
   "import-data-samples-action": {
     "defaultMessage": "데이터 샘플 가져오기",
@@ -1183,6 +1163,10 @@
     "defaultMessage": "hex 파일을 저장할 때 해당 이름을 사용합니다.",
     "description": "Text under project name field"
   },
+  "new-project-action": {
+    "defaultMessage": "새 프로젝트",
+    "description": "Start page button that opens a new project"
+  },
   "new-session-setup-description": {
     "defaultMessage": "새 세션을 시작하면 기존 세션을 덮어쓱[ 됩니다. 먼저 <link>기존 세션을 저장</link>하는 것이 좋습니다.",
     "description": "New session setup description"
@@ -1190,50 +1174,6 @@
   "new-session-setup-title": {
     "defaultMessage": "새 세션 설정",
     "description": "New session setup title"
-  },
-  "newpage-continue-session-subtitle": {
-    "defaultMessage": "컴퓨터에 저장한 데이터 샘플 파일 또는 hex 파일을 사용하여 세션을 계속 진행하세요.",
-    "description": "Continue session subtitle"
-  },
-  "newpage-continue-session-title": {
-    "defaultMessage": "저장된 세션 계속",
-    "description": "Continue session title"
-  },
-  "newpage-last-session-date": {
-    "defaultMessage": "<strong>날짜:</strong> {date}",
-    "description": "Last session date label"
-  },
-  "newpage-last-session-name": {
-    "defaultMessage": "<strong>이름:</strong> {name}",
-    "description": "Last session name label"
-  },
-  "newpage-last-session-none": {
-    "defaultMessage": "세션을 찾을 수 없음",
-    "description": "Last session not found text"
-  },
-  "newpage-last-session-title": {
-    "defaultMessage": "마지막 세션 열기",
-    "description": "Open last session title"
-  },
-  "newpage-new-session-subtitle": {
-    "defaultMessage": "Calliope mini를 연결하고 움직임 데이터를 수집하여 기계 학습 모델을 구축하세요.",
-    "description": "Start new session subtitle"
-  },
-  "newpage-new-session-title": {
-    "defaultMessage": "새 세션",
-    "description": "Start new session title"
-  },
-  "newpage-section-one-title": {
-    "defaultMessage": "중단한 곳에서 다시 시작하기",
-    "description": "Homepage section one title"
-  },
-  "newpage-section-two-title": {
-    "defaultMessage": "새로 시작하기",
-    "description": "Homepage section two title"
-  },
-  "newpage-title": {
-    "defaultMessage": "새 세션",
-    "description": "New page title"
   },
   "next-action": {
     "defaultMessage": "다음",
@@ -1260,8 +1200,8 @@
     "description": "Page not found page title"
   },
   "open-file-action": {
-    "defaultMessage": "열기…",
-    "description": "Open file button text"
+    "defaultMessage": "파일 열기",
+    "description": "Start page button that opens a project from a file on the computer"
   },
   "open-file-dropped": {
     "defaultMessage": "드롭될 때 파일 열기",
@@ -1315,9 +1255,29 @@
     "defaultMessage": "프로젝트 불러오기 완료",
     "description": "Toast when a new project is loaded"
   },
+  "project-menu-aria": {
+    "defaultMessage": "프로젝트 \"{name}\" 메뉴",
+    "description": "Aria label for the menu of a project in the list"
+  },
   "project-name-not-empty": {
     "defaultMessage": "프로젝트 이름을 입력해야 합니다",
     "description": "Validation message for project name"
+  },
+  "project-num-actions": {
+    "defaultMessage": "{count, plural, other {행동 #개}}",
+    "description": "Number of actions (movements) in a project, in the list of projects. Uses ICU syntax for pluralisation: https://formatjs.io/docs/core-concepts/icu-syntax/#plural-format."
+  },
+  "project-open-error": {
+    "defaultMessage": "프로젝트를 열 수 없습니다.",
+    "description": "Message when a project of the list could not be opened"
+  },
+  "projects-not-saved-description": {
+    "defaultMessage": "새 프로젝트나 연 프로젝트가 현재 프로젝트를 대체합니다. 현재 프로젝트를 보관하려면 먼저 파일로 저장하세요.",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
+  },
+  "projects-not-saved-title": {
+    "defaultMessage": "이 브라우저에는 프로젝트를 저장할 수 없습니다",
+    "description": "Warning on the start page when the browser cannot keep the list of projects"
   },
   "radio-link-microbit": {
     "defaultMessage": "라디오 링크 Calliope mini",
@@ -1326,6 +1286,10 @@
   "radio-link-microbit-label": {
     "defaultMessage": "라디오 링크 Calliope mini가 컴퓨터에 연결된 것을 보여주는 다이어그램",
     "description": "Aria label for radio link image"
+  },
+  "recent-projects-title": {
+    "defaultMessage": "최근 프로젝트",
+    "description": "Heading of the list of projects on the start page"
   },
   "recognition-point-label": {
     "defaultMessage": "인식 포인트:",
@@ -1447,6 +1411,14 @@
     "defaultMessage": "새로 고침",
     "description": "Reload button text"
   },
+  "rename-project-action": {
+    "defaultMessage": "이름 바꾸기",
+    "description": "Menu item and button to rename a project"
+  },
+  "rename-project-title": {
+    "defaultMessage": "프로젝트 이름 바꾸기",
+    "description": "Heading of the dialog to rename a project"
+  },
   "reset-to-default-action": {
     "defaultMessage": "기본 블록으로 초기화",
     "description": "Reset to default blocks button text"
@@ -1518,6 +1490,14 @@
   "settings-menu-action": {
     "defaultMessage": "설정 행동 메뉴",
     "description": "Label for settings actions menu button"
+  },
+  "show-all-projects-action": {
+    "defaultMessage": "모두 보기 ({count})",
+    "description": "Button that shows all projects in the list instead of the latest few"
+  },
+  "show-fewer-projects-action": {
+    "defaultMessage": "간단히 보기",
+    "description": "Button that shows only the latest few projects in the list again"
   },
   "show-graphs-checkbox-label-text": {
     "defaultMessage": "그래프 표시",
