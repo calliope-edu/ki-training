@@ -135,7 +135,7 @@ async function start() {
   }
   if (state) stop();
   if (!existsSync(resolve(root, 'node_modules'))) {
-    execFileSync('npm', ['ci'], { cwd: root, stdio: 'inherit', shell: win });
+    execFileSync('pnpm', ['install', '--frozen-lockfile'], { cwd: root, stdio: 'inherit', shell: win });
   }
   mkdirSync(runDir, { recursive: true });
   let from = FIRST_PORT;

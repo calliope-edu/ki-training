@@ -11,24 +11,29 @@
 - Never commit to `build-live` or `build-dev` by hand; only the workflow
   writes them.
 - calliope-ui and the connection widget follow the build's channel
-  (`resolve-calliope-deps`); the pins in `package.json` are release tags for
-  local development. Build info and the version line: `docs/build-info.md`.
-- The fork `calliope-edu/makecode-embed` comes from its `calliope-main` over
-  https; `package-lock.json` pins its commit. A push to the fork's
-  `calliope-main` commits the new pin here (the fork's `calliope-app-lockfile`
-  workflow), which makes a dev build; the next tag takes it live.
-- The fork `calliope-edu/mini-connection` is pinned to one commit in
+  (`resolve-calliope-deps`); the pins in `package.json` are for local
+  development: release tags, or a commit while no release has what is needed.
+  Build info and the version line: `docs/build-info.md`.
+- The trainer installs with pnpm (`packageManager` in `package.json`); npm
+  ignores the folder in the widget's connection library and fails the check
+  below. Packages from GitHub may only run build scripts when
+  `pnpm.onlyBuiltDependencies` names them with their commit: a new `ml4f`
+  version needs its new commit there.
+- The fork `calliope-edu/makecode-embed` is pinned to a commit of its
+  `calliope-main` in `package.json`. Do not pin the branch: the build installs
+  with `--no-frozen-lockfile`, where pnpm moves a branch to its newest commit.
+  A push to the fork's `calliope-main` commits the new pin here (the fork's
+  `calliope-app-lockfile` workflow), which makes a dev build; the next tag
+  takes it live.
+- The connection widget brings its own `@microbit/microbit-connection` from the
+  fork `calliope-edu/mini-connection`. `postinstall` fails, and so the build,
+  when a widget version does not (v0.3.0 and older) or when the library lacks
+  Calliope's changes (README, "The Calliope mini connection"). Do not skip or
+  soften that check.
+- The trainer's own older copy of that library is pinned to one commit in
   `package.json` (`c8d3eff3`, kept on the fork's branch `ki-training`) and is
-  not moved automatically: from 1.0.3 on, its `calliope-main` has another API,
-  which the trainer's code does not run on.
-- The connection widget runs on a second copy of that library, which
-  `postinstall` patches with a file from the widget's package. A widget
-  version without that file makes the install fail, and so the build: the
-  trainer must first move to the widget's library (README, "The Calliope mini
-  connection"). Do not skip or soften that check.
-- A local `npm install` writes GitHub dependencies as `git+ssh` again: commit
-  them as `git+https` (the makecode-embed workflow also fixes them on its next
-  run).
+  not moved: from 1.0.3 on the fork has another API, which the trainer's code
+  does not run on. W3 in `docs/plan/02-from-chakra-to-calliope-ui.md` removes it.
 - The plan behind this: calliope-campus `docs/design/2026-editor-channels.md`.
 
 ## Demos

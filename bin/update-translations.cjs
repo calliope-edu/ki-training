@@ -6,7 +6,7 @@
  *
  * Pass path to extracted Crowdin ZIP
  *
- * Manually run `npm run i18n:compile` after.
+ * Manually run `pnpm i18n:compile` after.
  *
  * To add a language, add below and then update for all translations.
  */

@@ -5,8 +5,8 @@
  *
  * The part of @calliope-edu/mini-connection-widget the trainer uses, typed
  * here (tsconfig.json `paths`). The widget ships its TypeScript source, which
- * is written against its own @microbit/microbit-connection 1.0.0-beta.1, not
- * the fork the trainer type-checks against, so the trainer does not compile
+ * is written against its own @microbit/microbit-connection 1.0.3, not the
+ * older copy the trainer type-checks against, so the trainer does not compile
  * it. Vite resolves the real package at build time.
  */
 
