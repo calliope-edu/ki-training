@@ -21,17 +21,18 @@ const Button: StyleConfig = {
       textDecoration: "underline",
       bg: "transparent",
     }),
+    // As calliope-ui's secondary button: an ink outline (3:1 and more on any
+    // light background, which the neon green is not) and a grey tint on hover.
     secondary: () => ({
       borderWidth: "2px",
-      borderColor: "brand.500",
+      borderColor: "brand2.500",
       color: "brand2.500",
       bg: "transparent",
       _hover: {
-        borderColor: "brand2.500",
+        bg: "blackAlpha.100",
       },
       _active: {
-        bg: "brand.100",
-        borderColor: "brand2.500",
+        bg: "blackAlpha.200",
       },
     }),
     led: () => ({
@@ -135,7 +136,7 @@ const Button: StyleConfig = {
     }),
     "secondary-disabled": () => ({
       borderWidth: "2px",
-      borderColor: "brand.500",
+      borderColor: "brand2.500",
       color: "brand2.500",
       bg: "transparent",
       // Still a button to press (it says what is missing), so its text stays
