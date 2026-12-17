@@ -16,28 +16,30 @@ const Button: StyleConfig = {
     },
     link: () => ({
       borderWidth: "0",
-      color: "brand.600",
+      color: "brand2.500",
       fontWeight: "normal",
+      textDecoration: "underline",
       bg: "transparent",
     }),
+    // As calliope-ui's secondary button: an ink outline (3:1 and more on any
+    // light background, which the neon green is not) and a grey tint on hover.
     secondary: () => ({
       borderWidth: "2px",
-      borderColor: "brand.500",
-      color: "brand2.700",
+      borderColor: "brand2.500",
+      color: "brand2.500",
       bg: "transparent",
       _hover: {
-        borderColor: "brand.600",
+        bg: "blackAlpha.100",
       },
       _active: {
-        bg: "brand.50",
-        borderColor: "brand.700",
+        bg: "blackAlpha.200",
       },
     }),
     led: () => ({
       borderWidth: "2px",
       borderRadius: 5,
       borderColor: "brand2.500",
-      color: "brand2.700",
+      color: "brand2.500",
       bg: "transparent",
       _hover: {
         cursor: "pointer",
@@ -65,7 +67,7 @@ const Button: StyleConfig = {
         },
       },
       _active: {
-        bg: "brand.700",
+        bg: "brand.500",
       },
     }),
     recordOutline: () => ({
@@ -129,16 +131,17 @@ const Button: StyleConfig = {
       borderColor: "gray.200",
       color: "brand2.500",
       _hover: {
-        color: "brand2.600",
         bg: "gray.100",
       },
     }),
     "secondary-disabled": () => ({
       borderWidth: "2px",
-      borderColor: "brand.500",
-      color: "brand.700",
+      borderColor: "brand2.500",
+      color: "brand2.500",
       bg: "transparent",
-      opacity: "0.4",
+      // Still a button to press (it says what is missing), so its text stays
+      // readable: 4.5:1 and more.
+      opacity: "0.7",
     }),
   },
 };

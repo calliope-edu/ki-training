@@ -138,7 +138,7 @@ const OpenSharedProjectPage = () => {
                       values={{
                         link: (children: ReactNode) => (
                           <Link
-                            color="brand.600"
+                            color="brand2.500"
                             textDecoration="underline"
                             href={`https://makecode.calliope.cc/${encodeURIComponent(
                               shortId!
@@ -213,7 +213,7 @@ const ProjectLoadDetails = ({ name, setName }: ProjectLoadDetailsProps) => {
                 <Button
                   onClick={handleSave}
                   variant="link"
-                  color="brand.600"
+                  color="brand2.500"
                   textDecoration="underline"
                 >
                   {chunks}

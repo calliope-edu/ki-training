@@ -19,7 +19,7 @@ const ErrorHandlerErrorView = () => {
             values={{
               link: (chunks: ReactNode) => (
                 <Link
-                  color="brand.600"
+                  color="brand2.500"
                   textDecoration="underline"
                   href="https://calliope.cc/faq"
                   target="_blank"

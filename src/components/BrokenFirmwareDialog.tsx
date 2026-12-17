@@ -59,7 +59,7 @@ const BrokenFirmwareDialog = ({
                   values={{
                     link: (chunks: ReactNode) => (
                       <Link
-                        color="brand.600"
+                        color="brand2.500"
                         textDecoration="underline"
                         href="https://calliope.cc/faq#firmware"
                         target="_blank"
@@ -73,7 +73,7 @@ const BrokenFirmwareDialog = ({
               </Text>
               <Text w="100%">
                 <Link
-                  color="brand.600"
+                  color="brand2.500"
                   textDecoration="underline"
                   href={supportLinks.troubleshooting}
                   target="_blank"
@@ -86,7 +86,7 @@ const BrokenFirmwareDialog = ({
                   <Icon
                     as={RiExternalLinkLine}
                     boxSize={5}
-                    color="brand.600"
+                    color="brand2.500"
                     position="relative"
                   />
                 </Link>

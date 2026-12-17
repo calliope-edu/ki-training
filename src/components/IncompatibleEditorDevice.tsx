@@ -64,7 +64,7 @@ const IncompatibleEditorDevice = ({
                     values={{
                       link: (children) => (
                         <Link
-                          color="brand.600"
+                          color="brand2.500"
                           textDecoration="underline"
                           href="https://calliope.cc"
                           target="_blank"
@@ -88,7 +88,7 @@ const IncompatibleEditorDevice = ({
                           link: (chunks: ReactNode) => (
                             <Button
                               variant="link"
-                              color="brand.600"
+                              color="brand2.500"
                               textDecoration="underline"
                               onClick={() => saveHex()}
                             >
